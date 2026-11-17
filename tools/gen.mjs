@@ -829,6 +829,7 @@ add('/', {
     <div class="exp-stat"><strong>100&nbsp;%</strong><span>vlastní zkušenost</span></div>
     <div class="exp-stat"><strong>4</strong><span>oblasti vlastní zkušenosti</span></div>
   </div>
+  <p class="story-consultant">Odborný konzultant pro peer mentoring: <strong>doc. MUDr. Bohuslav Hanuš</strong>, psychiatr. <a href="/o-mne#odborny-konzultant">Více o konzultantovi</a></p>
     </div>
   </div>
 </section>
@@ -1271,6 +1272,16 @@ add('/o-mne', {
   </ul>
   <!-- [DALŠÍ KURZY A CERTIFIKÁTY: název, organizace, rok, odkaz na ověření; doplní autor] -->
   <p class="small disclaimer">Nenahrazuje vzdělání psychiatra, psychologa ani psychoterapeuta.</p>
+  <h2 id="odborny-konzultant">Odborný konzultant</h2>
+  <div class="consultant">
+    <img class="consultant-photo" src="/assets/img/konzultant-hanus.jpg" width="679" height="450" alt="doc. MUDr. Bohuslav Hanuš" loading="lazy">
+    <div>
+      <p class="consultant-name"><strong>doc. MUDr. Bohuslav Hanuš</strong></p>
+      <p class="consultant-role">Psychiatr · odborný konzultant pro peer mentoring</p>
+      <p>Při své práci peer mentora se obracím na odborného konzultanta.</p>
+    </div>
+  </div>
+
   <h2 id="hranice">Moje hranice</h2>
   <p>Co dělám a co ne. Tyto hranice platí vždy.</p>
   <ul class="rules">

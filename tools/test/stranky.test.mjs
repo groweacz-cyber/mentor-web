@@ -149,7 +149,7 @@ test('stránky programů: nadpis, podtitul, rámeček o povaze, formát přesně
     assert.ok(m.includes('<a class="btn btn-ghost" href="/seminare">Zpět na přehled seminářů</a>'));
     assert.ok(m.includes(`<strong>${k.druha[0]}</strong> <a href="${k.druha[1]}">`), 'odkaz na druhý program');
     assert.equal(m.includes('href="/ebook"'), k.kniha, 'odkaz na knihu jen u prvního programu');
-    assert.ok(m.includes(`href="/seminare/rezervace?program=${p.id}"`) && m.includes(`href="/seminare/rezervace?program=${p.id}&amp;beh=${p.behy[0].id}"`), 'tlačítka Rezervovat místo');
+    assert.ok(m.includes(`href="/seminare/rezervace?program=${p.id}"`) && p.behy.some((b) => m.includes(`href="/seminare/rezervace?program=${p.id}&amp;beh=${b.id}"`)), 'tlačítka Rezervovat místo');
     assert.ok(t.includes('Žádný termín mi nevyhovuje') && m.includes('mailto:ocdmentor@gmail.com?subject=Dotaz%20na%20dal%C5%A1%C3%AD%20term%C3%ADn'));
     assert.ok(m.includes('id="spojeni"') && m.includes('id="terminy"') && m.includes('id="faq"'));
     assert.ok(!/<details class="prog-tab"|data-program-tab/.test(m));

@@ -765,15 +765,14 @@ add('/', {
       <p class="eyebrow rise" style="--d:.1s">Peer mentoring · OCD (obsedantně-kompulzivní porucha)</p>
       <h1 class="rise" style="--d:.2s">Jednat i ve chvíli, kdy se <span class="hl">bojíte</span> <svg class="heart" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.6L12 21.2z" fill="#e0314b"/></svg></h1>
       <p class="lead rise" style="--d:.35s">Pomáhám lidem s OCD (obsedantně-kompulzivní poruchou) jako peer mentor: sdílím, co pomohlo mně. Nic neslibuji, jdu vedle vás.</p>
+      <div class="free-hook rise" style="--d:.42s">
+        <span class="free-hook-badge">Zdarma</span>
+        <p><strong>Úvodní 15minutová konzultace je zdarma.</strong> Nemusíte nic připravovat ani se k ničemu zavazovat. Stačí se ozvat.</p>
+      </div>
       <div class="cta cta-split rise" style="--d:.5s">
         ${bookBtn()}
         <a class="btn btn-ghost" href="/jak-to-probiha">Jak to probíhá</a>
       </div>
-      <ul class="trust-list rise" style="--d:.55s" aria-label="Co je dobré vědět">
-        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10" fill="#1f6b46"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Úvodní konzultace zdarma</li>
-        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10" fill="#1f6b46"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>15 minut online</li>
-        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10" fill="#1f6b46"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>K ničemu nezavazuje</li>
-      </ul>
       <p class="small note rise" style="--d:.6s">Peer podpora, ne terapie ani krizová pomoc. V akutní krizi ${CRISIS}. <a href="/o-mne#hranice">Moje hranice</a></p>
     </div>
     <div class="scene-wrap rise" style="--d:.3s">

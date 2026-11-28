@@ -1,6 +1,6 @@
 # OCD mentor – ocdmentor.cz
 
-Statický web v češtině: HTML, CSS a minimum JavaScriptu. Bez databáze a bez vlastní analytiky; měření reklamy (Meta Pixel) se zapíná jen po souhlasu v liště cookies (viz níže). Stránky se generují Node skriptem a výsledek se commituje do repozitáře.
+Statický web v češtině: HTML, CSS a minimum JavaScriptu. Bez databáze; návštěvnost veřejných stránek měří Vercel Web Analytics (bez cookies, ne v aplikaci); měření reklamy (Meta Pixel) se zapíná jen po souhlasu v liště cookies (viz níže). Stránky se generují Node skriptem a výsledek se commituje do repozitáře.
 
 ## Rychlý start
 

@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { EN_STRANKY, maAnglickouVerzi } from '../i18n/slugs.mjs';
 import { vytvorHandler } from '../../api/rezervace.js';
 import { vynulujLimity } from '../../api/_lib/limit.js';
+// Termíny pro testy jsou pevné (fixtura), aby testy nezávisely na tom, jaké termíny zrovna prodává web.
+const nactiTestovaciData = () => JSON.parse(readFileSync(new URL('./fixtures/seminare-2026.json', import.meta.url), 'utf8'));
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const nacti = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -140,7 +142,7 @@ const zadost = (nahrada = {}) => ({
 });
 function zavolej(telo) {
   const odeslane = [];
-  const handler = vytvorHandler({ env: () => ENV, odesilac: () => async (z) => { odeslane.push(z); }, ted: () => TED });
+  const handler = vytvorHandler({ env: () => ENV, odesilac: () => async (z) => { odeslane.push(z); }, ted: () => TED, nactiSeminare: nactiTestovaciData });
   const req = { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://ocdmentor.cz', 'x-forwarded-for': '203.0.113.9' }, body: telo, socket: {} };
   let stav; let odpoved;
   const res = { statusCode: 200, setHeader: () => {}, end: (t) => { stav = res.statusCode; odpoved = JSON.parse(t); } };

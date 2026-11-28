@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import test, { beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { vytvorHandler } from '../../api/rezervace.js';
 import { vytvorOdesilac } from '../../api/_lib/mail.js';
 import { vynulujLimity } from '../../api/_lib/limit.js';
+// Termíny pro testy jsou pevné (fixtura), aby testy nezávisely na tom, jaké termíny zrovna prodává web.
+const nactiTestovaciData = () => JSON.parse(readFileSync(new URL('./fixtures/seminare-2026.json', import.meta.url), 'utf8'));
 
 const ENV = {
   BANK_ACCOUNT: '19-2000145399/0800',
@@ -22,7 +25,7 @@ async function zavolej(env, fetchOdpoved) {
   const puvodni = globalThis.fetch;
   globalThis.fetch = async (url, init) => { volani.push({ url, init, telo: JSON.parse(init.body) }); return fetchOdpoved(volani.length); };
   try {
-    const handler = vytvorHandler({ env: () => env, ted: () => new Date('2026-11-05T10:15:00Z') });
+    const handler = vytvorHandler({ env: () => env, ted: () => new Date('2026-11-05T10:15:00Z'), nactiSeminare: nactiTestovaciData });
     let stav; let telo;
     const res = { statusCode: 200, setHeader() {}, end: (t) => { stav = res.statusCode; telo = JSON.parse(t); } };
     await handler({ method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://ocdmentor.cz', 'x-forwarded-for': '203.0.113.7' }, body: dobra, socket: {} }, res);

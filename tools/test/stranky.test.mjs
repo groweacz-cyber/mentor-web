@@ -164,9 +164,9 @@ test('stránky programů: nadpis, podtitul, rámeček o povaze, formát přesně
   assert.equal(OBSAH['pro-lidi-s-ocd'].karty.length, 5);
   assert.equal(OBSAH['pro-blizke'].karty.length, 3);
   const ocd = text(main(nacti(STRANKY['pro-lidi-s-ocd'])));
-  for (const d of ['čtvrtek 3. 12. 2026 v 18:00', 'čtvrtek 7. 1. 2027 v 18:00', 'čtvrtek 14. 1. 2027 v 18:00', 'čtvrtek 21. 1. 2027 v 18:00', 'čtvrtek 18. 2. 2027 v 18:00']) assert.ok(ocd.includes(d), d);
+  for (const d of ['čtvrtek 14. 1. 2027 v 18:00', 'čtvrtek 21. 1. 2027 v 18:00', 'čtvrtek 11. 2. 2027 v 18:00', 'čtvrtek 18. 2. 2027 v 18:00', 'čtvrtek 18. 3. 2027 v 18:00']) assert.ok(ocd.includes(d), d);
   const blizke = text(main(nacti(STRANKY['pro-blizke'])));
-  for (const d of ['úterý 1. 12. 2026 v 18:00', 'úterý 8. 12. 2026 v 18:00', 'úterý 15. 12. 2026 v 18:00', 'úterý 12. 1. 2027 v 18:00', 'úterý 19. 1. 2027 v 18:00', 'úterý 26. 1. 2027 v 18:00']) assert.ok(blizke.includes(d), d);
+  for (const d of ['úterý 12. 1. 2027 v 18:00', 'úterý 19. 1. 2027 v 18:00', 'úterý 26. 1. 2027 v 18:00', 'úterý 2. 2. 2027 v 18:00', 'úterý 9. 2. 2027 v 18:00', 'úterý 16. 2. 2027 v 18:00']) assert.ok(blizke.includes(d), d);
   assert.ok(blizke.includes('Žijete s člověkem, který má OCD, nebo se o někoho takového staráte? Možná máte pocit, že všechno, co zkusíte, nepomáhá nebo situaci dokonce zhoršuje. Dobře míněná pomoc může někdy OCD nechtěně udržovat. Na tomto programu vám ukážu, jak to vypadá zevnitř, co pomáhá a jak si přitom zachovat vlastní život.'));
 });
 
@@ -372,8 +372,9 @@ test('v repozitáři nejsou tajné ani osobní hodnoty (číslo účtu, klíče)
   for (const k of ['BANK_ACCOUNT', 'BANK_ACCOUNT_HOLDER', 'SELLER_ICO', 'NOTIFY_EMAIL', 'MAIL_FROM', 'RESEND_API_KEY']) assert.match(ex, new RegExp(`^${k}=$`, 'm'), `${k} bez hodnoty`);
 });
 
+const nactiTestovaciData = () => JSON.parse(readFileSync(new URL('./fixtures/seminare-2026.json', import.meta.url), 'utf8'));
 test('stavy běhů se vykreslí správně: Obsazeno, Uzavřeno, Připravujeme, bez tlačítka a s neaktivním výběrem', () => {
-  const data = nactiData();
+  const data = nactiTestovaciData();
   data.programy[0].behy[0].stav = 'obsazeno';
   const programy = pripravProgramy(data);
   const ted = new Date('2027-01-17T12:00:00Z'); // běh 2 programu pro lidi s OCD je od 17. 1. 2027 uzavřený (4 dny před 21. 1.)
@@ -392,12 +393,12 @@ test('stavy běhů se vykreslí správně: Obsazeno, Uzavřeno, Připravujeme, b
   data.programy[1].behy[0].stav = 'pripravujeme';
   assert.match(programBody({ program: pripravProgramy(data)[1], programy: pripravProgramy(data), data, now: new Date('2026-10-01T10:00:00Z') }), /Připravujeme/);
   // otevřený běh má tlačítko a odkaz s předvybraným programem a během
-  const dnes = nactiData();
+  const dnes = nactiTestovaciData();
   const pr = pripravProgramy(dnes);
   const otevreny = programBody({ program: pr[0], programy: pr, data: dnes, now: new Date('2026-10-01T10:00:00Z') });
   assert.ok(otevreny.includes('href="/seminare/rezervace?program=pro-lidi-s-ocd&amp;beh=beh-1"') && otevreny.includes('Rezervovat místo'));
   // když není otevřený žádný běh programu, obecné tlačítko rezervace chybí
-  const zadny = nactiData();
+  const zadny = nactiTestovaciData();
   zadny.programy[1].behy.forEach((b) => { b.stav = 'obsazeno'; });
   const pz = pripravProgramy(zadny);
   assert.ok(!/Rezervovat místo/.test(programBody({ program: pz[1], programy: pz, data: zadny, now: new Date('2026-10-01T10:00:00Z') })));

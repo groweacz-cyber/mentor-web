@@ -9,15 +9,15 @@ import { emailMajitel, emailUcastnik, vytvorOdesilac } from './_lib/mail.js';
 import { nactiKonfiguraci } from './_lib/konfigurace.js';
 
 const MAX_TELO = 4096;
-let cache;
-const programyZData = () => {
-  if (!cache) {
-    const data = nactiData();
+const mezipamet = new Map();
+const programyZData = (nacti) => {
+  if (!mezipamet.has(nacti)) {
+    const data = nacti();
     const programy = pripravProgramy(data);
     for (const p of programy) textyProgramu(p.id);
-    cache = { data, programy };
+    mezipamet.set(nacti, { data, programy });
   }
-  return cache;
+  return mezipamet.get(nacti);
 };
 
 function odpovez(res, stav, telo, hlavicky = {}) {
@@ -34,8 +34,8 @@ const ipZPozadavku = (req) =>
     .split(',')[0]
     .trim();
 
-// Továrna kvůli testům: prostředí, odesílání a „teď“ lze nahradit. Vercel volá výchozí export s (req, res).
-export function vytvorHandler({ env = () => process.env, odesilac = vytvorOdesilac, ted = () => new Date() } = {}) {
+// Továrna kvůli testům: prostředí, odesílání, „teď“ a zdroj dat seminářů lze nahradit. Vercel volá výchozí export s (req, res).
+export function vytvorHandler({ env = () => process.env, odesilac = vytvorOdesilac, ted = () => new Date(), nactiSeminare = nactiData } = {}) {
   return async function handler(req, res) {
     const ted0 = ted();
     let konf;
@@ -65,7 +65,7 @@ export function vytvorHandler({ env = () => process.env, odesilac = vytvorOdesil
 
     let cast;
     try {
-      cast = programyZData();
+      cast = programyZData(nactiSeminare);
     } catch (e) {
       console.error('rezervace: chybná data termínů', { kod: 'data-terminu' });
       return odpovez(res, 500, { ok: false, kod: 'data-terminu' });

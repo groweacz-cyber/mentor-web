@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { nactiData, pripravProgramy, stavBehu, splatnost, terminyBehu, zkontrolujData, pridejDny, dnesPraha, dlouhyCz, MIN_ODSTUP_MIN } from '../../api/_lib/seminare.js';
+// Termíny pro testy jsou pevné (fixtura), aby testy nezávisely na tom, jaké termíny zrovna prodává web.
+const nactiTestovaciData = () => JSON.parse(readFileSync(new URL('./fixtures/seminare-2026.json', import.meta.url), 'utf8'));
 
-const data = () => nactiData();
+const data = () => nactiTestovaciData();
 const klon = (o) => JSON.parse(JSON.stringify(o));
 const program = (d, id) => d.programy.find((p) => p.id === id);
 const pripraveny = (id) => pripravProgramy(data()).find((p) => p.id === id);

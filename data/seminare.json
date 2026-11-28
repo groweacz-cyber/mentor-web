@@ -18,8 +18,8 @@
       "den": "čtvrtek",
       "cas": "18:00",
       "behy": [
-        { "id": "beh-1", "prvniDatum": "2026-12-03", "stav": "otevreno" },
-        { "id": "beh-2", "prvniDatum": "2027-01-21", "stav": "otevreno" }
+        { "id": "beh-1", "prvniDatum": "2027-01-14", "stav": "otevreno" },
+        { "id": "beh-2", "prvniDatum": "2027-02-18", "stav": "otevreno" }
       ]
     },
     {
@@ -36,8 +36,8 @@
       "den": "úterý",
       "cas": "18:00",
       "behy": [
-        { "id": "blizke-beh-1", "prvniDatum": "2026-12-01", "stav": "otevreno" },
-        { "id": "blizke-beh-2", "prvniDatum": "2027-01-12", "stav": "otevreno" }
+        { "id": "blizke-beh-1", "prvniDatum": "2027-01-12", "stav": "otevreno" },
+        { "id": "blizke-beh-2", "prvniDatum": "2027-02-02", "stav": "otevreno" }
       ]
     }
   ]

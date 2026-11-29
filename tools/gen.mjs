@@ -308,6 +308,19 @@ const websiteNode = () => ({
   inLanguage: 'cs',
   publisher: { '@id': PERSON_ID },
 });
+const organizaceNode = () => ({
+  '@type': 'Organization',
+  '@id': `${SITE}/#organizace`,
+  name: BRAND,
+  alternateName: DOMAIN,
+  url: `${SITE}/`,
+  logo: `${SITE}/assets/icons/apple-touch-icon.png`,
+  email: EMAIL,
+  founder: { '@id': PERSON_ID },
+  areaServed: [{ '@type': 'Country', name: 'Česko' }, { '@type': 'Country', name: 'Slovensko' }],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: EMAIL, availableLanguage: ['cs', 'sk', 'en'] },
+  ...(CFG.facebookUrl ? { sameAs: [CFG.facebookUrl] } : {}),
+});
 const priceNum = (c) => (/zdarma/i.test(c) ? 0 : Number(String(c).replace(/[^\d]/g, '')));
 const serviceNode = () => ({
   '@type': 'Service',
@@ -762,7 +775,7 @@ const DOMACI_FAQ = [
 add('/', {
   title: "OCD a vtíravé myšlenky: podpora online | ocdmentor.cz",
   desc: "Vtíravé myšlenky, nutkání, kontrolování? Online podpora při OCD od peer mentora s vlastní zkušeností. Úvodní konzultace 15 minut je zdarma.",
-  jsonld: { '@graph': [videoNode(), serviceNode(), { '@type': 'FAQPage', mainEntity: DOMACI_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
+  jsonld: { '@graph': [organizaceNode(), videoNode(), serviceNode(), { '@type': 'FAQPage', mainEntity: DOMACI_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
   ogTitle: 'Peer mentoring při OCD',
   ogSub: 'Jednat i ve chvíli, kdy se bojíte.',
   ogArt: '/assets/img/uvod-poster.webp',

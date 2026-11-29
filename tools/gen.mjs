@@ -699,7 +699,6 @@ ${cookiesOn ? `<section class="cookie-banner" id="cookie-banner" aria-labelledby
 </section>` : ''}
 <script defer src="${jsPro('/assets/js/rezervace-souhlas.js')}"></script>
 ${cookiesOn ? `<script src="/assets/js/cookie.js" defer></script>` : ''}
-${cookiesOn ? `<script src="/_vercel/insights/script.js" defer></script>` : ''}
 ${b.includes('class="gl-wrap"') ? `<script src="${jsPro('/assets/js/slovnicek.js')}" defer></script>` : ''}
 ${showFloat ? `<script src="${jsPro('/assets/js/lista.js')}" defer></script>` : ''}
 ${[].concat(script || []).map((s) => `<script src="${jsPro(s)}" defer></script>`).join('\n')}

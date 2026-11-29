@@ -72,10 +72,14 @@ test('zásady ochrany údajů popisují cookies a Meta Pixel (cs, en, sk) a pati
   assert.ok(!/Sami vlastní cookies, analytiku/.test(nacti('ochrana-osobnich-udaju/index.html')));
 });
 
-test('Vercel Web Analytics je na veřejných stránkách, ale ne v aplikaci ani na potvrzení rezervace', () => {
-  const skript = '/_vercel/insights/script.js';
-  for (const p of ['index.html', 'en/index.html', 'sk/index.html', 'seminare/index.html']) assert.ok(nacti(p).includes(skript), p);
-  for (const p of ['aplikace/index.html', 'seminare/rezervace/potvrzeni/index.html', 'offline/index.html']) {
-    if (existsSync(join(ROOT, p))) assert.ok(!nacti(p).includes(skript), p);
+test('Vercel Web Analytics se načítá skriptem cookie.js jen na veřejných stránkách a vlastní zařízení lze vyřadit', () => {
+  const js = nacti('assets/js/cookie.js');
+  assert.ok(js.includes('/_vercel/insights/script.js'));
+  assert.match(js, /if \(!neMerit\) \{/, 'měření se nenačte na vyřazeném zařízení');
+  assert.match(js, /function nactiPixel\(\) \{\r?\n\s*if \(neMerit\) return;/, 'ani Meta Pixel');
+  assert.match(js, /nemerit=/);
+  for (const p of ['index.html', 'en/index.html', 'sk/index.html', 'seminare/index.html']) {
+    assert.ok(nacti(p).includes('/assets/js/cookie.js'), p);
+    assert.ok(!nacti(p).includes('/_vercel/insights/script.js'), `${p}: skript analytiky není natvrdo v HTML`);
   }
 });

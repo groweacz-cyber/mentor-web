@@ -429,6 +429,7 @@ const LABELS = {
   '/clanky/proc-ujisteni-krmi-ocd': 'Proč ujišťování krmí OCD',
   '/clanky/proc-nutkani-prichazi-ve-vlnach': 'Proč nutkání přichází ve vlnách',
   '/clanky/kompulze-a-prijeti': 'Kompulze a přijetí: cesta ven z OCD',
+  '/clanky/obsedantne-kompulzivni-porucha': 'Obsedantně-kompulzivní porucha (OCD)',
 };
 const labelFor = (p) => {
   if (LABELS[p]) return LABELS[p];
@@ -1368,6 +1369,15 @@ const ARTICLES = [
     img: '/assets/img/clanky/kompulze-a-prijeti.webp',
     imgThumb: '/assets/img/clanky/kompulze-a-prijeti-thumb.webp',
   },
+  {
+    slug: 'obsedantne-kompulzivni-porucha',
+    seoTitle: 'Obsedantně-kompulzivní porucha (OCD)',
+    title: 'OCD (obsedantně-kompulzivní porucha): co to je, příznaky a kde hledat pomoc',
+    excerpt: 'Co jsou obsese a kompulze, jak poznat obsedantně-kompulzivní poruchu, proč se smyčka opakuje a kam se obrátit pro odbornou pomoc.',
+    date: '2026-11-29',
+    img: '/assets/img/clanky/obsedantne-kompulzivni-porucha.webp',
+    imgThumb: '/assets/img/clanky/obsedantne-kompulzivni-porucha-thumb.webp',
+  },
 ];
 
 add('/clanky', {
@@ -2000,6 +2010,125 @@ add('/clanky', {
   <p>A to je něco, co se můžeš postupně učit. Bez dokonalosti, bez spěchu a bez požadavku, abys všechno zvládl hned.</p>
 
   <p class="callout-inline">Článek má informativní charakter a nenahrazuje odbornou péči. Pokud OCD významně ovlivňuje tvůj každodenní život, může pomoci psychoterapeut se zkušenostmi s léčbou OCD, zejména s kognitivně-behaviorální terapií a metodou ERP.</p>
+</article>
+`,
+  });
+}
+
+// ---------- Článek: Obsedantně-kompulzivní porucha ----------
+{
+  const a = ARTICLES[4];
+  const dateLabel = new Date(a.date).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
+  const popis = 'Obsedantně-kompulzivní porucha (OCD): co jsou obsese a kompulze, jaké má příznaky, proč se smyčka opakuje a kde hledat odbornou pomoc.';
+
+  add(`/clanky/${a.slug}`, {
+    art: false,
+    title: `${a.seoTitle} | ${DOMAIN}`,
+    ogTitle: a.seoTitle,
+    crumb: a.seoTitle,
+    ogType: 'article',
+    gloss: true,
+    related: ARTICLES.filter((x) => x.slug !== a.slug).map((x) => '/clanky/' + x.slug).concat(['/vtirave-myslenky', '/typy-ocd', '/pro-blizke']),
+    published: a.date,
+    modified: a.modified || a.date,
+    desc: popis,
+    ogImage: a.img,
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: a.title,
+      description: popis,
+      image: `${SITE}${a.img}`,
+      datePublished: a.date,
+      dateModified: a.date,
+      inLanguage: 'cs',
+      author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/o-mne` },
+      publisher: { '@type': 'Organization', name: BRAND, url: SITE },
+      mainEntityOfPage: `${SITE}/clanky/${a.slug}`,
+    },
+    body: `
+<article class="wrap block prose">
+  <p class="eyebrow"><a href="/clanky">Články</a></p>
+  <h1>${a.title}</h1>
+  <p class="small">Autor: <a href="/o-mne">${AUTHOR}</a> · <time datetime="${a.date}">${dateLabel}</time></p>
+  <img src="${a.img}" width="1200" height="800" alt="Smyčka OCD: obsese, tedy vtíravá myšlenka, vyvolá úzkost, ta vede ke kompulzi, po ní přijde krátká úleva a obsese se vrací." style="border-radius: 20px; margin: .5rem 0 1.5rem;">
+
+  <p>Obsedantně-kompulzivní porucha, zkráceně OCD, je psychická porucha, při které se opakují vtíravé myšlenky a nutkavé jednání. Člověk často sám cítí, že je to přehnané, a přesto nedokáže jen tak přestat.</p>
+  <p>OCD není zvláštní povaha ani záliba v pořádku. Dokáže zabrat hodiny denně a zasáhnout práci, školu, vztahy i spánek. Výzkumy ukazují, že se s ní během života setkají zhruba dva lidé ze sta.</p>
+
+  <h2>Co jsou obsese</h2>
+  <p>Obsese jsou myšlenky, představy nebo nutkání, které přicházejí samy, vracejí se a vyvolávají úzkost, odpor nebo pocit, že něco není v pořádku. Nejčastěji se týkají:</p>
+  <ul class="rules">
+    <li>nečistoty, nákazy a nemocí,</li>
+    <li>pochybností, jestli je zamčeno, vypnuto nebo správně uděláno,</li>
+    <li>strachu, že někomu ublížíš,</li>
+    <li>potřeby symetrie, pořádku a pocitu, že je to „tak akorát“,</li>
+    <li>nechtěných sexuálních, náboženských nebo agresivních představ.</li>
+  </ul>
+  <p>Vtíravá myšlenka neříká nic o tom, jaký jsi. Nechtěné myšlenky napadají téměř každého. U OCD jim ale mozek přisuzuje velkou váhu a nechce je pustit. Víc najdeš v průvodci <a href="/vtirave-myslenky">vtíravými myšlenkami</a>.</p>
+
+  <h2>Co jsou kompulze</h2>
+  <p>Kompulze jsou činy, které děláš proto, aby se úzkost zmírnila nebo aby se nestalo to, čeho se bojíš. Některé jsou vidět:</p>
+  <ul class="rules">
+    <li>opakované mytí a čištění,</li>
+    <li>kontrolování dveří, spotřebičů nebo odeslaných zpráv,</li>
+    <li>rovnání věcí a opakování pohybů,</li>
+    <li>ptaní se blízkých, jestli je všechno v pořádku.</li>
+  </ul>
+  <p>Jiné probíhají jen v hlavě, takže si jich okolí vůbec nevšimne: počítání, tiché opakování slov, přehrávání vzpomínek nebo dlouhé ujišťování sebe sama.</p>
+
+  <h2>Proč se smyčka stále opakuje</h2>
+  <p>Přijde obsese a s ní úzkost. Provedeš kompulzi a na chvíli se ti uleví. Mozek si z toho odnese, že nebezpečí bylo skutečné a že pomohl právě rituál. Příště se proto ozve znovu, často ještě naléhavěji.</p>
+  <p>Podobně působí i vyhýbání se místům a věcem, které myšlenky spouštějí, nebo neustálé hledání jistoty. O tom píšu v článku <a href="/clanky/proc-ujisteni-krmi-ocd">Proč ujištění krmí OCD</a>.</p>
+
+  <h2>Kdy už to může být OCD</h2>
+  <p>Zkontrolovat sporák nebo si občas něco vyčítat je běžné. Zpozornět je dobré, když:</p>
+  <ul class="rules">
+    <li>ti myšlenky a rituály zaberou hodně času, často se uvádí víc než hodina denně,</li>
+    <li>tě výrazně trápí nebo vyčerpávají,</li>
+    <li>kvůli nim odkládáš práci, školu nebo čas s lidmi,</li>
+    <li>se do rituálů zapojují i tvoji blízcí.</li>
+  </ul>
+  <p>Diagnózu může stanovit jen odborník, obvykle psychiatr nebo klinický psycholog. Žádný test na internetu ji nenahradí. Různé podoby obtíží popisuje přehled <a href="/typy-ocd">typů OCD</a>.</p>
+
+  <h2>Co OCD způsobuje</h2>
+  <p>Jedna jediná příčina známá není. Na vzniku se podle současných poznatků podílí víc vlivů najednou: vrozené dispozice, fungování mozku, povahové rysy, naučené způsoby zvládání úzkosti a náročné životní události. Není to tvoje vina ani známka slabosti.</p>
+
+  <h2>Kde hledat pomoc</h2>
+  <p>OCD se dá léčit. Doporučené postupy uvádějí především psychoterapii, hlavně kognitivně-behaviorální, a léky, které předepisuje psychiatr. Často se obojí kombinuje. Co je vhodné právě pro tebe, posoudí odborník.</p>
+  <p>Začít můžeš u praktického lékaře, u psychiatra nebo u psychoterapeuta se zkušeností s OCD. Pokud jsi v akutní krizi, volej 112 nebo 155, další kontakty najdeš na stránce <a href="/pomoc">Pomoc hned</a>.</p>
+
+  <h2>Co můžeš zkusit už dnes</h2>
+  <ul class="rules">
+    <li>Zapiš si, které myšlenky se vracejí a co po nich obvykle děláš.</li>
+    <li>Všímej si rozdílu mezi tím, co tě napadlo, a tím, co opravdu potřebuješ udělat.</li>
+    <li>Řekni o svých potížích jednomu člověku, kterému důvěřuješ.</li>
+    <li>Neodkládej kontakt s odborníkem jen proto, že se za své myšlenky stydíš.</li>
+  </ul>
+
+  <h2>Když má OCD někdo blízký</h2>
+  <p>Pomáhá klidný zájem bez posměchu a bez nátlaku, aby s tím dotyčný prostě přestal. Opakované ujišťování nebo přebírání rituálů přináší úlevu jen na chvíli. Jak být oporou, popisuje stránka <a href="/pro-blizke">pro blízké</a>.</p>
+
+  <h2>Peer mentoring: podpora od člověka se zkušeností</h2>
+  <p>Jako peer mentor nabízím rozhovor s někým, kdo OCD zná z vlastního života. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, <a href="/jak-to-probiha">jak setkání probíhá</a>, nebo si <a href="/o-mne">přečti něco o mně</a>.</p>
+
+  <h2>Časté otázky o OCD</h2>
+  <h3>Je OCD jen o mytí a uklízení?</h3>
+  <p>Není. Mnoho lidí s OCD žádný viditelný rituál nemá a jejich kompulze probíhají v mysli.</p>
+  <h3>Znamenají vtíravé myšlenky, že udělám něco zlého?</h3>
+  <p>Vtíravé myšlenky u OCD bývají v ostrém rozporu s tím, co člověk chce a čeho si váží. Právě proto tolik děsí. Pokud si nejsi jistý nebo máš chuť si ublížit, obrať se na odborníka.</p>
+  <h3>Může OCD zmizet samo?</h3>
+  <p>Obtíže mohou v čase slábnout i sílit. Bez pomoci se ale často vracejí, proto se vyplatí vyhledat odborníka co nejdřív.</p>
+
+  <p class="callout-inline">Článek má informativní charakter, neslouží k určení diagnózy a nenahrazuje odbornou péči.</p>
+
+  <h2>Zdroje</h2>
+  <ul class="rules">
+    <li>${F2.SRC.prasko}</li>
+    <li>${F2.SRC.nice}</li>
+    <li>${F2.SRC.nhs}</li>
+    <li>${F2.SRC.ruscio}</li>
+  </ul>
 </article>
 `,
   });

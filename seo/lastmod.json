@@ -16,24 +16,24 @@
     "date": "2026-11-28"
   },
   "/clanky": {
-    "hash": "a5e6abf677b7",
-    "date": "2026-11-09"
+    "hash": "8158bec75731",
+    "date": "2026-11-29"
   },
   "/clanky/druhy-ocd-9-typu": {
-    "hash": "a9bb57e67a52",
-    "date": "2026-11-09"
+    "hash": "6a69f2d5f700",
+    "date": "2026-11-29"
   },
   "/clanky/proc-ujisteni-krmi-ocd": {
-    "hash": "b8248e24196d",
-    "date": "2026-11-09"
+    "hash": "ce758a45df6b",
+    "date": "2026-11-29"
   },
   "/clanky/proc-nutkani-prichazi-ve-vlnach": {
-    "hash": "acd55a249356",
-    "date": "2026-11-09"
+    "hash": "a82f44c7bcdb",
+    "date": "2026-11-29"
   },
   "/clanky/kompulze-a-prijeti": {
-    "hash": "b26993b1178d",
-    "date": "2026-11-09"
+    "hash": "2a61f546140f",
+    "date": "2026-11-29"
   },
   "/kontakt": {
     "hash": "e59480f3ecd0",
@@ -212,24 +212,24 @@
     "date": "2026-11-28"
   },
   "/en/articles": {
-    "hash": "811357a96e86",
-    "date": "2026-11-09"
+    "hash": "d693437f0fcc",
+    "date": "2026-11-29"
   },
   "/en/articles/nine-types-of-ocd": {
-    "hash": "d8003055969a",
-    "date": "2026-11-09"
+    "hash": "e7b8f482f6ff",
+    "date": "2026-11-29"
   },
   "/en/articles/why-reassurance-feeds-ocd": {
-    "hash": "9ffbca06460c",
-    "date": "2026-11-09"
+    "hash": "052a9916f500",
+    "date": "2026-11-29"
   },
   "/en/articles/why-urges-come-in-waves": {
-    "hash": "1d822b5b0068",
-    "date": "2026-11-09"
+    "hash": "046fa2fdb6b3",
+    "date": "2026-11-29"
   },
   "/en/articles/compulsions-and-acceptance": {
-    "hash": "ee9cee5dbec4",
-    "date": "2026-11-09"
+    "hash": "1e8b310feaff",
+    "date": "2026-11-29"
   },
   "/en/contact": {
     "hash": "b727643d88dc",
@@ -388,24 +388,24 @@
     "date": "2026-11-28"
   },
   "/sk/clanky": {
-    "hash": "f2bc326d6c42",
-    "date": "2026-11-09"
+    "hash": "275f663c84d6",
+    "date": "2026-11-29"
   },
   "/sk/clanky/druhy-ocd-9-typov": {
-    "hash": "e89e08e7e72c",
-    "date": "2026-11-09"
+    "hash": "7193a56669c7",
+    "date": "2026-11-29"
   },
   "/sk/clanky/preco-uistovanie-zivi-ocd": {
-    "hash": "872568dbddf3",
-    "date": "2026-11-09"
+    "hash": "140689011681",
+    "date": "2026-11-29"
   },
   "/sk/clanky/preco-nutkanie-prichadza-vo-vlnach": {
-    "hash": "60a58ebc2840",
-    "date": "2026-11-09"
+    "hash": "e6dba1d18b2e",
+    "date": "2026-11-29"
   },
   "/sk/clanky/kompulzie-a-prijatie": {
-    "hash": "6e41f9732204",
-    "date": "2026-11-09"
+    "hash": "fa7fdac56cae",
+    "date": "2026-11-29"
   },
   "/sk/kontakt": {
     "hash": "f33877e62c84",
@@ -526,5 +526,17 @@
   "/sk/kolko-casu-mi-berie-ocd": {
     "hash": "710f87a17856",
     "date": "2026-11-09"
+  },
+  "/clanky/obsedantne-kompulzivni-porucha": {
+    "hash": "a5cc8787a39f",
+    "date": "2026-11-29"
+  },
+  "/en/articles/obsessive-compulsive-disorder": {
+    "hash": "06e99f17d61c",
+    "date": "2026-11-29"
+  },
+  "/sk/clanky/obsedantno-kompulzivna-porucha": {
+    "hash": "9425fd876323",
+    "date": "2026-11-29"
   }
 }

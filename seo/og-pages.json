@@ -315,6 +315,27 @@
     "portrait": false
   },
   {
+    "slug": "clanky-obsedantne-kompulzivni-porucha",
+    "text": "Obsedantně-kompulzivní porucha (OCD)",
+    "sub": "",
+    "art": "/assets/img/clanky/obsedantne-kompulzivni-porucha.webp",
+    "portrait": false
+  },
+  {
+    "slug": "en-articles-obsessive-compulsive-disorder",
+    "text": "Obsessive-compulsive disorder (OCD)",
+    "sub": "",
+    "art": "/assets/img/clanky/obsedantne-kompulzivni-porucha.webp",
+    "portrait": false
+  },
+  {
+    "slug": "sk-clanky-obsedantno-kompulzivna-porucha",
+    "text": "Obsedantno-kompulzívna porucha (OCD)",
+    "sub": "",
+    "art": "/assets/img/clanky/obsedantne-kompulzivni-porucha.webp",
+    "portrait": false
+  },
+  {
     "slug": "kontakt",
     "text": "Kontakt a rezervace konzultace",
     "sub": "",

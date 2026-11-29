@@ -296,7 +296,7 @@ const personNode = () => ({
   description: 'Peer mentor se zkušeností s OCD. Není terapeut ani psycholog.',
   image: `${SITE}/assets/img/o-mne-vaclav.webp`,
   url: `${SITE}/o-mne`,
-  knowsAbout: ['OCD', 'peer mentoring'],
+  knowsAbout: ['OCD', 'obsedantně-kompulzivní porucha', 'vtíravé myšlenky', 'nutkání a rituály', 'peer mentoring', 'podpora blízkých'],
   ...(CFG.facebookUrl ? { sameAs: [CFG.facebookUrl] } : {}),
 });
 const websiteNode = () => ({
@@ -750,10 +750,19 @@ const loopChips = `<ol class="loop" aria-label="Smyčka OCD">
 </ol>`;
 
 // ---------- Úvod ----------
+// Otázky, které lidé hledají. Odpovědi vycházejí jen z toho, co už web říká: bez slibů a bez zdravotních rad.
+const DOMACI_FAQ = [
+  ['Co je OCD?', 'OCD je zkratka pro obsedantně-kompulzivní poruchu. Typické jsou vtíravé myšlenky (obsese) a opakované úkony nebo rituály (kompulze), které berou čas a energii. Diagnózu může stanovit jen odborník.'],
+  ['Co můžu dělat, když mě trápí vtíravé myšlenky?', 'Začít můžete u praktického lékaře, psychiatra nebo psychologa se zkušeností s OCD. Peer podpora je doplněk: můžete mluvit s někým, kdo to zná z vlastní zkušenosti.'],
+  ['Co je peer mentoring? Je to terapie?', 'Peer mentoring je podpora od člověka s vlastní zkušeností. Není to terapie ani zdravotní služba: nestanovuje diagnózu a neradí s léky. Doplňuje odbornou péči a nenahrazuje ji.'],
+  ['Jak probíhá první setkání a kolik to stojí?', `Úvodní konzultace trvá 15 minut, je online a zdarma a k ničemu nezavazuje. Další setkání trvá 50 minut a stojí ${JAK.cenik[1].cena}, balíček dvou setkání ${JAK.cenik[2].cena}.`],
+  ['Žiju s někým, kdo má OCD. Je tu něco i pro mě?', 'Ano. Pro blízké je určený individuální online program „Když OCD žije vedle vás“ a stránka Pro blízké.'],
+  ['Pro koho tato podpora není?', 'Služba je určena osobám starším 18 let. Při psychóze, sebevražedných myšlenkách, závažné depresi nebo akutní krizi patří péče do rukou odborníka. V akutní krizi volejte 112, 155 nebo Linku první psychické pomoci 116 123.'],
+];
 add('/', {
-  title: "Peer mentoring při OCD online | ocdmentor.cz",
-  desc: "Peer mentoring při OCD online: podpora od člověka s vlastní zkušeností, vedle odborné péče. Domluvte si úvodní konzultaci zdarma.",
-  jsonld: { '@graph': [videoNode()] },
+  title: "OCD a vtíravé myšlenky: podpora online | ocdmentor.cz",
+  desc: "Vtíravé myšlenky, nutkání, kontrolování? Online podpora při OCD od peer mentora s vlastní zkušeností. Úvodní konzultace 15 minut je zdarma.",
+  jsonld: { '@graph': [videoNode(), serviceNode(), { '@type': 'FAQPage', mainEntity: DOMACI_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
   ogTitle: 'Peer mentoring při OCD',
   ogSub: 'Jednat i ve chvíli, kdy se bojíte.',
   ogArt: '/assets/img/uvod-poster.webp',
@@ -898,6 +907,15 @@ ${SEMINARE_PROGRAMY.map((p) => SEM.kartaProgramu(p, 'cs')).join('\n')}
       <p><a class="btn btn-ghost btn-sm" href="/aplikace">Otevřít aplikaci</a></p>
     </article>
   </div>
+</section>
+
+<section class="wrap block faq">
+  <h2>Časté otázky o OCD a peer podpoře</h2>
+${DOMACI_FAQ.map(([q, a]) => `  <details>
+    <summary>${esc(q)}</summary>
+    <p>${esc(a)}</p>
+  </details>`).join('\n')}
+  <p><a href="/vtirave-myslenky">Průvodce vtíravými myšlenkami</a> · <a href="/typy-ocd">Typy OCD</a> · <a href="/pro-blizke">Pro blízké</a></p>
 </section>
 
 <section class="wrap block final-cta">
@@ -1052,7 +1070,7 @@ const programServiceNode = (p, jaz = 'cs') => {
 const bookBtnEn = () => `${bookDiv.replace('data-text="Domluvit si konzultaci"', 'data-text="Book a consultation"')}\n${bookScript}\n  <p class="small">The booking calendar opens in Czech. If you prefer, write to me at <a href="mailto:ocdmentor@gmail.com">ocdmentor@gmail.com</a>.</p>`;
 
 add('/seminare', {
-  title: 'Online semináře | ocdmentor.cz',
+  title: 'Online semináře o OCD pro vás i blízké | ocdmentor.cz',
   desc: `Dva individuální online programy 1:1 podle osobní zkušenosti s OCD: pro lidi s OCD (${SEMINARE_PROGRAMY[0].pocetSetkani} setkání, ${SEM_CENA[SEMINARE_PROGRAMY[0].id]}) a pro jejich blízké (${SEMINARE_PROGRAMY[1].pocetSetkani} setkání, ${SEM_CENA[SEMINARE_PROGRAMY[1].id]}).`,
   ogTitle: 'Online semináře',
   ogSub: 'Dva programy pro lidi s OCD a jejich blízké',
@@ -2413,7 +2431,7 @@ ${bookScript}</div>
 // --- Pro blízké ---
 contentPage({
   path: '/pro-blizke',
-  title: 'Jak pomáhat blízkému s OCD | ocdmentor.cz',
+  title: 'Blízký má OCD: jak mu pomoci | ocdmentor.cz',
   desc: 'Žijete s člověkem s OCD? Zjistěte, jak ho nekrmit dobře míněnou pomocí a jak si zachovat vlastní život. Individuální program pro blízké.',
   h1: 'Když OCD žije vedle vás',
   lead: 'Žijete s člověkem, který má OCD, nebo se o někoho takového staráte? Možná se ptáte, jak mu pomoci, a přitom máte pocit, že všechno, co zkusíte, nepomáhá nebo to dokonce zhoršuje. Nejste v tom sami.',
@@ -2765,6 +2783,41 @@ writeFileSync(
 writeFileSync(
   join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: SeznamBot\nAllow: /\nDisallow: /api/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /api/\n\nUser-agent: bingbot\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`
+);
+
+// llms.txt: stručný popis webu pro AI vyhledávače (https://llmstxt.org)
+writeFileSync(
+  join(OUT, 'llms.txt'),
+  `# OCD mentor (ocdmentor.cz)
+
+> Online peer podpora při OCD (obsedantně-kompulzivní poruše) od člověka s vlastní zkušeností. Doplňuje odbornou péči a nenahrazuje ji. Není to terapie, zdravotní služba ani krizová pomoc.
+> Online peer support for people with OCD (obsessive-compulsive disorder) by someone with lived experience. It complements professional care; it is not therapy, a health service or crisis help. Available in Czech, English and Slovak.
+
+## Základní fakta
+- Poskytovatel: ${AUTHOR}, peer mentor (není terapeut ani psycholog)
+- Odborný konzultant pro peer mentoring: doc. MUDr. Bohuslav Hanuš, psychiatr
+- Úvodní konzultace: 15 minut, online, zdarma
+- Setkání 50 minut: ${JAK.cenik[1].cena}; balíček dvou setkání: ${JAK.cenik[2].cena}
+- Online semináře (individuální programy 1:1): ${SEMINARE_PROGRAMY.map((p) => `${p.nazev} (${SEM_CENA[p.id]})`).join('; ')}
+- Jazyk setkání: čeština, angličtina nebo slovenština
+- Určeno osobám od 18 let
+- Akutní krize v ČR: 112, 155, Linka první psychické pomoci 116 123
+
+## Stránky
+- [Úvod](${SITE}/): přehled a časté otázky
+- [Pro koho je peer podpora](${SITE}/pro-koho): komu sedí a kdy jít k odborníkovi
+- [Jak to probíhá a ceník](${SITE}/jak-to-probiha)
+- [O mně](${SITE}/o-mne)
+- [Vtíravé myšlenky](${SITE}/vtirave-myslenky)
+- [Typy OCD](${SITE}/typy-ocd)
+- [Mýty o OCD](${SITE}/myty-o-ocd)
+- [Pro blízké](${SITE}/pro-blizke)
+- [Online semináře](${SITE}/seminare)
+- [Články](${SITE}/clanky)
+- [Kontakt](${SITE}/kontakt)
+- [English](${SITE}/en)
+- [Slovensky](${SITE}/sk)
+`,
 );
 
 // seznam stránek pro tools/og.mjs (obrázky 1200×630)

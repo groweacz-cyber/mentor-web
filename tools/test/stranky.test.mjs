@@ -83,7 +83,7 @@ test('/seminare: přehled má úvod, dvě karty, rámeček o povaze semináře, 
 test('SEO: každá ze tří stránek má vlastní title, popis, canonical a Open Graph; všechny jsou v sitemap.xml', () => {
   const sitemap = nacti('sitemap.xml');
   const ocekavane = {
-    'seminare/index.html': ['/seminare', 'Online semináře | ocdmentor.cz'],
+    'seminare/index.html': ['/seminare', 'Online semináře o OCD pro vás i blízké | ocdmentor.cz'],
     [STRANKY['pro-lidi-s-ocd']]: ['/seminare/cesta-s-ocd', 'Cesta s OCD: individuální program 5 setkání | ocdmentor.cz'],
     [STRANKY['pro-blizke']]: ['/seminare/pro-blizke', 'Když OCD žije vedle vás: program pro blízké | ocdmentor.cz'],
   };
@@ -406,7 +406,7 @@ test('stavy běhů se vykreslí správně: Obsazeno, Uzavřeno, Připravujeme, b
 
 test('/pro-blizke: nový úvod, title a popis, tlačítka, rámeček o povaze a krizové kontakty; je indexovatelná a propojená', () => {
   const h = nacti('pro-blizke/index.html');
-  assert.match(h, /<title>Jak pomáhat blízkému s OCD \| ocdmentor\.cz<\/title>/);
+  assert.match(h, /<title>Blízký má OCD: jak mu pomoci \| ocdmentor\.cz<\/title>/);
   assert.ok(h.includes('<meta name="description" content="Žijete s člověkem s OCD? Zjistěte, jak ho nekrmit dobře míněnou pomocí a jak si zachovat vlastní život. Individuální program pro blízké.">'));
   assert.ok(!/<meta name="robots" content="noindex/.test(h), 'stránka je indexovatelná');
   const m = main(h);
@@ -437,4 +437,16 @@ test('rezervace a potvrzení: data stránek nemají slovo OCD v e-mailových ani
   assert.ok(radky.length > 0);
   assert.ok(!/\bOCD\b/i.test(radky), 'v kalendářovém souboru není slovo OCD');
   assert.ok(ics.includes("'SUMMARY:Seminář'"));
+});
+
+test('SEO a AI vyhledávače: úvodní stránka má viditelné časté otázky shodné se strukturovanými daty a web má llms.txt bez slibů', () => {
+  const h = nacti('index.html');
+  assert.ok(h.includes('"@type": "FAQPage"') && h.includes('"@type": "Service"'));
+  for (const q of ['Co je OCD?', 'Co je peer mentoring? Je to terapie?', 'Pro koho tato podpora není?']) {
+    assert.ok(h.includes(`<summary>${q}</summary>`), q);
+    assert.ok(h.includes(`"name": "${q}"`), q);
+  }
+  const t = nacti('llms.txt');
+  assert.ok(t.includes('Není to terapie, zdravotní služba ani krizová pomoc') && t.includes('116 123'));
+  assert.ok(!/vyléč|zaruč|garant/i.test(t));
 });

@@ -791,8 +791,9 @@ add('/', {
       </div>
       <div class="cta cta-split rise" style="--d:.5s">
         ${bookBtn()}
-        <a class="btn btn-ghost" href="/jak-to-probiha">Jak to probíhá</a>
+        <a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Konzultace">Napsat zprávu</a>
       </div>
+      <p class="hero-links rise" style="--d:.55s">Netroufáte si hned rezervovat? Stačí napsat „mám zájem“, zdravotní podrobnosti do e-mailu nepište. <a href="/jak-to-probiha">Jak to probíhá</a></p>
       <p class="small note rise" style="--d:.6s">Peer podpora, ne terapie ani krizová pomoc. V akutní krizi ${CRISIS}. <a href="/o-mne#hranice">Moje hranice</a></p>
     </div>
     <div class="scene-wrap rise" style="--d:.3s">

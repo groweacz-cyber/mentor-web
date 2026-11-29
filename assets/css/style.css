@@ -1016,3 +1016,36 @@ html:not(.js) .nav-sub-arrow { display: none; }
 /* Poznámka k cenám */
 .price-vat { margin: .35rem 0 .6rem; font-size: .82rem; font-style: italic; color: var(--ink-soft); }
 .price-final { display: block; margin: .1rem 0 0; font-size: .78rem; font-style: italic; color: var(--ink-soft); }
+
+/* Možnost nejdřív napsat */
+.hero-links { margin: .8rem 0 0; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+/* Telefon: nižší horní proužek a menší lišta cookies, aby byla nabídka vidět hned */
+@media (max-width: 40rem) {
+  .notice { padding: .28rem .6rem; font-size: .72rem; line-height: 1.35; }
+  .notice .help-link { margin-left: .35rem; }
+  .notice .calm-toggle { margin-left: .4rem; font-size: .7rem; padding: 0 .5rem; }
+  .cookie-inner { padding: .6rem .8rem; gap: .35rem; }
+  .cookie-inner h2 { font-size: .9rem; }
+  .cookie-inner p { font-size: .76rem; line-height: 1.38; }
+  .cookie-actions { gap: .5rem; flex-wrap: nowrap; }
+  .cookie-actions .btn { flex: 1 1 0; min-height: 2.75rem; padding-top: .35rem; padding-bottom: .35rem; font-size: .9rem; }
+}
+@media (max-width: 40rem) {
+  .bar { flex-wrap: nowrap; gap: .5rem; padding-top: .4rem; padding-bottom: .4rem; }
+  .brand { font-size: 1.1rem; white-space: nowrap; }
+  .bar .brand-sun { width: 1.4rem; height: 1.4rem; }
+  .bar .nav-toggle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero { padding-top: .4rem; }
+  .hero .eyebrow { font-size: .66rem; margin: .2rem 0 .3rem; letter-spacing: .06em; }
+  .hero h1 { font-size: 1.85rem; margin-bottom: .45rem; }
+  .hero .lead { font-size: .98rem; line-height: 1.45; margin: .3rem 0; }
+  .hero .free-hook { margin: .55rem 0 0; padding: .55rem .8rem; border-radius: 14px; }
+  .hero .free-hook p { font-size: .86rem; line-height: 1.35; }
+  .hero .free-hook strong { font-size: .96rem; }
+  .hero .cta { margin-top: .6rem; }
+}
+@media (max-width: 40rem) {
+  .hero .cta-split { gap: .5rem; flex-wrap: nowrap; }
+  .hero .cta-split > .btn-ghost, .hero .cta-split .reservanto-button { font-size: .9rem !important; line-height: 1.2 !important; padding: .55rem .6rem !important; min-height: 3rem; justify-content: center; text-align: center; }
+  .hero .hero-links { margin-top: .6rem; font-size: .82rem; }
+}

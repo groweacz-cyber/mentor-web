@@ -1015,3 +1015,4 @@ html:not(.js) .nav-sub-arrow { display: none; }
 
 /* Poznámka k cenám */
 .price-vat { margin: .35rem 0 .6rem; font-size: .82rem; font-style: italic; color: var(--ink-soft); }
+.price-final { display: block; margin: .1rem 0 0; font-size: .78rem; font-style: italic; color: var(--ink-soft); }

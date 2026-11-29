@@ -1,7 +1,7 @@
 // Service worker webu ocdmentor.cz. Generuje ho tools/gen.mjs (verze se mění s obsahem webu).
 // Ukládá jen vlastní statické soubory (/assets/) a stránky, které si návštěvník otevřel. HTML jde přes síť jako první,
 // při výpadku se zobrazí uložená stránka nebo /offline. Cizí adresy (například rezervace Reservanto) vůbec nezachytává.
-var VERSION = 'd7d6bcd0';
+var VERSION = '06522c55';
 var CACHE = 'ocdmentor-' + VERSION;
 var OFFLINE = '/offline';
 var OFFLINE_EN = '/en/offline';

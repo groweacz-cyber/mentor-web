@@ -894,6 +894,7 @@ add('/', {
   <div class="price-strip">
 ${JAK.cenik.map((c) => `    <div class="price-chip"><span class="price-name">${esc(c.nazev)}</span><span class="price-meta">${esc(c.delka)}</span><strong class="price-val">${esc(c.cena)}</strong>${c.poznamka ? `<span class="price-note">${esc(c.poznamka)}</span>` : ''}</div>`).join('\n')}
   </div>
+  <p class="price-vat">Cena je konečná, nejsem plátce DPH.</p>
   <p class="how-links"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a> <a href="/jak-to-probiha">Ceník a časté dotazy</a></p>
 </section>
 
@@ -925,7 +926,7 @@ ${SEMINARE_PROGRAMY.map((p) => SEM.kartaProgramu(p, 'cs')).join('\n')}
   <h2>Časté otázky o OCD a peer podpoře</h2>
 ${DOMACI_FAQ.map(([q, a]) => `  <details>
     <summary>${esc(q)}</summary>
-    <p>${esc(a)}</p>
+    <p>${esc(a)}</p>${a.includes('Kč') ? '\n    <p class="price-vat">Cena je konečná, nejsem plátce DPH.</p>' : ''}
   </details>`).join('\n')}
   <p><a href="/vtirave-myslenky">Průvodce vtíravými myšlenkami</a> · <a href="/typy-ocd">Typy OCD</a> · <a href="/pro-blizke">Pro blízké</a></p>
 </section>
@@ -1253,6 +1254,7 @@ ${JAK.cenik.map((c) => `    <article class="card">
       <div class="price-book">${bookDiv}</div>
     </article>`).join('\n')}
   </div>
+  <p class="price-vat">Cena je konečná, nejsem plátce DPH.</p>
   ${bookScript}
 </section>
 
@@ -1260,7 +1262,7 @@ ${JAK.cenik.map((c) => `    <article class="card">
   <h2>Časté dotazy</h2>
 ${JAK.faq.map((f) => `  <details>
     <summary>${esc(f.q)}</summary>
-    <p>${withPlaceholders(f.a)}</p>
+    <p>${withPlaceholders(f.a)}</p>${f.a.includes('Kč') ? '\n    <p class="price-vat">Cena je konečná, nejsem plátce DPH.</p>' : ''}
   </details>`).join('\n')}
 </section>
 `,

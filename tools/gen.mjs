@@ -430,6 +430,8 @@ const LABELS = {
   '/clanky/proc-nutkani-prichazi-ve-vlnach': 'Proč nutkání přichází ve vlnách',
   '/clanky/kompulze-a-prijeti': 'Kompulze a přijetí: cesta ven z OCD',
   '/clanky/obsedantne-kompulzivni-porucha': 'Obsedantně-kompulzivní porucha (OCD)',
+  '/clanky/kam-se-obratit-s-ocd': 'Pomoc s OCD: kam se obrátit',
+  '/clanky/da-se-ocd-vylecit': 'Dá se OCD vyléčit? Co pomáhá',
 };
 const labelFor = (p) => {
   if (LABELS[p]) return LABELS[p];
@@ -535,7 +537,8 @@ function page({ path: pathArg, title, desc, body, jsonld, noindex, robots, scrip
       return `<li><a href="${h}"${h === path || (h === '/aplikace' && path.startsWith('/aplikace')) ? ' aria-current="page"' : ''}>${t}</a></li>`;
     })
     .join('');
-  let b = (related ? body + '\n' + relatedBlock(related) : body)
+  const vyzva = path.startsWith('/clanky/') ? '\n' + vyzvaKonzultace(true) : S_VYZVOU.has(path) ? '\n' + vyzvaKonzultace(false) : '';
+  let b = (related ? body + vyzva + '\n' + relatedBlock(related) : body + vyzva)
     .replace(/<section class="wrap block/g, '<section class="wrap block reveal')
 ;
   if (art) b = b.replace('<section class="wrap page-head">', '<section class="wrap page-head">' + miniScene());
@@ -622,7 +625,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <meta name="twitter:image" content="${ogUrl}">
 <meta name="theme-color" content="#1b2a41">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">${!lang || lang === 'cs' ? '\n<link rel="alternate" type="application/rss+xml" title="OCD mentor: články" href="/feed.xml">' : ''}
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -654,6 +657,9 @@ ${crumbsHtml}${b}
     <p class="foot-disclaimer">${FOOT}</p>
     <p>Akutní krize nebo myšlenky na sebepoškození: ${CRISIS_STRONG}.</p>
     <ul class="foot-links">
+      <li><a href="/clanky/obsedantne-kompulzivni-porucha">Co je OCD</a></li>
+      <li><a href="/typy-ocd">Typy OCD</a></li>
+      <li><a href="/clanky">Články</a></li>
       <li><a href="/obchodni-podminky">Obchodní podmínky</a></li>
       <li><a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a></li>
       <li><a href="/kontakt">Kontakt</a></li>
@@ -761,6 +767,100 @@ const loopSvg = `<svg class="loop-line" viewBox="0 0 600 60" width="600" height=
 const loopChips = `<ol class="loop" aria-label="Smyčka OCD">
   <li>Napětí</li><li>Akce</li><li>Úleva</li><li>Posílení</li>
 </ol>`;
+
+// ---------- Články: seznam, karta a výzva ke konzultaci ----------
+const ARTICLES = [
+  {
+    slug: 'druhy-ocd-9-typu',
+    seoTitle: 'Druhy OCD: 9 typů a jejich příznaky',
+    title: 'Druhy OCD: 9 typů, jejich příznaky a možnosti léčby',
+    excerpt: 'OCD nemusí být jen mytí rukou. Přehled devíti tematických podob OCD, jejich typických příznaků a toho, jak se obsedantně-kompulzivní porucha léčí.',
+    date: '2026-10-16',
+    img: '/assets/img/clanky/druhy-ocd.webp',
+    imgThumb: '/assets/img/clanky/druhy-ocd-thumb.webp',
+  },
+  {
+    slug: 'proc-ujisteni-krmi-ocd',
+    seoTitle: 'Proč ujišťování krmí OCD',
+    title: 'Proč ujištění krmí OCD: Když hledání jistoty udržuje úzkost při životě',
+    excerpt: 'Proč ujišťování přináší jen krátkodobou úlevu a dlouhodobě OCD udržuje, a co dělat místo opakovaného hledání jistoty u blízkých, na internetu i u umělé inteligence.',
+    date: '2026-10-16',
+    img: '/assets/img/clanky/proc-ujisteni.webp',
+    imgThumb: '/assets/img/clanky/proc-ujisteni-thumb.webp',
+  },
+  {
+    slug: 'proc-nutkani-prichazi-ve-vlnach',
+    seoTitle: 'Proč nutkání přichází ve vlnách',
+    title: 'Proč nutkání přichází ve vlnách: Nemusíš na každé nutkání reagovat',
+    excerpt: 'Úzkost a nutkání při OCD nepřichází rovnoměrně, ale ve vlnách, které rostou, vrcholí a zase opadají. Jak takovou vlnu poznat a jak ji nechat projít bez kompulze.',
+    date: '2026-10-16',
+    img: '/assets/img/clanky/nutkani-ve-vlnach.webp',
+    imgThumb: '/assets/img/clanky/nutkani-ve-vlnach-thumb.webp',
+  },
+  {
+    slug: 'kompulze-a-prijeti',
+    seoTitle: 'Kompulze a přijetí: cesta ven z OCD',
+    title: 'Kompulze a přijetí: Proč cesta ven z OCD nevede přes boj s každou myšlenkou',
+    excerpt: 'Přijetí neznamená souhlasit s vtíravou myšlenkou ani se s ní smířit. Znamená připustit, že je přítomná, a přesto nejednat kompulzí. Jak to v praxi vypadá a kdy se přijetí samo stane další kompulzí.',
+    date: '2026-10-20',
+    img: '/assets/img/clanky/kompulze-a-prijeti.webp',
+    imgThumb: '/assets/img/clanky/kompulze-a-prijeti-thumb.webp',
+  },
+  {
+    slug: 'obsedantne-kompulzivni-porucha',
+    seoTitle: 'Obsedantně-kompulzivní porucha (OCD)',
+    title: 'OCD (obsedantně-kompulzivní porucha): co to je, příznaky a kde hledat pomoc',
+    excerpt: 'Co jsou obsese a kompulze, jak poznat obsedantně-kompulzivní poruchu, proč se smyčka opakuje a kam se obrátit pro odbornou pomoc.',
+    date: '2026-11-29',
+    img: '/assets/img/clanky/obsedantne-kompulzivni-porucha.webp',
+    imgThumb: '/assets/img/clanky/obsedantne-kompulzivni-porucha-thumb.webp',
+  },
+  {
+    slug: 'kam-se-obratit-s-ocd',
+    seoTitle: 'Pomoc s OCD: kam se obrátit',
+    title: 'Pomoc s OCD v Česku: kam se obrátit a co čekat',
+    excerpt: 'Praktický lékař, psychiatr, klinický psycholog, psychoterapeut i peer podpora: kdo s čím pomůže a jak se připravit na první návštěvu.',
+    date: '2026-11-29',
+    img: '/assets/img/clanky/kam-se-obratit-s-ocd.webp',
+    imgThumb: '/assets/img/clanky/kam-se-obratit-s-ocd-thumb.webp',
+  },
+  {
+    slug: 'da-se-ocd-vylecit',
+    seoTitle: 'Dá se OCD vyléčit? Co pomáhá',
+    llmsNazev: 'Co od léčby OCD čekat', // v llms.txt neutrálně, bez slov, která by mohla znít jako slib
+    title: 'Dá se OCD vyléčit? Co pomáhá a co od léčby čekat',
+    excerpt: 'Co u OCD znamená zlepšení, které postupy doporučují odborníci, jak dlouho to obvykle trvá a co dělat, když se příznaky vrátí.',
+    date: '2026-11-29',
+    img: '/assets/img/clanky/da-se-ocd-vylecit.webp',
+    imgThumb: '/assets/img/clanky/da-se-ocd-vylecit-thumb.webp',
+  },
+];
+
+const clanek = (slug) => ARTICLES.find((a) => a.slug === slug);
+const datumCz = (d) => new Date(d).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
+const kartaClanku = (a) => `<article class="card article-card">${a.imgThumb ? `<a href="/clanky/${a.slug}" class="article-card-img"><img src="${a.imgThumb}" width="500" height="333" alt="" loading="lazy"></a>` : ''}<p class="small">${datumCz(a.date)}</p><h3><a href="/clanky/${a.slug}">${a.title}</a></h3><p>${a.excerpt}</p></article>`;
+// Na konci informačních stránek: kdo přijde z vyhledávače, má další krok hned po ruce. V článcích se tyká.
+const vyzvaKonzultace = (tykani) => `<section class="wrap block final-cta">
+  <div class="final-cta-box">
+    <h2>${tykani ? 'Chceš si o tom promluvit?' : 'Chcete si o tom promluvit?'}</h2>
+    <p>OCD znám z vlastní zkušenosti. Úvodní 15minutová konzultace je online, zdarma a k ničemu nezavazuje. Peer podpora doplňuje odbornou péči a nenahrazuje ji.</p>
+    <p class="cta"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a> <a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Konzultace">Napsat zprávu</a></p>
+  </div>
+</section>`;
+const clanekLd = (a, popis) => ({
+  '@type': 'Article',
+  headline: a.title,
+  description: popis,
+  image: `${SITE}${a.img}`,
+  datePublished: a.date,
+  dateModified: a.modified || a.date,
+  inLanguage: 'cs',
+  author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/o-mne` },
+  publisher: { '@type': 'Organization', name: BRAND, url: SITE },
+  mainEntityOfPage: `${SITE}/clanky/${a.slug}`,
+});
+const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, o]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: o } })) });
+const S_VYZVOU = new Set(['/vtirave-myslenky', '/typy-ocd', '/myty-o-ocd', '/slovnicek', '/pro-koho', '/o-mne']);
 
 // ---------- Úvod ----------
 // Otázky, které lidé hledají. Odpovědi vycházejí jen z toho, co už web říká: bez slibů a bez zdravotních rad.
@@ -921,6 +1021,16 @@ ${SEMINARE_PROGRAMY.map((p) => SEM.kartaProgramu(p, 'cs')).join('\n')}
       <p><a class="btn btn-ghost btn-sm" href="/aplikace">Otevřít aplikaci</a></p>
     </article>
   </div>
+</section>
+
+<section class="wrap block">
+  <p class="eyebrow">Články</p>
+  <h2>OCD srozumitelně</h2>
+  <div class="cards home-articles">
+    ${['obsedantne-kompulzivni-porucha', 'kam-se-obratit-s-ocd', 'da-se-ocd-vylecit'].map((s) => kartaClanku(clanek(s))).join('\n    ')}
+  </div>
+  <p>Typy OCD: <a href="/typy-ocd/kontrolovani">kontrolování</a> · <a href="/typy-ocd/kontaminace">strach z nákazy</a> · <a href="/typy-ocd/vztahove-ocd">vztahové OCD</a> · <a href="/typy-ocd/zdravotni-ocd">zdravotní OCD</a> · <a href="/typy-ocd/agresivni-vtirave-myslenky">agresivní vtíravé myšlenky</a> · <a href="/typy-ocd/pure-o">Pure O</a> · <a href="/typy-ocd">všechny typy</a></p>
+  <p><a href="/clanky">Všechny články</a></p>
 </section>
 
 <section class="wrap block faq">
@@ -1332,67 +1442,19 @@ add('/o-mne', {
 });
 
 // ---------- Články ----------
-const ARTICLES = [
-  {
-    slug: 'druhy-ocd-9-typu',
-    seoTitle: 'Druhy OCD: 9 typů a jejich příznaky',
-    title: 'Druhy OCD: 9 typů, jejich příznaky a možnosti léčby',
-    excerpt: 'OCD nemusí být jen mytí rukou. Přehled devíti tematických podob OCD, jejich typických příznaků a toho, jak se obsedantně-kompulzivní porucha léčí.',
-    date: '2026-10-16',
-    img: '/assets/img/clanky/druhy-ocd.webp',
-    imgThumb: '/assets/img/clanky/druhy-ocd-thumb.webp',
-  },
-  {
-    slug: 'proc-ujisteni-krmi-ocd',
-    seoTitle: 'Proč ujišťování krmí OCD',
-    title: 'Proč ujištění krmí OCD: Když hledání jistoty udržuje úzkost při životě',
-    excerpt: 'Proč ujišťování přináší jen krátkodobou úlevu a dlouhodobě OCD udržuje, a co dělat místo opakovaného hledání jistoty u blízkých, na internetu i u umělé inteligence.',
-    date: '2026-10-16',
-    img: '/assets/img/clanky/proc-ujisteni.webp',
-    imgThumb: '/assets/img/clanky/proc-ujisteni-thumb.webp',
-  },
-  {
-    slug: 'proc-nutkani-prichazi-ve-vlnach',
-    seoTitle: 'Proč nutkání přichází ve vlnách',
-    title: 'Proč nutkání přichází ve vlnách: Nemusíš na každé nutkání reagovat',
-    excerpt: 'Úzkost a nutkání při OCD nepřichází rovnoměrně, ale ve vlnách, které rostou, vrcholí a zase opadají. Jak takovou vlnu poznat a jak ji nechat projít bez kompulze.',
-    date: '2026-10-16',
-    img: '/assets/img/clanky/nutkani-ve-vlnach.webp',
-    imgThumb: '/assets/img/clanky/nutkani-ve-vlnach-thumb.webp',
-  },
-  {
-    slug: 'kompulze-a-prijeti',
-    seoTitle: 'Kompulze a přijetí: cesta ven z OCD',
-    title: 'Kompulze a přijetí: Proč cesta ven z OCD nevede přes boj s každou myšlenkou',
-    excerpt: 'Přijetí neznamená souhlasit s vtíravou myšlenkou ani se s ní smířit. Znamená připustit, že je přítomná, a přesto nejednat kompulzí. Jak to v praxi vypadá a kdy se přijetí samo stane další kompulzí.',
-    date: '2026-10-20',
-    img: '/assets/img/clanky/kompulze-a-prijeti.webp',
-    imgThumb: '/assets/img/clanky/kompulze-a-prijeti-thumb.webp',
-  },
-  {
-    slug: 'obsedantne-kompulzivni-porucha',
-    seoTitle: 'Obsedantně-kompulzivní porucha (OCD)',
-    title: 'OCD (obsedantně-kompulzivní porucha): co to je, příznaky a kde hledat pomoc',
-    excerpt: 'Co jsou obsese a kompulze, jak poznat obsedantně-kompulzivní poruchu, proč se smyčka opakuje a kam se obrátit pro odbornou pomoc.',
-    date: '2026-11-29',
-    img: '/assets/img/clanky/obsedantne-kompulzivni-porucha.webp',
-    imgThumb: '/assets/img/clanky/obsedantne-kompulzivni-porucha-thumb.webp',
-  },
-];
-
 add('/clanky', {
-  title: "Články o OCD: nutkání, ujišťování, přijetí | ocdmentor.cz",
-  desc: "Články o OCD psané srozumitelně: druhy OCD, ujišťování, vlny nutkání a přijetí. Přečtěte si, co udržuje smyčku a jak z ní jít krok za krokem ven.",
+  title: "Články o OCD: příznaky, pomoc, nutkání | ocdmentor.cz",
+  desc: "Články o OCD srozumitelně: co je obsedantně-kompulzivní porucha, kam se obrátit pro pomoc, jestli se dá vyléčit, ujišťování, nutkání a přijetí.",
   related: ['/pomoc'],
   ogTitle: 'Články o OCD',
   body: `
 <section class="wrap page-head">
-  <h1>Články</h1>
+  <h1>Články o OCD</h1>
   <p class="lead">Krátké texty o OCD, bez slibů a bez čísel o úspěšnosti.</p>
 </section>
 <section class="wrap block">
   <div class="cards">
-    ${[...ARTICLES].reverse().map((a) => `<article class="card article-card">${a.imgThumb ? `<a href="/clanky/${a.slug}" class="article-card-img"><img src="${a.imgThumb}" width="500" height="333" alt="" loading="lazy"></a>` : ''}<p class="small">${new Date(a.date).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' })}</p><h3><a href="/clanky/${a.slug}">${a.title}</a></h3><p>${a.excerpt}</p></article>`).join('\n    ')}
+    ${[...ARTICLES].reverse().map(kartaClanku).join('\n    ')}
   </div>
   <!-- Nový článek: zkopírujte sablony/clanek.html do clanky/<slug>/index.html, upravte, přidejte do pole ARTICLES výše a do sitemap.xml. -->
 </section>
@@ -2020,6 +2082,13 @@ add('/clanky', {
   const a = ARTICLES[4];
   const dateLabel = new Date(a.date).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' });
   const popis = 'Obsedantně-kompulzivní porucha (OCD): co jsou obsese a kompulze, jaké má příznaky, proč se smyčka opakuje a kde hledat odbornou pomoc.';
+  const faqOcd = [
+    ['Je OCD jen o mytí a uklízení?', 'Není. Mnoho lidí s OCD žádný viditelný rituál nemá a jejich kompulze probíhají v mysli.'],
+    ['Znamenají vtíravé myšlenky, že udělám něco zlého?', 'Vtíravé myšlenky u OCD bývají v ostrém rozporu s tím, co člověk chce a čeho si váží. Právě proto tolik děsí. Pokud si nejsi jistý nebo máš chuť si ublížit, obrať se na odborníka.'],
+    ['Existuje test na OCD?', 'Online testy mohou nanejvýš naznačit, že stojí za to potíže s někým probrat. Diagnózu stanoví jen odborník po rozhovoru a vyšetření.'],
+    ['Dá se OCD vyléčit?', 'OCD se dá léčit a řadě lidí se výrazně uleví. Jak velké zlepšení bude, se ale předem slíbit nedá.'],
+    ['Může OCD zmizet samo?', 'Obtíže mohou v čase slábnout i sílit. Bez pomoci se ale často vracejí, proto se vyplatí vyhledat odborníka co nejdřív.'],
+  ];
 
   add(`/clanky/${a.slug}`, {
     art: false,
@@ -2033,19 +2102,7 @@ add('/clanky', {
     modified: a.modified || a.date,
     desc: popis,
     ogImage: a.img,
-    jsonld: {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: a.title,
-      description: popis,
-      image: `${SITE}${a.img}`,
-      datePublished: a.date,
-      dateModified: a.date,
-      inLanguage: 'cs',
-      author: { '@type': 'Person', name: AUTHOR, url: `${SITE}/o-mne` },
-      publisher: { '@type': 'Organization', name: BRAND, url: SITE },
-      mainEntityOfPage: `${SITE}/clanky/${a.slug}`,
-    },
+    jsonld: { '@graph': [clanekLd(a, popis), faqLd(faqOcd)] },
     body: `
 <article class="wrap block prose">
   <p class="eyebrow"><a href="/clanky">Články</a></p>
@@ -2097,6 +2154,7 @@ add('/clanky', {
   <h2>Kde hledat pomoc</h2>
   <p>OCD se dá léčit. Doporučené postupy uvádějí především psychoterapii, hlavně kognitivně-behaviorální, a léky, které předepisuje psychiatr. Často se obojí kombinuje. Co je vhodné právě pro tebe, posoudí odborník.</p>
   <p>Začít můžeš u praktického lékaře, u psychiatra nebo u psychoterapeuta se zkušeností s OCD. Pokud jsi v akutní krizi, volej 112 nebo 155, další kontakty najdeš na stránce <a href="/pomoc">Pomoc hned</a>.</p>
+  <p>Kdo s čím pomůže a jak se objednat, rozebírá článek <a href="/clanky/kam-se-obratit-s-ocd">Pomoc s OCD: kam se obrátit</a>. Co od léčby čekat, najdeš v článku <a href="/clanky/da-se-ocd-vylecit">Dá se OCD vyléčit?</a></p>
 
   <h2>Co můžeš zkusit už dnes</h2>
   <ul class="rules">
@@ -2113,12 +2171,7 @@ add('/clanky', {
   <p>Jako peer mentor nabízím rozhovor s někým, kdo OCD zná z vlastního života. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, <a href="/jak-to-probiha">jak setkání probíhá</a>, nebo si <a href="/o-mne">přečti něco o mně</a>.</p>
 
   <h2>Časté otázky o OCD</h2>
-  <h3>Je OCD jen o mytí a uklízení?</h3>
-  <p>Není. Mnoho lidí s OCD žádný viditelný rituál nemá a jejich kompulze probíhají v mysli.</p>
-  <h3>Znamenají vtíravé myšlenky, že udělám něco zlého?</h3>
-  <p>Vtíravé myšlenky u OCD bývají v ostrém rozporu s tím, co člověk chce a čeho si váží. Právě proto tolik děsí. Pokud si nejsi jistý nebo máš chuť si ublížit, obrať se na odborníka.</p>
-  <h3>Může OCD zmizet samo?</h3>
-  <p>Obtíže mohou v čase slábnout i sílit. Bez pomoci se ale často vracejí, proto se vyplatí vyhledat odborníka co nejdřív.</p>
+  ${faqOcd.map(([q, o]) => `<h3>${q}</h3>\n  <p>${o}</p>`).join('\n  ')}
 
   <p class="callout-inline">Článek má informativní charakter, neslouží k určení diagnózy a nenahrazuje odbornou péči.</p>
 
@@ -2128,6 +2181,170 @@ add('/clanky', {
     <li>${F2.SRC.nice}</li>
     <li>${F2.SRC.nhs}</li>
     <li>${F2.SRC.ruscio}</li>
+  </ul>
+</article>
+`,
+  });
+}
+
+// ---------- Článek: Kam se obrátit s OCD ----------
+{
+  const a = clanek('kam-se-obratit-s-ocd');
+  const dateLabel = datumCz(a.date);
+  const popis = 'Kam se obrátit s OCD: praktický lékař, psychiatr, klinický psycholog, psychoterapie a peer podpora. Jak najít pomoc a připravit se na první návštěvu.';
+
+  add(`/clanky/${a.slug}`, {
+    art: false,
+    title: `${a.seoTitle} | ${DOMAIN}`,
+    ogTitle: a.seoTitle,
+    crumb: a.seoTitle,
+    ogType: 'article',
+    gloss: true,
+    related: ARTICLES.filter((x) => x.slug !== a.slug).map((x) => '/clanky/' + x.slug).concat(['/vtirave-myslenky', '/typy-ocd', '/pro-blizke']),
+    published: a.date,
+    modified: a.modified || a.date,
+    desc: popis,
+    ogImage: a.img,
+    jsonld: { '@graph': [clanekLd(a, popis)] },
+    body: `
+<article class="wrap block prose">
+  <p class="eyebrow"><a href="/clanky">Články</a></p>
+  <h1>${a.title}</h1>
+  <p class="small">Autor: <a href="/o-mne">${AUTHOR}</a> · <time datetime="${a.date}">${dateLabel}</time></p>
+  <img src="${a.img}" width="1200" height="800" alt="Rozcestník pomoci s OCD: praktický lékař, psychiatr, klinický psycholog, psychoterapie a peer podpora." style="border-radius: 20px; margin: .5rem 0 1.5rem;">
+
+  <p>Udělat první krok bývá těžké, zvlášť když se za své myšlenky stydíš. Nemusíš ale všechno vědět dopředu. Tady je přehled, kdo s čím pomůže a jak se na to připravit.</p>
+  <p class="callout-inline">Pokud hrozí, že si ublížíš, nebo situaci nezvládáš, nečekej na termín: volej 112, 155 nebo Linku první psychické pomoci 116 123. Další kontakty najdeš na stránce <a href="/pomoc">Pomoc hned</a>.</p>
+
+  <h2>Praktický lékař</h2>
+  <p>Bývá dobrým začátkem. Popiš mu, co tě trápí a jak moc ti to zasahuje do života, a zeptej se na kontakt na psychiatra nebo klinického psychologa. Může také pomoct vyloučit tělesné příčiny potíží.</p>
+
+  <h2>Psychiatr</h2>
+  <p>Je lékař. Posuzuje, zda jde o OCD nebo o jiné potíže, může předepsat léky a sleduje, jak působí. Může také doporučit psychoterapii.</p>
+
+  <h2>Klinický psycholog</h2>
+  <p>Provádí psychologické vyšetření a může vést psychoterapii. Má-li smlouvu s tvojí zdravotní pojišťovnou, může péči hradit pojištění. Na termín se někdy čeká dlouho, proto se vyplatí ozvat se na víc míst.</p>
+
+  <h2>Psychoterapie</h2>
+  <p>U OCD doporučené postupy uvádějí především kognitivně-behaviorální terapii. Zeptej se terapeuta, jestli má s OCD zkušenosti. Soukromá terapie se obvykle platí, některé pojišťovny na ni ale přispívají, ověř si to u té své.</p>
+
+  <h2>Jak odborníka najít</h2>
+  <ul class="rules">
+    <li><a href="https://nrpzs.uzis.cz/" target="_blank" rel="noopener">Národní registr poskytovatelů zdravotních služeb</a>: vyhledání psychiatrů a klinických psychologů podle místa.</li>
+    <li><a href="https://cskbt.cz/adresar-terapeutu/" target="_blank" rel="noopener">Adresář terapeutů České společnosti KBT</a>.</li>
+    <li>Tvoje zdravotní pojišťovna: poradí, kdo s ní má smlouvu.</li>
+  </ul>
+  <p>Při objednání se zeptej, jestli potřebují doporučení od lékaře a jak dlouhá je čekací doba.</p>
+
+  <h2>Jak se připravit na první návštěvu</h2>
+  <ul class="rules">
+    <li>Zapiš si, které myšlenky se vracejí a co po nich obvykle děláš.</li>
+    <li>Odhadni, kolik času ti to denně bere. Pomoct může <a href="/kolik-casu-mi-bere-ocd">kalkulačka času</a>.</li>
+    <li>Poznamenej si, co ti OCD komplikuje: práci, školu, vztahy nebo spánek.</li>
+    <li>Vezmi s sebou seznam léků a starší lékařské zprávy.</li>
+    <li>Nemusíš říct všechno hned. Stačí začít větou „tohle se mi těžko říká“.</li>
+  </ul>
+
+  <h2>Než přijde termín</h2>
+  <p>Čekání bývá nepříjemné. Pomoct může někdo blízký, komu věříš, literatura doporučená odborníkem a člověk, který OCD zná z vlastní zkušenosti. Když se stav prudce zhorší, nečekej a obrať se na krizovou linku nebo pohotovost.</p>
+
+  <h2>Peer podpora od člověka se zkušeností</h2>
+  <p>Peer mentor neposkytuje terapii, nestanovuje diagnózu a neradí s léky. Můžeš s ním ale mluvit o tom, jaké to je, a nebýt na to sám. Nabízím ji online a úvodní 15minutová konzultace je zdarma. Podívej se, <a href="/jak-to-probiha">jak to probíhá</a> a <a href="/pro-koho">pro koho se hodí</a>.</p>
+
+  <h2>Když pomoc hledáš pro blízkého</h2>
+  <p>Netlač a neposmívej se. Zeptej se, co by mu pomohlo, a nabídni třeba doprovod na první návštěvu. Víc najdeš na stránce <a href="/pro-blizke">pro blízké</a>.</p>
+
+  <p class="callout-inline">Článek má informativní charakter a nenahrazuje odbornou péči. Podmínky úhrady se mohou lišit, ověř si je u své pojišťovny.</p>
+
+  <h2>Zdroje</h2>
+  <ul class="rules">
+    <li>NZIP: <a href="https://www.nzip.cz/clanek/725-obsedantne-kompulzivni-porucha-diagnoza-a-lecba" target="_blank" rel="noopener">Obsedantně kompulzivní porucha (OCD): diagnóza a léčba</a>.</li>
+    <li>${F2.SRC.prasko}</li>
+    <li>${F2.SRC.nhs}</li>
+  </ul>
+</article>
+`,
+  });
+}
+
+// ---------- Článek: Dá se OCD vyléčit ----------
+{
+  const a = clanek('da-se-ocd-vylecit');
+  const dateLabel = datumCz(a.date);
+  const popis = 'Dá se OCD vyléčit? Co podle doporučení odborníků pomáhá, jak dlouho zlepšení trvá, co když se příznaky vrátí a jakou roli má peer podpora.';
+  const faq = [
+    ['Dá se OCD zvládnout bez léků?', 'U mírnějších potíží doporučené postupy často začínají psychoterapií, u silnějších se přidávají i léky. Rozhodnutí patří tobě a psychiatrovi.'],
+    ['Za jak dlouho poznám zlepšení?', 'Často až po několika měsících. Pokud se nic nemění, řekni to odborníkovi, plán se dá upravit.'],
+    ['Má smysl začít, když mám OCD už roky?', 'Ano. O pomoc má smysl říct i po mnoha letech.'],
+  ];
+
+  add(`/clanky/${a.slug}`, {
+    art: false,
+    title: `${a.seoTitle} | ${DOMAIN}`,
+    ogTitle: a.seoTitle,
+    crumb: a.seoTitle,
+    ogType: 'article',
+    gloss: true,
+    related: ARTICLES.filter((x) => x.slug !== a.slug).map((x) => '/clanky/' + x.slug).concat(['/vtirave-myslenky', '/typy-ocd', '/pro-blizke']),
+    published: a.date,
+    modified: a.modified || a.date,
+    desc: popis,
+    ogImage: a.img,
+    jsonld: { '@graph': [clanekLd(a, popis), faqLd(faq)] },
+    body: `
+<article class="wrap block prose">
+  <p class="eyebrow"><a href="/clanky">Články</a></p>
+  <h1>${a.title}</h1>
+  <p class="small">Autor: <a href="/o-mne">${AUTHOR}</a> · <time datetime="${a.date}">${dateLabel}</time></p>
+  <img src="${a.img}" width="1200" height="800" alt="Čtyři schody ke zlepšení: říct si o pomoc, odborná péče, běžný den s méně rituály a víc života s menším vlivem OCD." style="border-radius: 20px; margin: .5rem 0 1.5rem;">
+
+  <p>Je to jedna z prvních otázek, kterou si člověk s OCD položí. Krátká odpověď: OCD se dá léčit a řadě lidí se výrazně uleví. Jak velké zlepšení bude a jak dlouho potrvá, se ale u každého liší a nikdo to nemůže slíbit předem.</p>
+
+  <h2>Co znamená „vyléčit“</h2>
+  <p>U OCD nejde o vypínač, kterým se myšlenky vypnou. Nechtěné myšlenky napadají téměř každého. Rozumný cíl je, aby OCD neřídilo tvůj den: aby rituály nezabíraly hodiny, strach nerozhodoval za tebe a bylo zase místo na to, na čem ti záleží. Někomu příznaky téměř ustoupí, jiný se s nimi naučí žít tak, že ho už tolik neomezují.</p>
+
+  <h2>Co podle doporučených postupů pomáhá</h2>
+  <ul class="rules">
+    <li><strong>Psychoterapie</strong>, hlavně kognitivně-behaviorální. Probíhá s odborníkem, krok za krokem a tempem, na kterém se domluvíte.</li>
+    <li><strong>Léky</strong>, nejčastěji antidepresiva ze skupiny SSRI. Předepisuje je psychiatr. Nevysazuj je bez porady s lékařem.</li>
+    <li><strong>Kombinace obojího</strong>, zejména u silnějších potíží.</li>
+    <li><strong>Intenzivnější péče</strong>, například stacionář nebo hospitalizace, pokud má porucha těžký průběh.</li>
+  </ul>
+
+  <h2>Jak dlouho to trvá</h2>
+  <p>Zlepšení obvykle nepřijde za týden. Britská zdravotní služba NHS uvádí, že přínos léčby může být znát až po několika měsících a u léků může trvat až 12 týdnů, než se projeví. Proto má smysl s odborníkem mluvit o tom, co se mění a co ne, a po prvních týdnech to nevzdávat.</p>
+
+  <h2>Když se příznaky vrátí</h2>
+  <p>V náročných obdobích, třeba při stresu, nemoci nebo velké změně, mohou obtíže znovu zesílit. Neznamená to, že dosavadní práce byla zbytečná. Vyplatí se mít s odborníkem předem domluvené, co v takové chvíli uděláš a kdy se ozveš.</p>
+
+  <h2>Co můžeš dělat vedle odborné péče</h2>
+  <ul class="rules">
+    <li>Mluv s odborníkem otevřeně i o tom, co se nedaří nebo za co se stydíš.</li>
+    <li>Sleduj, kolik času ti rituály berou, ať vidíš změnu. Pomoct může <a href="/kolik-casu-mi-bere-ocd">kalkulačka času</a>.</li>
+    <li>Řekni blízkým, jak tě mohou podpořit, aniž by se zapojovali do rituálů. Popisuje to stránka <a href="/pro-blizke">pro blízké</a>.</li>
+    <li>Nezapomínej na spánek, pohyb a kontakt s lidmi. Léčbu to nenahradí, ale do dne to patří.</li>
+  </ul>
+
+  <h2>Pozor na velké sliby</h2>
+  <p>Buď opatrný, když někdo slibuje rychlé nebo zaručené vyléčení. Poctivý odborník ani člověk se zkušeností výsledek zaručit nemůže.</p>
+
+  <h2>Kde začít</h2>
+  <p>Prvním krokem může být praktický lékař, psychiatr nebo klinický psycholog. Přehled najdeš v článku <a href="/clanky/kam-se-obratit-s-ocd">Pomoc s OCD: kam se obrátit</a>. Co OCD je a jak se projevuje, popisuje článek o <a href="/clanky/obsedantne-kompulzivni-porucha">obsedantně-kompulzivní poruše</a>.</p>
+
+  <h2>Jakou roli má peer podpora</h2>
+  <p>Peer mentor není lékař ani terapeut a neléčí. Může ale být oporou: mluvíš s někým, kdo ví, jaké to je, a nemusíš všechno vysvětlovat od začátku. Doplňuje odbornou péči, nenahrazuje ji. Takovou podporu nabízím online, podívej se, <a href="/jak-to-probiha">jak probíhá</a>.</p>
+
+  <h2>Časté otázky o léčbě OCD</h2>
+  ${faq.map(([q, o]) => `<h3>${q}</h3>\n  <p>${o}</p>`).join('\n  ')}
+
+  <p class="callout-inline">Článek má informativní charakter a nenahrazuje odbornou péči. O léčbě rozhoduje odborník spolu s tebou.</p>
+
+  <h2>Zdroje</h2>
+  <ul class="rules">
+    <li>NZIP: <a href="https://www.nzip.cz/clanek/725-obsedantne-kompulzivni-porucha-diagnoza-a-lecba" target="_blank" rel="noopener">Obsedantně kompulzivní porucha (OCD): diagnóza a léčba</a>.</li>
+    <li>NHS: <a href="https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/treatment/" target="_blank" rel="noopener">Treatment of obsessive compulsive disorder (OCD)</a>.</li>
+    <li>${F2.SRC.nice}</li>
+    <li>${F2.SRC.prasko}</li>
   </ul>
 </article>
 `,
@@ -2540,15 +2757,16 @@ for (const t of TYPY_DATA.typy) {
     { h: 'Související typy', html: relatedTypes([...new Set([...full.souvisejici, ...mates])]) },
     { h: 'Konzultace', html: `<p>Chcete si o tom promluvit s někým, kdo OCD zná z vlastní zkušenosti? Ozvěte se na úvodní konzultaci zdarma.</p>${ctaQuiz}` },
   ]);
-  const longTitle = `${t.nazev}: obsese a kompulze | ${DOMAIN}`;
-  const desc = `${t.nazev} u OCD: ${t.kratce} Příklady obsesí a kompulzí, časté mýty a kdy vyhledat odborníka.`;
+  // název s „OCD“ v sobě už „u OCD“ nedostává, ať se slovo neopakuje
+  const oCem = t.nazev.includes('OCD') ? t.nazev : `${t.nazev} u OCD`;
+  const desc = `${oCem}: ${t.kratce} Příklady obsesí a kompulzí, časté mýty a kdy vyhledat odborníka.`;
   contentPage({
     path: `/typy-ocd/${t.slug}`,
-    title: longTitle.length <= 60 ? longTitle : `${t.nazev} u OCD | ${DOMAIN}`,
-    desc: [desc, `${t.nazev} u OCD: ${t.kratce} Příklady obsesí a kompulzí a kdy vyhledat odborníka.`, `${t.nazev} u OCD: ${t.kratce} Příklady a kdy vyhledat odborníka.`].find((d) => d.length <= 160),
+    title: `${t.titulek} | ${DOMAIN}`,
+    desc: [desc, `${oCem}: ${t.kratce} Příklady obsesí a kompulzí a kdy vyhledat odborníka.`, `${oCem}: ${t.kratce} Příklady a kdy vyhledat odborníka.`].find((d) => d.length <= 160),
     ogTitle: t.nazev,
     ogSub: t.kratce,
-    h1: `${esc(t.nazev)}`,
+    h1: esc(t.h1),
     lead: full.lead,
     sectionsHtml,
     sources: [F2.SRC.prasko, F2.SRC.nice, F2.SRC.nhs, ...(['agresivni-vtirave-myslenky', 'sexualni-vtirave-myslenky', 'pure-o'].includes(t.slug) ? [F2.SRC.radomsky] : [])],
@@ -2913,19 +3131,39 @@ writeFileSync(lmFile, JSON.stringify(lastmod, null, 2) + '\n');
 
 writeFileSync(
   join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${indexable
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${indexable
     .map((p) => {
       const csP = p.czPath || p.path;
       const verze = [['cs', csP === '/' ? '/' : csP]];
       for (const j of PRELOZENE_JAZYKY) if (maVerzi(j, csP)) verze.push([j, adresaVerze(j, csP)]);
       const alt = verze.length > 1 ? verze.map(([j, a]) => `\n    <xhtml:link rel="alternate" hreflang="${j}" href="${SITE}${a}"/>`).join('') : '';
-      return `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><lastmod>${lastmod[p.path].date}</lastmod>${alt}${alt ? '\n  ' : ''}</url>`;
+      const cl = csP.startsWith('/clanky/') ? clanek(csP.slice('/clanky/'.length)) : null;
+      const obr = cl?.img ? `\n    <image:image><image:loc>${SITE}${cl.img}</image:loc></image:image>` : '';
+      return `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><lastmod>${lastmod[p.path].date}</lastmod>${alt}${obr}${alt || obr ? '\n  ' : ''}</url>`;
     })
     .join('\n')}\n</urlset>\n`
 );
 writeFileSync(
   join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: SeznamBot\nAllow: /\nDisallow: /api/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /api/\n\nUser-agent: bingbot\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`
+);
+
+// RSS kanál českých článků: další cesta, jak se vyhledávače a čtečky dozvědí o novém textu
+const xml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+writeFileSync(
+  join(OUT, 'feed.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>OCD mentor: články</title>
+<link>${SITE}/clanky</link>
+<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Články o OCD (obsedantně-kompulzivní poruše) od peer mentora s vlastní zkušeností.</description>
+<language>cs</language>
+${[...ARTICLES].reverse().map((a) => `<item><title>${xml(a.title)}</title><link>${SITE}/clanky/${a.slug}</link><guid>${SITE}/clanky/${a.slug}</guid><pubDate>${new Date(a.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${xml(a.excerpt)}</description></item>`).join('\n')}
+</channel>
+</rss>
+`
 );
 
 // llms.txt: stručný popis webu pro AI vyhledávače (https://llmstxt.org)
@@ -2960,6 +3198,9 @@ writeFileSync(
 - [Kontakt](${SITE}/kontakt)
 - [English](${SITE}/en)
 - [Slovensky](${SITE}/sk)
+
+## Články
+${[...ARTICLES].reverse().map((a) => `- [${a.llmsNazev || a.title}](${SITE}/clanky/${a.slug}): ${a.excerpt}`).join('\n')}
 `,
 );
 

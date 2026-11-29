@@ -1049,3 +1049,16 @@ html:not(.js) .nav-sub-arrow { display: none; }
   .hero .cta-split > .btn-ghost, .hero .cta-split .reservanto-button { font-size: .9rem !important; line-height: 1.2 !important; padding: .55rem .6rem !important; min-height: 3rem; justify-content: center; text-align: center; }
   .hero .hero-links { margin-top: .6rem; font-size: .82rem; }
 }
+
+/* Výzva ke konzultaci v tmavém rámečku: druhé tlačítko musí být na tmavém pozadí čitelné */
+.final-cta-box .cta { justify-content: center; }
+.final-cta-box .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, .75); background: transparent; box-shadow: none; }
+.final-cta-box .btn-ghost:hover { color: #fff; background: rgba(255, 255, 255, .14); }
+/* Úvodní stránka na telefonu: články jako úzké řádky, ať stránka zbytečně neroste */
+@media (max-width: 40rem) {
+  .home-articles .article-card { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: .9rem; align-items: start; max-width: none; padding: .8rem; }
+  .home-articles .article-card-img { grid-column: 1; grid-row: 1 / span 2; margin: 0; border-radius: 12px; }
+  .home-articles .article-card .small { grid-column: 2; margin: 0; }
+  .home-articles .article-card h3 { grid-column: 2; margin: .15rem 0 0; font-size: 1rem; line-height: 1.35; }
+  .home-articles .article-card p:last-child { display: none; }
+}

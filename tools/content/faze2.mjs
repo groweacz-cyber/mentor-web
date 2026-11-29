@@ -36,8 +36,7 @@ export const PILIR_VTIRAVE = {
   <li><strong>Akce:</strong> člověk udělá něco, aby napětí rychle povolilo (kompulze, třeba kontrola, ujišťování nebo mentální rituál).</li>
   <li><strong>Úleva:</strong> napětí na chvíli povolí.</li>
   <li><strong>Posílení:</strong> mozek si zapíše, že akce pomohla, takže příště přijde nutkání silnější.</li>
-</ol>
-<p>Jednotlivé fáze si můžete projít v <a href="/#lp-h">interaktivní smyčce na úvodní stránce</a>.</p>`,
+</ol>`,
     },
     {
       h: 'Co to o vás neříká',

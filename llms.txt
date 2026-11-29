@@ -27,3 +27,12 @@
 - [Kontakt](https://ocdmentor.cz/kontakt)
 - [English](https://ocdmentor.cz/en)
 - [Slovensky](https://ocdmentor.cz/sk)
+
+## Články
+- [Co od léčby OCD čekat](https://ocdmentor.cz/clanky/da-se-ocd-vylecit): Co u OCD znamená zlepšení, které postupy doporučují odborníci, jak dlouho to obvykle trvá a co dělat, když se příznaky vrátí.
+- [Pomoc s OCD v Česku: kam se obrátit a co čekat](https://ocdmentor.cz/clanky/kam-se-obratit-s-ocd): Praktický lékař, psychiatr, klinický psycholog, psychoterapeut i peer podpora: kdo s čím pomůže a jak se připravit na první návštěvu.
+- [OCD (obsedantně-kompulzivní porucha): co to je, příznaky a kde hledat pomoc](https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha): Co jsou obsese a kompulze, jak poznat obsedantně-kompulzivní poruchu, proč se smyčka opakuje a kam se obrátit pro odbornou pomoc.
+- [Kompulze a přijetí: Proč cesta ven z OCD nevede přes boj s každou myšlenkou](https://ocdmentor.cz/clanky/kompulze-a-prijeti): Přijetí neznamená souhlasit s vtíravou myšlenkou ani se s ní smířit. Znamená připustit, že je přítomná, a přesto nejednat kompulzí. Jak to v praxi vypadá a kdy se přijetí samo stane další kompulzí.
+- [Proč nutkání přichází ve vlnách: Nemusíš na každé nutkání reagovat](https://ocdmentor.cz/clanky/proc-nutkani-prichazi-ve-vlnach): Úzkost a nutkání při OCD nepřichází rovnoměrně, ale ve vlnách, které rostou, vrcholí a zase opadají. Jak takovou vlnu poznat a jak ji nechat projít bez kompulze.
+- [Proč ujištění krmí OCD: Když hledání jistoty udržuje úzkost při životě](https://ocdmentor.cz/clanky/proc-ujisteni-krmi-ocd): Proč ujišťování přináší jen krátkodobou úlevu a dlouhodobě OCD udržuje, a co dělat místo opakovaného hledání jistoty u blízkých, na internetu i u umělé inteligence.
+- [Druhy OCD: 9 typů, jejich příznaky a možnosti léčby](https://ocdmentor.cz/clanky/druhy-ocd-9-typu): OCD nemusí být jen mytí rukou. Přehled devíti tematických podob OCD, jejich typických příznaků a toho, jak se obsedantně-kompulzivní porucha léčí.

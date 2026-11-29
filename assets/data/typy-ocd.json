@@ -25,6 +25,8 @@
   "typy": [
     {
       "slug": "zdravotni-ocd",
+      "titulek": "Zdravotní OCD: strach z nemocí",
+      "h1": "Zdravotní OCD: strach z nemocí",
       "nazev": "Zdravotní OCD",
       "kategorie": "zdravi",
       "kratce": "Strach z nemoci, kontrola těla a hledání jistoty, že jsem zdravý.",
@@ -33,6 +35,8 @@
     },
     {
       "slug": "kontrolovani",
+      "titulek": "Kontrolování u OCD: zámky, spotřebiče",
+      "h1": "Kontrolování u OCD",
       "nazev": "Kontrolování",
       "kategorie": "kontrola",
       "kratce": "Opakované kontroly zámků, spotřebičů a vlastních činů z obavy, že způsobím škodu.",
@@ -41,6 +45,8 @@
     },
     {
       "slug": "vztahove-ocd",
+      "titulek": "Vztahové OCD: pochybnosti o vztahu",
+      "h1": "Vztahové OCD",
       "nazev": "Vztahové OCD",
       "kategorie": "vztahy",
       "kratce": "Neustálé pochybnosti o vztahu, o partnerovi nebo o vlastních citech.",
@@ -49,6 +55,8 @@
     },
     {
       "slug": "kontaminace",
+      "titulek": "OCD z nákazy a špíny: mytí a čištění",
+      "h1": "Kontaminace: OCD a strach z nákazy",
       "nazev": "Kontaminace",
       "kategorie": "poradek",
       "kratce": "Strach z nečistoty, nákazy nebo chemikálií a rituály kolem mytí a čištění.",
@@ -57,6 +65,8 @@
     },
     {
       "slug": "symetrie-just-right",
+      "titulek": "Symetrie u OCD: potřeba „akorát“",
+      "h1": "Symetrie a „just right“ u OCD",
       "nazev": "Symetrie a „just right“",
       "kategorie": "poradek",
       "kratce": "Potřeba, aby věci byly přesně „akorát“, souměrné nebo ve správném pořadí.",
@@ -65,6 +75,8 @@
     },
     {
       "slug": "agresivni-vtirave-myslenky",
+      "titulek": "Agresivní vtíravé myšlenky u OCD",
+      "h1": "Agresivní vtíravé myšlenky u OCD",
       "nazev": "Agresivní vtíravé myšlenky",
       "kategorie": "myslenky",
       "kratce": "Nechtěné myšlenky nebo obrazy, že někomu ublížím, i když to vůbec nechci.",
@@ -73,6 +85,8 @@
     },
     {
       "slug": "sexualni-vtirave-myslenky",
+      "titulek": "Sexuální vtíravé myšlenky u OCD",
+      "h1": "Sexuální vtíravé myšlenky u OCD",
       "nazev": "Sexuální vtíravé myšlenky",
       "kategorie": "myslenky",
       "kratce": "Nechtěné sexuální myšlenky nebo obrazy, které vyvolávají hanbu a strach.",
@@ -81,6 +95,8 @@
     },
     {
       "slug": "skrupulozita",
+      "titulek": "Skrupulozita: náboženské a morální OCD",
+      "h1": "Skrupulozita: morální a náboženské OCD",
       "nazev": "Skrupulozita",
       "kategorie": "vztahy",
       "kratce": "Přehnané pochybnosti o tom, zda jsem morálně v pořádku nebo zda jsem nezhřešil.",
@@ -89,6 +105,8 @@
     },
     {
       "slug": "pure-o",
+      "titulek": "Pure O: OCD bez viditelných rituálů",
+      "h1": "Pure O: OCD bez viditelných rituálů",
       "nazev": "Pure O",
       "kategorie": "myslenky",
       "kratce": "OCD s obsesemi a rituály odehrávajícími se hlavně v hlavě, zvenku nevidět.",
@@ -97,6 +115,8 @@
     },
     {
       "slug": "senzomotoricke-ocd",
+      "titulek": "Senzomotorické OCD: dýchání a mrkání",
+      "h1": "Senzomotorické OCD",
       "nazev": "Senzomotorické OCD",
       "kategorie": "zdravi",
       "kratce": "Neustálé vnímání dýchání, mrkání, polykání nebo jiných tělesných vjemů.",
@@ -105,6 +125,8 @@
     },
     {
       "slug": "existencialni-ocd",
+      "titulek": "Existenciální OCD: otázky bez odpovědi",
+      "h1": "Existenciální OCD",
       "nazev": "Existenciální OCD",
       "kategorie": "vztahy",
       "kratce": "Neodbytné otázky o smyslu, realitě, existenci nebo smrti, na které chci jistou odpověď.",
@@ -113,6 +135,8 @@
     },
     {
       "slug": "magicke-mysleni",
+      "titulek": "Magické myšlení u OCD: čísla a rituály",
+      "h1": "Magické myšlení u OCD",
       "nazev": "Magické myšlení",
       "kategorie": "poradek",
       "kratce": "Přesvědčení, že myšlenka, číslo nebo rituál ovlivní, zda se něco stane.",
@@ -121,6 +145,8 @@
     },
     {
       "slug": "hyperzodpovednost",
+      "titulek": "Hyperzodpovědnost u OCD: pocit viny",
+      "h1": "Hyperzodpovědnost u OCD",
       "nazev": "Hyperzodpovědnost",
       "kategorie": "kontrola",
       "kratce": "Přehnaný pocit, že jsem odpovědný za to, aby se nikomu nic nestalo.",
@@ -129,6 +155,8 @@
     },
     {
       "slug": "real-event-ocd",
+      "titulek": "Real event OCD: pochybnosti o minulosti",
+      "h1": "Real-event OCD",
       "nazev": "Real-event OCD",
       "kategorie": "kontrola",
       "kratce": "Pochybnosti o skutečných událostech z minulosti: neudělal jsem tehdy něco špatně?",
@@ -137,6 +165,8 @@
     },
     {
       "slug": "emetofobni-ocd",
+      "titulek": "Emetofobie a OCD: strach ze zvracení",
+      "h1": "Emetofobní OCD: strach ze zvracení",
       "nazev": "Emetofobní OCD",
       "kategorie": "zdravi",
       "kratce": "Strach ze zvracení a rituály, které mají zvracení předejít.",
@@ -145,6 +175,8 @@
     },
     {
       "slug": "perfekcionisticke-ocd",
+      "titulek": "Perfekcionistické OCD: nikdy dost dobré",
+      "h1": "Perfekcionistické OCD",
       "nazev": "Perfekcionistické OCD",
       "kategorie": "poradek",
       "kratce": "Potřeba, aby něco bylo dokonalé nebo „akorát“, a nekonečné opravování.",
@@ -153,6 +185,8 @@
     },
     {
       "slug": "zpovedni-ocd",
+      "titulek": "Zpovědní OCD: nutkání se přiznávat",
+      "h1": "Zpovědní OCD",
       "nazev": "Zpovědní OCD",
       "kategorie": "vztahy",
       "kratce": "Nutkání se přiznávat nebo ověřovat, zda jsem neudělal něco špatně.",
@@ -161,6 +195,8 @@
     },
     {
       "slug": "strach-ze-zesileni",
+      "titulek": "Strach ze zešílení u OCD",
+      "h1": "Strach ze zešílení u OCD",
       "nazev": "Strach ze zešílení",
       "kategorie": "myslenky",
       "kratce": "Obava ze ztráty kontroly nebo zdravého rozumu.",

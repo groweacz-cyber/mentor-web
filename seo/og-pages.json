@@ -336,6 +336,48 @@
     "portrait": false
   },
   {
+    "slug": "clanky-kam-se-obratit-s-ocd",
+    "text": "Pomoc s OCD: kam se obrátit",
+    "sub": "",
+    "art": "/assets/img/clanky/kam-se-obratit-s-ocd.webp",
+    "portrait": false
+  },
+  {
+    "slug": "en-articles-where-to-get-help-for-ocd",
+    "text": "Help for OCD: where to turn",
+    "sub": "",
+    "art": "/assets/img/clanky/kam-se-obratit-s-ocd.webp",
+    "portrait": false
+  },
+  {
+    "slug": "sk-clanky-kam-sa-obratit-s-ocd",
+    "text": "Pomoc s OCD: kam sa obrátiť",
+    "sub": "",
+    "art": "/assets/img/clanky/kam-se-obratit-s-ocd.webp",
+    "portrait": false
+  },
+  {
+    "slug": "clanky-da-se-ocd-vylecit",
+    "text": "Dá se OCD vyléčit? Co pomáhá",
+    "sub": "",
+    "art": "/assets/img/clanky/da-se-ocd-vylecit.webp",
+    "portrait": false
+  },
+  {
+    "slug": "en-articles-can-ocd-be-cured",
+    "text": "Can OCD be cured? What helps",
+    "sub": "",
+    "art": "/assets/img/clanky/da-se-ocd-vylecit.webp",
+    "portrait": false
+  },
+  {
+    "slug": "sk-clanky-da-sa-ocd-vyliecit",
+    "text": "Dá sa OCD vyliečiť? Čo pomáha",
+    "sub": "",
+    "art": "/assets/img/clanky/da-se-ocd-vylecit.webp",
+    "portrait": false
+  },
+  {
     "slug": "kontakt",
     "text": "Kontakt a rezervace konzultace",
     "sub": "",

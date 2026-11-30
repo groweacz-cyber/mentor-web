@@ -1013,9 +1013,6 @@ html:not(.js) .nav-sub-arrow { display: none; }
 @media (max-width: 40rem) { .consultant { grid-template-columns: 1fr; } .consultant-photo { width: 100%; height: 12rem; } }
 
 /* Nabídka bezplatné úvodní konzultace pod úvodním odstavcem */
-.free-hook { margin: 1.1rem 0 .2rem; padding: .85rem 1.1rem; background: linear-gradient(135deg, #fff3cd, #ffe6cf); border: 2px solid var(--sun); border-radius: 18px; box-shadow: 0 12px 28px -16px rgba(180, 83, 9, .55); }
-.free-hook p { margin: 0; line-height: 1.45; color: var(--ink); }
-.free-hook strong { display: block; font-size: 1.1rem; }
 
 /* Poznámka k cenám */
 .price-vat { margin: .35rem 0 .6rem; font-size: .82rem; font-style: italic; color: var(--ink-soft); }
@@ -1043,16 +1040,9 @@ html:not(.js) .nav-sub-arrow { display: none; }
   .hero .eyebrow { font-size: .66rem; margin: .2rem 0 .3rem; letter-spacing: .06em; }
   .hero h1 { font-size: 1.85rem; margin-bottom: .45rem; }
   .hero .lead { font-size: .98rem; line-height: 1.45; margin: .3rem 0; }
-  .hero .free-hook { margin: .55rem 0 0; padding: .55rem .8rem; border-radius: 14px; }
-  .hero .free-hook p { font-size: .86rem; line-height: 1.35; }
-  .hero .free-hook strong { font-size: .96rem; }
   .hero .cta { margin-top: .6rem; }
 }
 @media (max-width: 40rem) {
-  .hero .cta-stack { gap: .5rem; max-width: none; }
-  .hero .cta-stack .reservanto-widget .reservanto-button.reservanto-button { font-size: .98rem !important; padding: .6rem .9rem !important; }
-  .hero .cta-stack > .btn { font-size: .92rem; min-height: 2.75rem; padding-top: .45rem; padding-bottom: .45rem; }
-  .hero .hero-links { margin-top: .6rem; font-size: .82rem; }
 }
 
 /* Výzva ke konzultaci v tmavém rámečku: druhé tlačítko musí být na tmavém pozadí čitelné */
@@ -1089,3 +1079,73 @@ html:not(.js) .nav-sub-arrow { display: none; }
 /* Placené sezení odlišené od bezplatné konzultace (Reservanto dává všem tlačítkům stejné barvy) */
 .reservanto-widget:not(.rsv-zdarma) .reservanto-button { background: #1b2a41 !important; box-shadow: none !important; }
 .reservanto-widget:not(.rsv-zdarma) .reservanto-button:hover { background: #25406b !important; }
+
+/* ===== Úvod: nabídka a hlavní tlačítko v jednom bloku, pod ním dvě menší volby, drobný text přes celou šířku ===== */
+.hero .hero-grid { grid-template-areas: "text scene" "small small"; row-gap: .9rem; }
+.hero .hero-text { grid-area: text; }
+.hero .scene-wrap { grid-area: scene; }
+.hero .hero-small { grid-area: small; border-top: 1px solid var(--line); padding-top: .6rem; }
+.hero-small p { margin: .2rem 0 0; font-size: .8rem; line-height: 1.45; }
+.hero-small .hero-links { font-size: .86rem; }
+
+.hero-offer { margin-top: 1rem; padding: .8rem .8rem .9rem; background: linear-gradient(135deg, #fff3cd, #ffe6cf); border: 2px solid var(--sun); border-radius: 22px; box-shadow: 0 20px 40px -22px rgba(180, 83, 9, .65); text-align: center; }
+.hero-offer .free-hook p { margin: 0 .2rem .75rem; font-size: .9rem; line-height: 1.4; color: var(--ink); text-wrap: balance; }
+.hero-offer .free-hook strong { display: block; font-size: 1.08rem; margin-bottom: .1rem; }
+.hero-offer .reservanto-widget.reservanto-widget { display: flex !important; width: 100%; min-height: 4.5rem; margin: 0; }
+.hero-offer .reservanto-widget .reservanto-button.reservanto-button.reservanto-button {
+  position: relative !important; width: 100% !important; min-height: 4.5rem !important; border-radius: 16px !important;
+  font-size: 1.07rem !important; padding: .7rem 2.5rem !important;
+}
+.hero-offer .reservanto-button::after { content: "\2192"; position: absolute; right: .55rem; top: 50%; transform: translateY(-50%); width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #fff; color: #1f6b46; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 800; }
+
+.hero-alt { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .75rem; }
+.hero-alt > .btn, .hero-alt .reservanto-widget.reservanto-widget { display: flex !important; width: 100%; min-height: 3rem; margin: 0; }
+.hero-alt > .btn, .hero .hero-alt .reservanto-widget .reservanto-button.reservanto-button.reservanto-button {
+  width: 100% !important; min-height: 3rem !important; box-sizing: border-box !important; justify-content: center; text-align: center;
+  padding: .45rem .6rem !important; border-radius: 14px !important; font-size: .86rem !important; line-height: 1.25 !important;
+}
+.hero .hero-alt .reservanto-widget .reservanto-button.reservanto-button.reservanto-button {
+  background: transparent !important; color: var(--ink) !important; border: 2px solid var(--ink) !important; box-shadow: none !important; animation: none !important;
+}
+.hero .hero-alt .reservanto-widget .reservanto-button.reservanto-button.reservanto-button:hover { background: var(--ink) !important; color: #fff !important; transform: none; }
+@media (min-width: 52.01rem) {
+  .hero-offer .free-hook p { font-size: .95rem; }
+  .hero-offer .reservanto-widget .reservanto-button.reservanto-button.reservanto-button { font-size: 1.18rem !important; padding: .75rem 3.2rem !important; }
+  .hero-offer .reservanto-button::after { right: .8rem; width: 2.1rem; height: 2.1rem; font-size: 1.25rem; }
+}
+@media (max-width: 52rem) {
+  .hero .hero-grid { grid-template-areas: "text" "small" "scene"; row-gap: .7rem; }
+  .hero .scene-wrap { margin-top: .8rem; }
+}
+@media (max-width: 36rem) {
+  .hero-offer { margin-top: .6rem; padding: .6rem .6rem .7rem; border-radius: 18px; }
+  .hero-offer .free-hook p { font-size: .84rem; line-height: 1.35; margin-bottom: .6rem; }
+  .hero-offer .free-hook strong { font-size: .98rem; }
+}
+
+/* Pruh „Jak moc vás dnes nutkání ovládá?“ přes celou šířku obsahu, obsah na střed */
+.sc-card { position: relative; overflow: hidden; max-width: none; text-align: center; padding-top: 1.9rem; background: linear-gradient(180deg, var(--surface), rgba(255, 240, 196, .45)); }
+.sc-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--rainbow); }
+.sc-card .field, .sc-card .sc-msg { max-width: 46rem; margin-left: auto; margin-right: auto; }
+.sc-card .sc-cta { justify-content: center; }
+
+/* Úvod na počítači nízký: nadpis na dva řádky, popisky na jeden, ať je rezervace vidět hned */
+.hero-small p { max-width: none; }
+@media (min-width: 52.01rem) {
+  .hero { padding-top: 1.2rem; }
+  .hero .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); row-gap: .7rem; }
+  .hero .eyebrow { font-size: .7rem; letter-spacing: .05em; margin: 0 0 .4rem; }
+  .hero h1 { font-size: 2.6rem; margin: 0 0 .5rem; }
+  .hero .lead { font-size: 1.02rem; line-height: 1.5; margin: 0; }
+  .hero-offer { margin-top: .8rem; padding: .7rem .8rem .8rem; }
+  .hero-offer .free-hook p { margin-bottom: .55rem; font-size: .88rem; text-wrap: pretty; }
+  .hero-offer .reservanto-widget.reservanto-widget, .hero-offer .reservanto-widget .reservanto-button.reservanto-button.reservanto-button { min-height: 4rem !important; }
+  .hero-alt { margin-top: .6rem; }
+  .hero-alt > .btn, .hero-alt .reservanto-widget.reservanto-widget, .hero .hero-alt .reservanto-widget .reservanto-button.reservanto-button.reservanto-button { min-height: 2.7rem !important; }
+  .hero-alt > .btn { padding-top: .3rem !important; padding-bottom: .3rem !important; }
+}
+/* Nejužší telefony: bez šipky, ať se popisek hlavního tlačítka vejde na dva řádky */
+@media (max-width: 23.4rem) {
+  .hero-offer .reservanto-widget .reservanto-button.reservanto-button.reservanto-button { padding: .7rem .6rem !important; }
+  .hero-offer .reservanto-button::after { display: none; }
+}

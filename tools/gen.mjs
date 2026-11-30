@@ -29,11 +29,14 @@ const bookDiv = `<div class="reservanto-widget" data-text="Domluvit si konzultac
 const bookScript = `<script defer id="reservanto-widget-script" type="text/javascript" src="https://booking.reservanto.cz/Script/reservanto-script.js?id=25616"></script>`;
 // Bezplatná úvodní konzultace: Reservanto ukáže jen tuto službu (číslo 121756 v Reservantu), takže se přes tohle tlačítko
 // nedá objednat nic placeného. Proto před ním není okno se souhlasy k ceně a odstoupení (třída rsv-zdarma, viz rezervace-souhlas.js).
+const TEXT_ZDARMA = 'Domluvit si úvodní 15\u00a0min online konzultaci zdarma';
 const bookDivFree = bookDiv
   .replace('class="reservanto-widget"', 'class="reservanto-widget rsv-zdarma"')
   .replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121756"')
-  .replace('data-text="Domluvit si konzultaci"', 'data-text="Domluvit si konzultaci zdarma"');
+  .replace('data-text="Domluvit si konzultaci"', `data-text="${TEXT_ZDARMA}"`);
 const bookDivPaid = (text) => bookDiv.replace('data-text="Domluvit si konzultaci"', `data-text="${text}"`).replace('data-color-bg="#1f6b46"', 'data-color-bg="#1b2a41"').replace('data-color-bg-hover="#2a7f5b"', 'data-color-bg-hover="#25406b"');
+// Pro ty, kdo už úvodní konzultaci měli: jen placená sezení, předvybrané navazující. Souhlasy se před ním ukazují.
+const bookDivFollow = bookDivPaid('Rezervovat navazující konzultaci').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
 const poznZdarma = '<p class="small rsv-note">Rezervací bezplatné konzultace berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
 const bookBtn = () => `${bookDivFree}\n${bookScript}`;
 const SITE = 'https://ocdmentor.cz';
@@ -927,10 +930,12 @@ add('/', {
       <div class="free-hook rise" style="--d:.42s">
         <p><strong>Úvodní 15minutová konzultace je zdarma.</strong> Nemusíte nic připravovat ani se k ničemu zavazovat. Stačí se ozvat.</p>
       </div>
-      <div class="cta cta-split rise" style="--d:.5s">
-        ${bookBtn()}
+      <div class="cta cta-stack rise" style="--d:.5s">
+        ${bookDivFree}
+        ${bookDivFollow}
         <a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Konzultace">Napsat zprávu</a>
       </div>
+      ${bookScript}
       <p class="hero-links rise" style="--d:.55s">Netroufáte si hned rezervovat? Stačí napsat „mám zájem“, zdravotní podrobnosti do e-mailu nepište. <a href="/jak-to-probiha">Jak to probíhá</a></p>
       <div class="rise" style="--d:.57s">${poznZdarma}</div>
       <p class="small note rise" style="--d:.6s">Peer podpora, ne terapie ani krizová pomoc. V akutní krizi ${CRISIS}. <a href="/o-mne#hranice">Moje hranice</a></p>
@@ -1229,7 +1234,7 @@ const programServiceNode = (p, jaz = 'cs') => {
     offers: { '@type': 'Offer', name: jaz === 'en' ? `${pp.nazev}: ${p.pocetSetkani} meetings of ${p.delkaMinut} minutes` : `${pp.nazev}: ${p.pocetSetkani} setkání po ${p.delkaMinut} minutách`, price: String(p.cena), priceCurrency: 'CZK', url },
   };
 };
-const bookBtnEn = () => `${bookDivFree.replace('data-text="Domluvit si konzultaci zdarma"', 'data-text="Book a free consultation"')}\n${bookScript}\n  <p class="small">The booking calendar opens in Czech. If you prefer, write to me at <a href="mailto:ocdmentor@gmail.com">ocdmentor@gmail.com</a>.</p>`;
+const bookBtnEn = () => `${bookDivFree.replace(`data-text="${TEXT_ZDARMA}"`, 'data-text="Book a free 15\u00a0min online consultation"')}\n${bookScript}\n  <p class="small">The booking calendar opens in Czech. If you prefer, write to me at <a href="mailto:ocdmentor@gmail.com">ocdmentor@gmail.com</a>.</p>`;
 
 add('/seminare', {
   title: 'Online semináře o OCD pro vás i blízké | ocdmentor.cz',
@@ -2482,10 +2487,11 @@ add('/kontakt', {
     <div>
       <h1>Kontakt</h1>
       <p class="lead">Nejjednodušší je domluvit si konzultaci, nebo mi napsat.</p>
-      <div class="cta">
-        ${bookBtn()}
-        ${bookDivPaid('Objednat placené sezení')}
+      <div class="cta cta-stack">
+        ${bookDivFree}
+        ${bookDivFollow}
       </div>
+      ${bookScript}
       ${poznZdarma}
     </div>
     <img class="contact-art" src="/assets/img/kontakt-ilustrace.webp" width="640" height="585" alt="" loading="eager">
@@ -2903,7 +2909,7 @@ const PRO_BLIZKE_UVOD = `<section class="wrap block prose">
   <p>OCD se často udržuje i dobře míněnou pomocí: když za člověka kontrolujeme, odpovídáme na stále stejné otázky nebo se vyhýbáme věcem, které spouštějí strach. Zvenku to vypadá jako laskavost, ale strach to z dlouhodobého hlediska krmí. Dá se to dělat jinak, bez vyčítání sobě i blízkému.</p>
   <p>Na semináři „Když OCD žije vedle vás“ vám z pohledu člověka, který OCD zná z vlastního života, ukážu, co pomáhá a co škodí a jak si přitom zachovat vlastní život. Nejsem psycholog ani terapeut, neposkytuji rodinnou terapii ani radu k vašemu konkrétnímu případu.</p>
   <p class="cta"><a class="btn btn-cta" href="${SEM_ADRESA['pro-blizke']}">Zobrazit seminář pro blízké</a></p>
-  <div class="cta-konzultace">${bookDivFree.replace('data-text="Domluvit si konzultaci zdarma"', 'data-text="Úvodní konzultace zdarma"')}
+  <div class="cta-konzultace">${bookDivFree.replace(`data-text="${TEXT_ZDARMA}"`, 'data-text="Úvodní konzultace zdarma"')}
 ${bookScript}
 ${poznZdarma}</div>
   <div class="callout-inline disclaimer sem-box" role="note">

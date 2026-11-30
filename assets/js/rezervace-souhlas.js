@@ -47,6 +47,15 @@
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('.reservanto-button') : null;
     if (!btn) return;
+    // Bezplatná konzultace (tlačítko omezené jen na ni): nic se neplatí, souhlasy k ceně a odstoupení tu nejsou potřeba.
+    if (btn.closest('.rsv-zdarma')) {
+      // Okno Reservanta otevřeme sami: tlačítko má záložní odkaz na /kontakt a bez preventDefault by tam stránka odešla.
+      if (typeof btn.onclick !== 'function') return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      btn.onclick.call(btn);
+      return;
+    }
     e.stopImmediatePropagation();
     e.preventDefault();
     resetModal();   // reset state first (clears pending, unchecks both boxes, disables)

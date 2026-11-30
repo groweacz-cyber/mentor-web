@@ -109,3 +109,19 @@ test('upozornění, že e-mail a WhatsApp nejsou vhodné pro citlivé údaje, je
   assert.match(nacti('kontakt/index.html'), /class="callout-inline"><strong>E-mail ani WhatsApp nejsou vhodné pro citlivé údaje\.<\/strong>/);
   assert.match(nacti('ochrana-osobnich-udaju/index.html'), /class="callout-inline"><strong>Upozornění:<\/strong> e-mail ani WhatsApp nejsou vhodné/);
 });
+
+test('bezplatná konzultace má vlastní tlačítko omezené jen na ni a bez okna se souhlasy; placená sezení souhlasy mají', () => {
+  const widgety = (p) => [...readFileSync(join(ROOT, p), 'utf8').matchAll(/<div class="reservanto-widget[^"]*"[^>]*>/g)].map((m) => m[0]);
+  for (const p of ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'pro-blizke/index.html', 'seminare/index.html', 'en/index.html', 'sk/index.html']) {
+    for (const w of widgety(p)) {
+      // zdarma ⇔ omezení na bezplatnou službu: bez omezení by šlo bez souhlasů objednat i placené sezení
+      assert.equal(w.includes('rsv-zdarma'), w.includes('data-allowedserviceids="121756"'), `${p}: ${w.slice(0, 80)}`);
+    }
+    assert.ok(widgety(p).some((w) => w.includes('rsv-zdarma')), `${p}: tlačítko bezplatné konzultace`);
+    assert.ok(readFileSync(join(ROOT, p), 'utf8').includes('rsv-note'), `${p}: odkaz na podmínky u tlačítka`);
+  }
+  assert.equal(widgety('jak-to-probiha/index.html').filter((w) => !w.includes('rsv-zdarma')).length, 2, 'dvě placené položky ceníku se souhlasy');
+  const js = readFileSync(join(ROOT, 'assets/js/rezervace-souhlas.js'), 'utf8');
+  assert.ok(js.indexOf("btn.closest('.rsv-zdarma')") < js.indexOf('modal.showModal()'), 'výjimka je před otevřením okna');
+  assert.match(js.slice(js.indexOf("btn.closest('.rsv-zdarma')"), js.indexOf('modal.showModal()')), /preventDefault\(\);\s*btn\.onclick\.call\(btn\);/, 'otevře kalendář a neodejde na záložní odkaz');
+});

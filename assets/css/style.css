@@ -1077,3 +1077,10 @@ html:not(.js) .nav-sub-arrow { display: none; }
 .mail-actions { display: flex; flex-direction: column; gap: .6rem; }
 .mail-actions .btn { justify-content: center; text-align: center; }
 .mail-actions .linklike { align-self: center; margin-top: .2rem; }
+
+/* Poznámka pod tlačítkem bezplatné konzultace */
+.rsv-note { margin: .5rem 0 0; font-size: .8rem; line-height: 1.45; color: var(--ink-soft); }
+
+/* Placené sezení odlišené od bezplatné konzultace (Reservanto dává všem tlačítkům stejné barvy) */
+.reservanto-widget:not(.rsv-zdarma) .reservanto-button { background: #1b2a41 !important; box-shadow: none !important; }
+.reservanto-widget:not(.rsv-zdarma) .reservanto-button:hover { background: #25406b !important; }

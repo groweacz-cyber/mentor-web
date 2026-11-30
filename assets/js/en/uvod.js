@@ -47,7 +47,7 @@
   var bookLinks = document.querySelectorAll('[data-book]');
   for (var bi = 0; bi < bookLinks.length; bi++) {
     bookLinks[bi].addEventListener('click', function (e) {
-      var widgetBtn = document.querySelector('.reservanto-button');
+      var widgetBtn = document.querySelector('.rsv-zdarma .reservanto-button') || document.querySelector('.reservanto-button');
       if (widgetBtn) {
         e.preventDefault();
         widgetBtn.click();

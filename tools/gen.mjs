@@ -39,6 +39,17 @@ const bookDivPaid = (text) => bookDiv.replace('data-text="Domluvit si konzultaci
 const bookDivFollow = bookDivPaid('Rezervovat navazující konzultaci').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
 const poznZdarma = '<p class="small rsv-note">Rezervací bezplatné konzultace berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
 const bookBtn = () => `${bookDivFree}\n${bookScript}`;
+// Záložní tlačítko uvnitř každého widgetu: je na stránce od první chvíle (skript Reservanta se spouští až po načtení
+// celé stránky) a ten ho pak vymění za své. Když se nenačte vůbec, vede rovnou na rezervační stránku Reservanta.
+// U placených sezení vede bez skriptu jen na /kontakt; na Reservanto pošle až rezervace-souhlas.js po potvrzení souhlasů.
+const sZalohou = (html) => html.replace(/<div class="(reservanto-widget[^"]*)"([^>]*)><\/div>/g, (m, cls, attrs) => {
+  const text = /data-text="([^"]*)"/.exec(attrs)?.[1];
+  if (!text) return m;
+  const sluzby = /data-allowedserviceids="([^"]*)"/.exec(attrs)?.[1];
+  const adresa = `https://booking.reservanto.cz/Modal/?id=25616${sluzby ? `&amp;sIds=${sluzby}` : ''}`;
+  const kam = cls.includes('rsv-zdarma') ? `href="${adresa}"` : `href="/kontakt" data-rsv="${adresa}"`;
+  return `<div class="${cls}"${attrs}><a class="reservanto-button rsv-zaloha" ${kam} rel="nofollow">${text}</a></div>`;
+});
 const SITE = 'https://ocdmentor.cz';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Obsah stránky „Jak to probíhá“ (kroky, ceník, FAQ) je v repozitáři: assets/data/jak-to-probiha.json
@@ -554,6 +565,7 @@ function page({ path: pathArg, title, desc, body, jsonld, noindex, robots, scrip
     .replace(/<section class="wrap block/g, '<section class="wrap block reveal')
 ;
   if (art) b = b.replace('<section class="wrap page-head">', '<section class="wrap page-head">' + miniScene());
+  b = sZalohou(b);
   if (!L && gloss && (draft || glossAlways || CFG.glossaryOnPublicPages)) b = glossify(b);
   if (L && native) b = '<!--EN:NATIVE-->' + b + '<!--/EN:NATIVE-->';
 

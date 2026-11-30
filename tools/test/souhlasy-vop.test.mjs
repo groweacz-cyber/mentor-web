@@ -125,3 +125,20 @@ test('bezplatná konzultace má vlastní tlačítko omezené jen na ni a bez okn
   assert.ok(js.indexOf("btn.closest('.rsv-zdarma')") < js.indexOf('modal.showModal()'), 'výjimka je před otevřením okna');
   assert.match(js.slice(js.indexOf("btn.closest('.rsv-zdarma')"), js.indexOf('modal.showModal()')), /preventDefault\(\);\s*btn\.onclick\.call\(btn\);/, 'otevře kalendář a neodejde na záložní odkaz');
 });
+
+test('záložní tlačítko Reservanta: je v každém widgetu, zdarma vede na rezervační stránku, placené až po souhlasech', () => {
+  for (const p of ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'en/index.html', 'sk/index.html', 'pro-blizke/index.html']) {
+    const html = readFileSync(join(ROOT, p), 'utf8');
+    const widgety = [...html.matchAll(/<div class="(reservanto-widget[^"]*)"[^>]*>([\s\S]*?)<\/div>/g)];
+    assert.ok(widgety.length, p);
+    for (const [, cls, uvnitr] of widgety) {
+      assert.match(uvnitr, /^<a class="reservanto-button rsv-zaloha" [^>]+>[^<]+<\/a>$/, `${p}: záložní tlačítko`);
+      if (cls.includes('rsv-zdarma')) assert.match(uvnitr, /href="https:\/\/booking\.reservanto\.cz\/Modal\/\?id=25616&amp;sIds=121756"/, p);
+      else {
+        assert.doesNotMatch(uvnitr, /href="https:/, `${p}: placené nesmí vést na Reservanto bez souhlasů`);
+        assert.match(uvnitr, /data-rsv="https:\/\/booking\.reservanto\.cz\/Modal\/\?id=25616/, p);
+      }
+    }
+    assert.match(html, /rezervace-souhlas\.js/, `${p}: skript se souhlasy`);
+  }
+});

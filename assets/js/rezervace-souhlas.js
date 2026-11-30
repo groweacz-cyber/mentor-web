@@ -23,6 +23,11 @@
   consentVop.addEventListener('change', refresh);
   consentStart.addEventListener('change', refresh);
 
+  // Záložní tlačítko (než se načte skript Reservanta, nebo když se nenačte): rezervační stránka se stejným tvarem adresy, jaký používá Reservanto na mobilu.
+  function strankaRezervace(adresa) {
+    return adresa + '#' + encodeURIComponent(window.location.href);
+  }
+
   confirm.addEventListener('click', function () {
     if (!(consentVop.checked && consentStart.checked)) return;
     var btn = pending;
@@ -30,6 +35,8 @@
     modal.close();
     if (btn && typeof btn.onclick === 'function') {
       btn.onclick.call(btn);
+    } else if (btn && btn.getAttribute('data-rsv')) {
+      window.location.assign(strankaRezervace(btn.getAttribute('data-rsv')));
     }
   });
 
@@ -50,7 +57,10 @@
     // Bezplatná konzultace (tlačítko omezené jen na ni): nic se neplatí, souhlasy k ceně a odstoupení tu nejsou potřeba.
     if (btn.closest('.rsv-zdarma')) {
       // Okno Reservanta otevřeme sami: tlačítko má záložní odkaz na /kontakt a bez preventDefault by tam stránka odešla.
-      if (typeof btn.onclick !== 'function') return;
+      if (typeof btn.onclick !== 'function') { // záložní odkaz vede rovnou na rezervační stránku; adresu dorovnáme jako u Reservanta
+        if (btn.classList.contains('rsv-zaloha')) btn.hash = encodeURIComponent(window.location.href);
+        return;
+      }
       e.stopImmediatePropagation();
       e.preventDefault();
       btn.onclick.call(btn);

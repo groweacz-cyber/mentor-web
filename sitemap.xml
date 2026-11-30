@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://ocdmentor.cz/</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk"/>
@@ -135,146 +135,164 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/about"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/o-mne"/>
   </url>
-  <url><loc>https://ocdmentor.cz/clanky</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/clanky</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en/articles</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en/articles</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/clanky</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/clanky</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky"/>
   </url>
-  <url><loc>https://ocdmentor.cz/clanky/druhy-ocd-9-typu</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/clanky/druhy-ocd-9-typu</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/druhy-ocd-9-typu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/nine-types-of-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/druhy-ocd-9-typov"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/druhy-ocd.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/en/articles/nine-types-of-ocd</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en/articles/nine-types-of-ocd</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/druhy-ocd-9-typu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/nine-types-of-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/druhy-ocd-9-typov"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/druhy-ocd.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/clanky/druhy-ocd-9-typov</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/clanky/druhy-ocd-9-typov</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/druhy-ocd-9-typu"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/nine-types-of-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/druhy-ocd-9-typov"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/druhy-ocd.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/clanky/proc-ujisteni-krmi-ocd</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/clanky/proc-ujisteni-krmi-ocd</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/proc-ujisteni-krmi-ocd"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/why-reassurance-feeds-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/preco-uistovanie-zivi-ocd"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/proc-ujisteni.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/en/articles/why-reassurance-feeds-ocd</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en/articles/why-reassurance-feeds-ocd</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/proc-ujisteni-krmi-ocd"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/why-reassurance-feeds-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/preco-uistovanie-zivi-ocd"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/proc-ujisteni.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/clanky/preco-uistovanie-zivi-ocd</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/clanky/preco-uistovanie-zivi-ocd</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/proc-ujisteni-krmi-ocd"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/why-reassurance-feeds-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/preco-uistovanie-zivi-ocd"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/proc-ujisteni.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/clanky/proc-nutkani-prichazi-ve-vlnach</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/clanky/proc-nutkani-prichazi-ve-vlnach</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/proc-nutkani-prichazi-ve-vlnach"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/why-urges-come-in-waves"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/preco-nutkanie-prichadza-vo-vlnach"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/nutkani-ve-vlnach.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/en/articles/why-urges-come-in-waves</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en/articles/why-urges-come-in-waves</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/proc-nutkani-prichazi-ve-vlnach"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/why-urges-come-in-waves"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/preco-nutkanie-prichadza-vo-vlnach"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/nutkani-ve-vlnach.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/clanky/preco-nutkanie-prichadza-vo-vlnach</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/clanky/preco-nutkanie-prichadza-vo-vlnach</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/proc-nutkani-prichazi-ve-vlnach"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/why-urges-come-in-waves"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/preco-nutkanie-prichadza-vo-vlnach"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/nutkani-ve-vlnach.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/clanky/kompulze-a-prijeti</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/clanky/kompulze-a-prijeti</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/kompulze-a-prijeti"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/compulsions-and-acceptance"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/kompulzie-a-prijatie"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/kompulze-a-prijeti.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/en/articles/compulsions-and-acceptance</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en/articles/compulsions-and-acceptance</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/kompulze-a-prijeti"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/compulsions-and-acceptance"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/kompulzie-a-prijatie"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/kompulze-a-prijeti.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/clanky/kompulzie-a-prijatie</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/clanky/kompulzie-a-prijatie</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/kompulze-a-prijeti"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/compulsions-and-acceptance"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/kompulzie-a-prijatie"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/kompulze-a-prijeti.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/obsessive-compulsive-disorder"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/obsedantne-kompulzivni-porucha.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/en/articles/obsessive-compulsive-disorder</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en/articles/obsessive-compulsive-disorder</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/obsessive-compulsive-disorder"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/obsedantne-kompulzivni-porucha.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/obsessive-compulsive-disorder"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/obsedantne-kompulzivni-porucha.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/clanky/kam-se-obratit-s-ocd</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/clanky/kam-se-obratit-s-ocd</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/kam-se-obratit-s-ocd"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/where-to-get-help-for-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/kam-sa-obratit-s-ocd"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/kam-se-obratit-s-ocd.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/en/articles/where-to-get-help-for-ocd</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en/articles/where-to-get-help-for-ocd</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/kam-se-obratit-s-ocd"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/where-to-get-help-for-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/kam-sa-obratit-s-ocd"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/kam-se-obratit-s-ocd.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/clanky/kam-sa-obratit-s-ocd</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/clanky/kam-sa-obratit-s-ocd</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/kam-se-obratit-s-ocd"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/where-to-get-help-for-ocd"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/kam-sa-obratit-s-ocd"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/kam-se-obratit-s-ocd.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/clanky/da-se-ocd-vylecit</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/clanky/da-se-ocd-vylecit</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/da-se-ocd-vylecit"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/can-ocd-be-cured"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/da-sa-ocd-vyliecit"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/da-se-ocd-vylecit.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/en/articles/can-ocd-be-cured</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/en/articles/can-ocd-be-cured</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/da-se-ocd-vylecit"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/can-ocd-be-cured"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/da-sa-ocd-vyliecit"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/da-se-ocd-vylecit.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/clanky/da-sa-ocd-vyliecit</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/clanky/da-sa-ocd-vyliecit</loc><lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/da-se-ocd-vylecit"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/can-ocd-be-cured"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/da-sa-ocd-vyliecit"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/da-se-ocd-vylecit.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha-v-beznem-zivote</loc><lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha-v-beznem-zivote"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/ocd-in-everyday-life"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha-v-beznom-zivote"/>
+    <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/ocd-v-beznem-zivote.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://ocdmentor.cz/en/articles/ocd-in-everyday-life</loc><lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha-v-beznem-zivote"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/ocd-in-everyday-life"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha-v-beznom-zivote"/>
+    <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/ocd-v-beznem-zivote.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha-v-beznom-zivote</loc><lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/clanky/obsedantne-kompulzivni-porucha-v-beznem-zivote"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/articles/ocd-in-everyday-life"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha-v-beznom-zivote"/>
+    <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/ocd-v-beznem-zivote.webp</image:loc></image:image>
   </url>
   <url><loc>https://ocdmentor.cz/kontakt</loc><lastmod>2026-11-09</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/kontakt"/>

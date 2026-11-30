@@ -378,6 +378,27 @@
     "portrait": false
   },
   {
+    "slug": "clanky-obsedantne-kompulzivni-porucha-v-beznem-zivote",
+    "text": "Obsedantně kompulzivní porucha doma i v práci",
+    "sub": "",
+    "art": "/assets/img/clanky/ocd-v-beznem-zivote.webp",
+    "portrait": false
+  },
+  {
+    "slug": "en-articles-ocd-in-everyday-life",
+    "text": "Obsessive-compulsive disorder at home and work",
+    "sub": "",
+    "art": "/assets/img/clanky/ocd-v-beznem-zivote.webp",
+    "portrait": false
+  },
+  {
+    "slug": "sk-clanky-obsedantno-kompulzivna-porucha-v-beznom-zivote",
+    "text": "Obsedantno-kompulzívna porucha doma aj v práci",
+    "sub": "",
+    "art": "/assets/img/clanky/ocd-v-beznem-zivote.webp",
+    "portrait": false
+  },
+  {
     "slug": "kontakt",
     "text": "Kontakt a rezervace konzultace",
     "sub": "",

@@ -432,6 +432,7 @@ const LABELS = {
   '/clanky/obsedantne-kompulzivni-porucha': 'Obsedantně-kompulzivní porucha (OCD)',
   '/clanky/kam-se-obratit-s-ocd': 'Pomoc s OCD: kam se obrátit',
   '/clanky/da-se-ocd-vylecit': 'Dá se OCD vyléčit? Co pomáhá',
+  '/clanky/obsedantne-kompulzivni-porucha-v-beznem-zivote': 'Obsedantně kompulzivní porucha doma i v práci',
 };
 const labelFor = (p) => {
   if (LABELS[p]) return LABELS[p];
@@ -834,6 +835,15 @@ const ARTICLES = [
     img: '/assets/img/clanky/da-se-ocd-vylecit.webp',
     imgThumb: '/assets/img/clanky/da-se-ocd-vylecit-thumb.webp',
   },
+  {
+    slug: 'obsedantne-kompulzivni-porucha-v-beznem-zivote',
+    seoTitle: 'Obsedantně kompulzivní porucha doma i v práci',
+    title: 'Obsedantně kompulzivní porucha v běžném životě: jak se projevuje doma, v práci i ve vztazích',
+    excerpt: 'Jak může vypadat jeden den, když do něj zasahuje obsedantně kompulzivní porucha: doma, v práci, ve vztazích i před spaním. A proč to okolí často nevidí.',
+    date: '2026-11-30',
+    img: '/assets/img/clanky/ocd-v-beznem-zivote.webp',
+    imgThumb: '/assets/img/clanky/ocd-v-beznem-zivote-thumb.webp',
+  },
 ];
 
 const clanek = (slug) => ARTICLES.find((a) => a.slug === slug);
@@ -1030,7 +1040,7 @@ ${SEMINARE_PROGRAMY.map((p) => SEM.kartaProgramu(p, 'cs')).join('\n')}
     ${['obsedantne-kompulzivni-porucha', 'kam-se-obratit-s-ocd', 'da-se-ocd-vylecit'].map((s) => kartaClanku(clanek(s))).join('\n    ')}
   </div>
   <p>Typy OCD: <a href="/typy-ocd/kontrolovani">kontrolování</a> · <a href="/typy-ocd/kontaminace">strach z nákazy</a> · <a href="/typy-ocd/vztahove-ocd">vztahové OCD</a> · <a href="/typy-ocd/zdravotni-ocd">zdravotní OCD</a> · <a href="/typy-ocd/agresivni-vtirave-myslenky">agresivní vtíravé myšlenky</a> · <a href="/typy-ocd/pure-o">Pure O</a> · <a href="/typy-ocd">všechny typy</a></p>
-  <p><a href="/clanky">Všechny články</a></p>
+  <p><a href="/clanky/obsedantne-kompulzivni-porucha-v-beznem-zivote">Obsedantně kompulzivní porucha v běžném životě</a> · <a href="/clanky">Všechny články</a></p>
 </section>
 
 <section class="wrap block faq">
@@ -2147,6 +2157,7 @@ add('/clanky', {
     <li>se do rituálů zapojují i tvoji blízcí.</li>
   </ul>
   <p>Diagnózu může stanovit jen odborník, obvykle psychiatr nebo klinický psycholog. Žádný test na internetu ji nenahradí. Různé podoby obtíží popisuje přehled <a href="/typy-ocd">typů OCD</a>.</p>
+  <p>Jak vypadá <a href="/clanky/obsedantne-kompulzivni-porucha-v-beznem-zivote">obsedantně kompulzivní porucha v běžném životě</a>, popisuje samostatný článek.</p>
 
   <h2>Co OCD způsobuje</h2>
   <p>Jedna jediná příčina známá není. Na vzniku se podle současných poznatků podílí víc vlivů najednou: vrozené dispozice, fungování mozku, povahové rysy, naučené způsoby zvládání úzkosti a náročné životní události. Není to tvoje vina ani známka slabosti.</p>
@@ -2345,6 +2356,86 @@ add('/clanky', {
     <li>NHS: <a href="https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/treatment/" target="_blank" rel="noopener">Treatment of obsessive compulsive disorder (OCD)</a>.</li>
     <li>${F2.SRC.nice}</li>
     <li>${F2.SRC.prasko}</li>
+  </ul>
+</article>
+`,
+  });
+}
+
+// ---------- Článek: Obsedantně kompulzivní porucha v běžném životě ----------
+{
+  const a = clanek('obsedantne-kompulzivni-porucha-v-beznem-zivote');
+  const dateLabel = datumCz(a.date);
+  const popis = 'Obsedantně kompulzivní porucha v běžném životě: jak se projevuje doma, v práci, ve vztazích a před spaním, kdy zpozornět a kde hledat pomoc.';
+  const faq = [
+    ['Co je obsedantně kompulzivní porucha?', 'Psychická porucha, při které se opakují vtíravé myšlenky (obsese) a nutkavé jednání (kompulze). Diagnózu stanoví jen odborník.'],
+    ['Jde pracovat nebo studovat, když mám OCD?', 'Řada lidí s OCD pracuje i studuje. Když ale obtíže do práce nebo školy výrazně zasahují, vyplatí se to řešit s odborníkem.'],
+    ['Jak se liší od pořádkumilovnosti?', 'Nerozhoduje, jestli máš rád pořádek, ale jestli tě myšlenky a rituály trápí, zabírají čas a nedaří se jich jen tak nechat. Posoudit to může odborník.'],
+  ];
+
+  add(`/clanky/${a.slug}`, {
+    art: false,
+    title: `${a.seoTitle} | ${DOMAIN}`,
+    ogTitle: a.seoTitle,
+    crumb: a.seoTitle,
+    ogType: 'article',
+    gloss: true,
+    related: ARTICLES.filter((x) => x.slug !== a.slug).map((x) => '/clanky/' + x.slug).concat(['/vtirave-myslenky', '/typy-ocd', '/pro-blizke']),
+    published: a.date,
+    modified: a.modified || a.date,
+    desc: popis,
+    ogImage: a.img,
+    jsonld: { '@graph': [clanekLd(a, popis), faqLd(faq)] },
+    body: `
+<article class="wrap block prose">
+  <p class="eyebrow"><a href="/clanky">Články</a></p>
+  <h1>${a.title}</h1>
+  <p class="small">Autor: <a href="/o-mne">${AUTHOR}</a> · <time datetime="${a.date}">${dateLabel}</time></p>
+  <img src="${a.img}" width="1200" height="800" alt="Obsedantně kompulzivní porucha během dne: ráno kontrola sporáku, cesta zpátky k zámku, opakované čtení e-mailu, večerní ujišťování a přehrávání dne před spaním." style="border-radius: 20px; margin: .5rem 0 1.5rem;">
+
+  <p>Obsedantně kompulzivní porucha, zkráceně OCD, není jen časté mytí rukou. Zasahuje do rána, cesty do práce, vztahů i usínání. Zvenku přitom často není vidět vůbec nic, a člověk může strávit hodiny bojem s pochybnostmi.</p>
+
+  <h2>Jak může vypadat jeden den</h2>
+  <p>Je to jen příklad, u každého vypadá OCD jinak. Ráno odcházíš z domu a napadne tě, jestli je sporák vypnutý. Zkontroluješ ho, a po chvíli znovu. Cestou se vracíš k zámku. V práci čteš odeslaný e-mail pořád dokola, jestli v něm není chyba. Večer se ptáš partnera, jestli se na tebe nezlobí. A když si lehneš, přehráváš si celý den a hledáš, co se mohlo pokazit.</p>
+  <p>Jednotlivé chvíle vypadají nenápadně. Dohromady ale mohou zabrat hodiny a hodně sil.</p>
+
+  <h2>Obsedantně kompulzivní porucha doma</h2>
+  <p>Domácnost se postupně může začít řídit pravidly, která vymyslel strach: co se smí položit na stůl, kolikrát se kontrolují dveře, kdo se musí nejdřív umýt. Blízcí často pomáhají, aby byl klid, třeba za tebe něco zkontrolují nebo tě znovu ujistí. Krátce to uleví, ale rituály tím snadno sílí.</p>
+  <p>Jak být oporou a rituály přitom nekrmit, popisuje stránka <a href="/pro-blizke">pro blízké</a>.</p>
+
+  <h2>V práci a ve škole</h2>
+  <p>Může jít o opakované kontrolování, přepisování, potřebu udělat věc „tak akorát“ nebo strach z chyby, kvůli kterému se úkol raději odkládá. Okolí pak vidí jen pomalost nebo nerozhodnost a netuší, co se za ní děje.</p>
+
+  <h2>Ve vztazích</h2>
+  <p>Obtíže se mohou dotknout i vztahů: opakované otázky, pochybnosti o partnerovi nebo o vlastních citech, vyhýbání se dotekům či společným místům. Stud vede k tomu, že o tom člověk nemluví, a druhá strana si jeho chování vysvětluje po svém. Víc najdeš na stránce <a href="/typy-ocd/vztahove-ocd">o vztahovém OCD</a>.</p>
+
+  <h2>Před spaním a v těle</h2>
+  <p>Večer, když ubude rozptýlení, mohou být pochybnosti hlasitější. Přehrávání dne a rituály posouvají usínání. Přidává se únava, napětí a třeba i ruce podrážděné častým mytím.</p>
+
+  <h2>Proč to okolí často nevidí</h2>
+  <p>Mnoho kompulzí probíhá jen v hlavě: počítání, opakování slov, ověřování vzpomínek. K tomu se lidé za své myšlenky často stydí a snaží se je skrýt. Proto může obsedantně kompulzivní porucha dlouho zůstat bez povšimnutí, i když člověka silně vyčerpává. O podobách bez viditelných rituálů píšu na stránce <a href="/typy-ocd/pure-o">Pure O</a>.</p>
+
+  <h2>Kdy zpozornět</h2>
+  <p>Když ti myšlenky a rituály berou hodně času, trápí tě nebo kvůli nim omezuješ práci, školu či vztahy, stojí za to promluvit si s odborníkem. Kolik času ti to denně bere, ti může pomoct odhadnout <a href="/kolik-casu-mi-bere-ocd">kalkulačka času</a>.</p>
+
+  <h2>Co s tím</h2>
+  <p>Začít můžeš u praktického lékaře, psychiatra nebo klinického psychologa. Kdo s čím pomůže, popisuje článek <a href="/clanky/kam-se-obratit-s-ocd">Pomoc s OCD: kam se obrátit</a>. Co od léčby čekat, najdeš v článku <a href="/clanky/da-se-ocd-vylecit">Dá se OCD vyléčit?</a> Základní vysvětlení obsesí a kompulzí nabízí článek <a href="/clanky/obsedantne-kompulzivni-porucha">co je OCD</a>.</p>
+  <p>Pomáhá také říct o svých potížích jednomu člověku, kterému důvěřuješ. Stačí začít větou: „Něco mi zabírá hodně času a stydím se o tom mluvit.“</p>
+
+  <h2>Peer podpora: někdo, kdo to zná</h2>
+  <p>Jako peer mentor nabízím rozhovor lidem, kteří žijí s OCD, a opírám se o vlastní zkušenost. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, <a href="/jak-to-probiha">jak setkání probíhá</a>.</p>
+
+  <h2>Časté otázky</h2>
+  ${faq.map(([q, o]) => `<h3>${q}</h3>\n  <p>${o}</p>`).join('\n  ')}
+
+  <p class="callout-inline">Článek má informativní charakter, neslouží k určení diagnózy a nenahrazuje odbornou péči.</p>
+
+  <h2>Zdroje</h2>
+  <ul class="rules">
+    <li>NZIP: <a href="https://www.nzip.cz/clanek/724-obsedantne-kompulzivni-porucha-zakladni-informace" target="_blank" rel="noopener">Obsedantně kompulzivní porucha (OCD): co to je?</a>.</li>
+    <li>${F2.SRC.nhs}</li>
+    <li>${F2.SRC.prasko}</li>
+    <li>${F2.SRC.lebowitz}</li>
   </ul>
 </article>
 `,

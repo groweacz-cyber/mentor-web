@@ -18,6 +18,8 @@
   } catch (e) { /* bez úložiště se vyřazení neuloží */ }
 
   if (!neMerit) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    merChovani();
     var a = document.createElement('script');
     a.defer = true;
     a.src = '/_vercel/insights/script.js';
@@ -30,6 +32,46 @@
     hlaska.textContent = neMerit ? 'OCD mentor – analytics: OFF ✔' : 'OCD mentor – analytics: ON';
     document.body.appendChild(hlaska);
     window.setTimeout(function () { hlaska.remove(); }, 6000);
+  }
+
+  // Kliknutí na rezervaci a kontakt a čtení úvodní stránky se počítají jako „virtuální zobrazení“ /mereni/…
+  // ve stejném měření bez cookies (vlastní události Vercel nabízí jen v placeném tarifu). Metě se z toho nic neposílá.
+  function merChovani() {
+    var hotovo = {};
+    function zapocti(nazev) {
+      if (hotovo[nazev]) return;
+      hotovo[nazev] = true;
+      var cesta = '/mereni/' + nazev;
+      window.va('pageview', { path: cesta, route: cesta });
+    }
+    // Na window v zachytávací fázi: rezervace-souhlas.js na document další posluchače zastavuje.
+    window.addEventListener('click', function (e) {
+      var cil = e.target;
+      if (!cil || !cil.closest) return;
+      var rsv = cil.closest('.reservanto-button');
+      var odkaz = cil.closest('a[href]');
+      var href = odkaz ? odkaz.getAttribute('href') : '';
+      if (rsv) zapocti(rsv.closest('.rsv-zdarma') ? 'klik-konzultace-zdarma' : 'klik-placene-sezeni');
+      else if (cil.closest('#rsv-confirm')) zapocti('souhlasy-potvrzeny');
+      else if (/^mailto:/.test(href)) zapocti('klik-email');
+      else if (/^tel:/.test(href)) zapocti('klik-telefon');
+      else if (/^https:\/\/wa\.me\//.test(href)) zapocti('klik-whatsapp');
+    }, true);
+
+    if (!/^\/(en|sk)?\/?$/.test(location.pathname)) return;
+    window.addEventListener('scroll', function () {
+      if (window.scrollY <= 0) return;
+      var dole = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+      if (dole >= 0.5) zapocti('uvod-polovina');
+      if (dole >= 0.9) zapocti('uvod-konec');
+    }, { passive: true });
+    var vterin = 0;
+    var casovac = window.setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      vterin += 1;
+      if (vterin === 10) zapocti('uvod-10s');
+      if (vterin >= 30) { zapocti('uvod-30s'); window.clearInterval(casovac); }
+    }, 1000);
   }
 
   function precti() {

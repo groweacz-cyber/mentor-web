@@ -463,3 +463,11 @@ test('„Napsat zprávu“ na počítači: stránky s e-mailovým tlačítkem ma
   assert.ok(js.includes("query.has('body')"), 'text zprávy se do adresy webové pošty nepřenáší');
   assert.doesNotThrow(() => new Function(js));
 });
+
+test('měření chování: jen bez cookies přes Vercel, vyřazené zařízení se neměří, Metě se kliknutí neposílají', () => {
+  const js = readFileSync(new URL('../../assets/js/cookie.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(js, /if \(!neMerit\) \{\n\s+window\.va = window\.va \|\|[^\n]+\n\s+merChovani\(\);/);
+  assert.match(js, /window\.addEventListener\('click',[\s\S]+?\}, true\);/);
+  assert.doesNotMatch(js, /fbq\('track(Custom)?'/);
+  assert.match(readFileSync(new URL('../../ochrana-osobnich-udaju/index.html', import.meta.url), 'utf8'), /Měření používání webu:/);
+});

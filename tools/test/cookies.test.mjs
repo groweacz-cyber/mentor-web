@@ -63,7 +63,7 @@ test('CSP povoluje jen domény Mety potřebné pro pixel a nepovoluje unsafe-inl
 });
 
 test('zásady ochrany údajů popisují cookies a Meta Pixel (cs, en, sk) a patička už netvrdí, že cookies nepoužíváme', () => {
-  for (const [p, re] of [['ochrana-osobnich-udaju/index.html', /id="cookies"[^>]*>Cookies a Meta Pixel/], ['en/privacy/index.html', /id="cookies"[^>]*>Cookies and Meta Pixel/], ['sk/ochrana-osobnych-udajov/index.html', /id="cookies"[^>]*>Cookies a Meta Pixel/]]) {
+  for (const [p, re] of [['ochrana-osobnich-udaju/index.html', /id="cookies"[^>]*>Cookies, Meta Pixel a Google Ads/], ['en/privacy/index.html', /id="cookies"[^>]*>Cookies, Meta Pixel and Google Ads/], ['sk/ochrana-osobnych-udajov/index.html', /id="cookies"[^>]*>Cookies, Meta Pixel a Google Ads/]]) {
     const h = nacti(p);
     assert.match(h, re, `${p}: sekce Cookies a Meta Pixel`);
     assert.ok(/čl\. 6 odst\. 1 písm\. a GDPR|Art\. 6\(1\)\(a\) GDPR|čl\. 6 ods\. 1 písm\. a GDPR/.test(h), `${p}: právní základ souhlas`);
@@ -82,4 +82,23 @@ test('Vercel Web Analytics se načítá skriptem cookie.js jen na veřejných st
     assert.ok(nacti(p).includes('/assets/js/cookie.js'), p);
     assert.ok(!nacti(p).includes('/_vercel/insights/script.js'), `${p}: skript analytiky není natvrdo v HTML`);
   }
+});
+
+test('značka Google Ads: jen po souhlasu, ne v HTML, bez personalizace reklam a s novým souhlasem pro dřívější návštěvníky', () => {
+  for (const p of ['index.html', 'en/index.html', 'sk/index.html', 'kontakt/index.html', 'ochrana-osobnich-udaju/index.html']) {
+    assert.ok(!/googletagmanager|AW-18604416382/.test(nacti(p)), `${p}: značka nesmí být natvrdo v HTML`);
+  }
+  const js = nacti('assets/js/cookie.js').replace(/\r\n/g, '\n');
+  assert.equal([...js.matchAll(/nactiGoogle\(\)/g)].length, 3, 'definice + uložená volba + kliknutí');
+  assert.match(js, /if \(volba && volba\.marketing\) nactiGoogle\(\)/);
+  assert.match(js, /function nactiGoogle\(\) \{\n\s*if \(neMerit\) return;/);
+  assert.match(js, /'consent', 'default', \{ ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'/);
+  assert.doesNotMatch(js, /ad_personalization: 'granted'/);
+  assert.match(js, /allow_ad_personalization_signals', false/);
+  assert.match(js, /if \(!googleSouhlas \|\| klikOdeslan/);
+  assert.match(js, /v: 2, marketing: marketing/);
+  assert.match(js, /_gcl_aw/);
+  const csp = nacti('vercel.json').match(/"key": "Content-Security-Policy", "value": "([^"]*)"/)[1];
+  assert.match(csp, /script-src [^;]*https:\/\/www\.googletagmanager\.com/);
+  assert.match(csp, /connect-src [^;]*https:\/\/googleads\.g\.doubleclick\.net/);
 });

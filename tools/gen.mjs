@@ -597,6 +597,23 @@ function page({ path: pathArg, title, desc, body, jsonld, noindex, robots, scrip
     : lang === 'sk'
       ? `<!--EN:NATIVE--><div class="lang-switch" role="group" aria-label="Jazyk / Language">${prepinacPolozky}</div><!--/EN:NATIVE-->`
       : `<div class="lang-switch" role="group" aria-label="Jazyk / Language">${prepinacPolozky}</div>`;
+  const sMailem = !app && b.includes(`href="mailto:${EMAIL}`);
+  const mailModal = `<dialog id="mail-modal" aria-labelledby="mail-modal-h">
+  <div class="rsv-inner">
+    <h2 id="mail-modal-h">Napsat zprávu</h2>
+    <p>Vyberte, přes co chcete e-mail poslat, nebo si zkopírujte adresu.</p>
+    <p class="mail-row"><strong id="mail-address">${EMAIL}</strong> <button type="button" class="btn btn-ghost btn-sm" id="mail-copy">Zkopírovat adresu</button></p>
+    <p class="mail-copied" role="status"><span id="mail-copied" hidden>Adresa je zkopírovaná.</span></p>
+    <div class="mail-actions">
+      <a class="btn btn-cta" id="mail-gmail" href="mailto:${EMAIL}" target="_blank" rel="noopener">Otevřít v Gmailu</a>
+      <a class="btn btn-ghost" id="mail-outlook" href="mailto:${EMAIL}" target="_blank" rel="noopener">Otevřít v Outlooku</a>
+      <a class="btn btn-ghost" id="mail-app" href="mailto:${EMAIL}">Otevřít v poštovním programu</a>
+      <button type="button" class="linklike" id="mail-close">Zavřít</button>
+    </div>
+    <p class="small">Zdravotní podrobnosti do e-mailu nepište.</p>
+  </div>
+</dialog>
+`;
   const t = attr(title), d = attr(desc);
   let html = `<!doctype html>
 <html lang="${lang || 'cs'}">
@@ -695,7 +712,7 @@ ${floatHtml}<dialog id="rsv-modal" aria-labelledby="rsv-modal-h" aria-modal="tru
     </div>
   </div>
 </dialog>
-${cookiesOn ? `<section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-h" hidden>
+${sMailem ? mailModal : ''}${cookiesOn ? `<section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-h" hidden>
   <div class="cookie-inner">
     <h2 id="cookie-h">Cookies a měření reklamy</h2>
     <p>Web funguje i bez cookies. Se svolením zapneme Meta Pixel (Facebook), který nám pomáhá vyhodnotit, jak se k nám lidé dostanou z naší reklamy. Meta se tím dozví, že jste na webu byli. Svolení můžete kdykoli změnit v patičce přes „Nastavení cookies“. <a href="/ochrana-osobnich-udaju#cookies">Více informací</a></p>
@@ -709,6 +726,7 @@ ${cookiesOn ? `<section class="cookie-banner" id="cookie-banner" aria-labelledby
 ${cookiesOn ? `<script src="/assets/js/cookie.js" defer></script>` : ''}
 ${b.includes('class="gl-wrap"') ? `<script src="${jsPro('/assets/js/slovnicek.js')}" defer></script>` : ''}
 ${showFloat ? `<script src="${jsPro('/assets/js/lista.js')}" defer></script>` : ''}
+${sMailem ? `<script src="${jsPro('/assets/js/napsat.js')}" defer></script>` : ''}
 ${[].concat(script || []).map((s) => `<script src="${jsPro(s)}" defer></script>`).join('\n')}
 ${module ? `<script type="module" src="${jsPro(module)}"></script>` : ''}
 </body>

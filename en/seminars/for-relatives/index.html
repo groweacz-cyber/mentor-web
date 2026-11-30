@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=29d56212">
+<link rel="stylesheet" href="/assets/css/style.css?v=e65c4d3f">
 
 <script type="application/ld+json">
 {
@@ -618,6 +618,19 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
     </div>
   </div>
 </dialog>
+<dialog id="mail-modal" aria-labelledby="mail-modal-h">
+  <div class="rsv-inner">
+    <h2 id="mail-modal-h">Send a message</h2>
+    <p>Choose how you want to send the e-mail, or copy the address.</p>
+    <p class="mail-row"><strong id="mail-address">ocdmentor@gmail.com</strong> <button type="button" class="btn btn-ghost btn-sm" id="mail-copy">Copy address</button></p>
+    <p class="mail-copied" role="status"><span id="mail-copied" hidden>The address has been copied.</span></p>
+    <div class="mail-actions">
+      <a class="btn btn-cta" id="mail-gmail" href="mailto:ocdmentor@gmail.com" target="_blank" rel="noopener">Open in Gmail</a> <a class="btn btn-ghost" id="mail-outlook" href="mailto:ocdmentor@gmail.com" target="_blank" rel="noopener">Open in Outlook</a> <a class="btn btn-ghost" id="mail-app" href="mailto:ocdmentor@gmail.com">Open in your mail app</a>
+      <button type="button" class="linklike" id="mail-close">Close</button>
+    </div>
+    <p class="small">Please do not put health details in the e-mail.</p>
+  </div>
+</dialog>
 <section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-h" hidden>
   <div class="cookie-inner">
     <h2 id="cookie-h">Cookies and ad measurement</h2>
@@ -632,6 +645,7 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
 <script src="/assets/js/cookie.js?v=d9e84f49" defer></script>
 
 
+<script src="/assets/js/napsat.js?v=10b63fc7" defer></script>
 <script src="/assets/js/en/seminare.js?v=3ae3e7b0" defer></script>
 
 </body>

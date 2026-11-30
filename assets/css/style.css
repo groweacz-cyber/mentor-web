@@ -1062,3 +1062,18 @@ html:not(.js) .nav-sub-arrow { display: none; }
   .home-articles .article-card h3 { grid-column: 2; margin: .15rem 0 0; font-size: 1rem; line-height: 1.35; }
   .home-articles .article-card p:last-child { display: none; }
 }
+
+/* ===== Okénko „Napsat zprávu“ na počítači ===== */
+#mail-modal {
+  border: none; border-radius: var(--radius); padding: 0; width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem); overflow-y: auto; background: var(--surface); color: var(--ink);
+  box-shadow: 0 20px 60px rgba(27, 42, 65, .28);
+}
+#mail-modal::backdrop { background: rgba(27, 42, 65, .55); backdrop-filter: blur(3px); }
+#mail-modal h2 { margin: 0 0 .8rem; font-size: 1.25rem; }
+.mail-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin: .8rem 0 0; padding: .8rem 1rem; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+.mail-row strong { user-select: all; overflow-wrap: anywhere; }
+.mail-copied { min-height: 1.5rem; margin: .3rem 0; font-size: .9rem; color: var(--ink-soft); }
+.mail-actions { display: flex; flex-direction: column; gap: .6rem; }
+.mail-actions .btn { justify-content: center; text-align: center; }
+.mail-actions .linklike { align-self: center; margin-top: .2rem; }

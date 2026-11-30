@@ -450,3 +450,16 @@ test('SEO a AI vyhledávače: úvodní stránka má viditelné časté otázky s
   assert.ok(t.includes('Není to terapie, zdravotní služba ani krizová pomoc') && t.includes('116 123'));
   assert.ok(!/vyléč|zaruč|garant/i.test(t));
 });
+
+test('„Napsat zprávu“ na počítači: stránky s e-mailovým tlačítkem mají okénko s adresou a skript, aplikace ne', () => {
+  for (const [p, skript] of [['index.html', '/assets/js/napsat.js'], ['kontakt/index.html', '/assets/js/napsat.js'], ['en/index.html', '/assets/js/'], ['sk/index.html', '/assets/js/']]) {
+    const h = nacti(p);
+    assert.ok(h.includes('<dialog id="mail-modal"') && h.includes('id="mail-address">ocdmentor@gmail.com<'), `${p}: okénko`);
+    assert.ok(h.includes(skript) && /napsat\.js/.test(h), `${p}: skript`);
+  }
+  assert.ok(!nacti('aplikace/index.html').includes('mail-modal'));
+  const js = nacti('assets/js/napsat.js');
+  assert.ok(js.includes("matchMedia('(pointer: fine)')"), 'na telefonu zůstává obyčejný odkaz');
+  assert.ok(js.includes("query.has('body')"), 'text zprávy se do adresy webové pošty nepřenáší');
+  assert.doesNotThrow(() => new Function(js));
+});

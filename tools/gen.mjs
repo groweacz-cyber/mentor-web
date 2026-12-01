@@ -958,6 +958,7 @@ add('/', {
     </div>
     <div class="hero-actions">
       <div class="hero-offer rise" style="--d:.4s">
+        <p class="hero-mista"><span class="hero-mista-bod" aria-hidden="true"></span>Ještě jsou volná místa na konzultace, než se zaplní.</p>
         <div class="free-hook">
           <p><strong>Úvodní 15minutová konzultace je zdarma.</strong> Nemusíte nic připravovat ani se k ničemu zavazovat. Stačí se ozvat.</p>
         </div>

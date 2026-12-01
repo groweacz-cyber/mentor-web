@@ -937,7 +937,7 @@ add('/', {
   <div class="wrap hero-grid">
     <div class="hero-text">
       <p class="eyebrow rise" style="--d:.1s">Peer mentoring · OCD (obsedantně-kompulzivní porucha)</p>
-      <h1 class="rise" style="--d:.2s">Jednat i ve chvíli, kdy se <span class="hl">bojíte</span> <svg class="heart" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.6L12 21.2z" fill="#e0314b"/></svg></h1>
+      <h1 class="rise" style="--d:.2s">Myšlenky, které se vracejí. Rituály, které berou <span class="hl">čas</span>. <svg class="heart" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.6L12 21.2z" fill="#e0314b"/></svg></h1>
       <p class="lead rise" style="--d:.35s">Pomáhám online lidem s OCD (obsedantně-kompulzivní poruchou) jako peer mentor: sdílím, co pomohlo mně. Nic neslibuji, jdu vedle vás.</p>
     </div>
     <div class="hero-actions">
@@ -946,6 +946,11 @@ add('/', {
           <p><strong>Úvodní 15minutová konzultace je zdarma.</strong> Nemusíte nic připravovat ani se k ničemu zavazovat. Stačí se ozvat.</p>
         </div>
         ${bookDivFree}
+        <ul class="hero-klid">
+          <li>Kameru mít zapnutou nemusíte.</li>
+          <li>Obsah svých myšlenek říkat nemusíte.</li>
+          <li>Hovor můžete kdykoli ukončit.</li>
+        </ul>
       </div>
       <div class="hero-alt rise" style="--d:.45s">
         <a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Konzultace">Napsat zprávu</a>
@@ -977,8 +982,7 @@ add('/', {
 
 <div class="band band-soft">
 <section class="wrap block" aria-labelledby="lp-h">
-  <p class="eyebrow">Znáte to?</p>
-  <h2 id="lp-h">Myšlenky, které se vracejí. Rituály, které berou čas.</h2>
+  <h2 id="lp-h">Znáte to?</h2>
   <div class="feel-cards">
     <article class="feel-card"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#fff3d1"/><path d="M12 28c0-8 5-14 12-14s12 6 12 14" fill="none" stroke="#1b2a41" stroke-width="2.6" stroke-linecap="round"/><path d="M16 28c0-5 3-9 8-9s8 4 8 9" fill="none" stroke="#ef5b5b" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="28" r="3.2" fill="#f5923e"/></svg><h3>Vtíravé myšlenky</h3><p>Myšlenky, které nechcete, a přesto se pořád vracejí.</p></article>
     <article class="feel-card"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#e6f4ff"/><path d="M33 17a11 11 0 1 0 2 9" fill="none" stroke="#1b2a41" stroke-width="2.6" stroke-linecap="round"/><path d="M33 10v8h-8" fill="none" stroke="#4aa3df" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Rituály a kontroly</h3><p>Opakování, kontrolování a ujišťování, které berou čas a energii.</p></article>

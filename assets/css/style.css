@@ -1152,3 +1152,27 @@ html:not(.js) .nav-sub-arrow { display: none; }
   .hero-offer .reservanto-widget .reservanto-button.reservanto-button.reservanto-button { padding: .7rem .6rem !important; }
   .hero-offer .reservanto-button::after { display: none; }
 }
+
+/* Úvod: delší nadpis a uklidňující věty pod tlačítkem konzultace zdarma. */
+.hero-klid { list-style: none; margin: .7rem 0 0; padding: 0; font-size: .86rem; line-height: 1.45; color: var(--ink); text-align: left; width: fit-content; margin-inline: auto; }
+.hero-klid li { position: relative; padding-left: 1.35rem; }
+.hero-klid li::before { content: "\2713"; position: absolute; left: 0; color: #1f6b46; font-weight: 800; }
+@media (max-width: 40rem) { .hero .hero-text h1 { font-size: 1.65rem; line-height: 1.18; } }
+
+/* Nízké telefony (i prohlížeč uvnitř Facebooku): hlavní tlačítko musí zůstat nad lištou cookies. */
+@media (max-width: 40rem) and (max-height: 46rem) {
+  .hero { padding-top: .2rem; }
+  .hero .hero-text .eyebrow { display: none; }
+  .hero .hero-text h1 { font-size: 1.35rem; margin: .35rem 0 .3rem; }
+  .hero .hero-text .lead { font-size: .86rem; line-height: 1.38; margin: 0; }
+  .hero .hero-grid { row-gap: .45rem; }
+  .hero .hero-offer { padding: .45rem .5rem .55rem; }
+  .hero .hero-offer .free-hook p { font-size: .78rem; line-height: 1.3; margin-bottom: .4rem; }
+  .hero .hero-offer .free-hook strong { font-size: .9rem; }
+  .cookie-inner { padding: .45rem .7rem; gap: .25rem; }
+  .cookie-inner h2 { font-size: .82rem; }
+  .cookie-inner p { font-size: .72rem; line-height: 1.3; }
+  .cookie-actions .btn { min-height: 2.5rem; font-size: .85rem; }
+}
+
+@media (min-width: 52rem) { .hero-klid { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.4rem; width: auto; margin-top: .55rem; } }

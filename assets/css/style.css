@@ -1176,3 +1176,31 @@ html:not(.js) .nav-sub-arrow { display: none; }
 }
 
 @media (min-width: 52rem) { .hero-klid { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.4rem; width: auto; margin-top: .55rem; } }
+
+/* Ikony sociálních sítí v hlavičce */
+.site-header .social { display: flex; gap: .45rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.site-header .social + .bar-actions { margin-left: 0; }
+.soc { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; transition: transform .2s ease; }
+a.soc:hover { transform: translateY(-2px); }
+a.soc:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.soc-fb { background: #1566d6; }
+.soc-yt { background: #d3121a; }
+.soc-ig { background: radial-gradient(circle at 30% 105%, #f9ce34 0, #ee2a7b 48%, #6228d7 100%); }
+/* Na telefonu mají ikony vlastní tenký řádek pod značkou */
+@media (max-width: 40rem) {
+  .site-header .bar { flex-wrap: wrap; row-gap: .3rem; }
+  .site-header .social { order: 2; flex: 0 0 100%; justify-content: flex-end; margin: 0; }
+  .site-header .social + .bar-actions { margin-left: auto; }
+  .site-header .bar nav { order: 3; }
+  .soc { width: 1.75rem; height: 1.75rem; }
+  .soc svg { width: 15px; height: 15px; }
+}
+@media print { .site-header .social { display: none; } }
+/* Nejužší telefony: značka, jazyky a menu zůstanou v jednom řádku */
+@media (max-width: 22.4rem) {
+  .site-header .bar { column-gap: .35rem; }
+  .brand { font-size: 1rem; gap: .35rem; }
+  .bar-actions { gap: .25rem; }
+  .lang-switch .lang-cur, .lang-switch a { min-width: 1.75rem; padding: 0 .3rem; }
+  .bar-actions .nav-toggle { padding: .5rem .6rem; }
+}

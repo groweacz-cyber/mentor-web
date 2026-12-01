@@ -310,6 +310,21 @@ const versionAssets = (html) =>
     return h ? `${a}="${p}?v=${h}"` : m;
   });
 
+const profily = [CFG.facebookUrl, CFG.youtubeUrl, CFG.instagramUrl].filter(Boolean);
+
+// Ikony sociálních sítí v hlavičce. Síť bez odkazu v config.json se zobrazí jen jako obrázek.
+const SITE_IKONY = [
+  ['fb', CFG.facebookUrl, 'OCD mentor na Facebooku', '<path fill="#fff" d="M13.6 20v-7h2.4l.4-2.9h-2.8V8.3c0-.8.3-1.4 1.5-1.4h1.4V4.3c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.3H8.5V13h2.4v7z"/>'],
+  ['yt', CFG.youtubeUrl, 'OCD mentor na YouTube', '<path fill="#fff" d="M9.7 8.4v7.2l6.3-3.6z"/>'],
+  ['ig', CFG.instagramUrl, 'OCD mentor na Instagramu', '<g fill="none" stroke="#fff" stroke-width="1.7"><rect x="5" y="5" width="14" height="14" rx="4.2"/><circle cx="12" cy="12" r="3.3"/></g><circle cx="16.2" cy="7.9" r="1.1" fill="#fff"/>'],
+];
+const socialniIkony = () => `<ul class="social">${SITE_IKONY.map(([k, url, popis, obr]) => {
+  const svg = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">${obr}</svg>`;
+  return url
+    ? `<li><a class="soc soc-${k}" href="${url}" target="_blank" rel="noopener me" aria-label="${popis}">${svg}</a></li>`
+    : `<li aria-hidden="true"><span class="soc soc-${k}">${svg}</span></li>`;
+}).join('')}</ul>`;
+
 const personNode = () => ({
   '@type': 'Person',
   '@id': PERSON_ID,
@@ -319,7 +334,7 @@ const personNode = () => ({
   image: `${SITE}/assets/img/o-mne-vaclav.webp`,
   url: `${SITE}/o-mne`,
   knowsAbout: ['OCD', 'obsedantně-kompulzivní porucha', 'vtíravé myšlenky', 'nutkání a rituály', 'peer mentoring', 'podpora blízkých'],
-  ...(CFG.facebookUrl ? { sameAs: [CFG.facebookUrl] } : {}),
+  ...(profily.length ? { sameAs: profily } : {}),
 });
 const websiteNode = () => ({
   '@type': 'WebSite',
@@ -341,7 +356,7 @@ const organizaceNode = () => ({
   founder: { '@id': PERSON_ID },
   areaServed: [{ '@type': 'Country', name: 'Česko' }, { '@type': 'Country', name: 'Slovensko' }],
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: EMAIL, availableLanguage: ['cs', 'sk', 'en'] },
-  ...(CFG.facebookUrl ? { sameAs: [CFG.facebookUrl] } : {}),
+  ...(profily.length ? { sameAs: profily } : {}),
 });
 const priceNum = (c) => (/zdarma/i.test(c) ? 0 : Number(String(c).replace(/[^\d]/g, '')));
 const serviceNode = () => ({
@@ -681,6 +696,7 @@ ${siteScript}
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/">${brandSun}<span>${BRAND}</span></a>
+    ${socialniIkony()}
     <div class="bar-actions">
       ${prepinacJazyka}
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="hlavni-nav"><span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-text">Menu</span></button>

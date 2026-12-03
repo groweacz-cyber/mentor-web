@@ -93,6 +93,7 @@ const SEM_STRANKY_PROGRAMU = new Set(Object.values(SEM_ADRESA));
 const nav = [
   ['/pro-koho', 'Pro koho'],
   ['/jak-to-probiha', 'Jak to probíhá'],
+  ['/#reference', 'Reference'],
   ['/aplikace', 'Aplikace'],
   ['/seminare', 'Online semináře', SEMINARE_PROGRAMY.map((p) => [SEM.adresaProgramu(p), p.kratkyNazev, SEM.podtitulMenu(p)]), 'split'],
   ['/ebook', 'E-book'],
@@ -983,6 +984,7 @@ add('/', {
       ${bookScript}
     </div>
     <div class="hero-small rise" style="--d:.55s">
+      <p class="hero-links hero-ref"><a href="#reference">Co říkají lidé, kteří to zkusili →</a></p>
       <p class="hero-links">Netroufáte si hned rezervovat? Stačí napsat „mám zájem“, zdravotní podrobnosti do e-mailu nepište. <a href="/jak-to-probiha">Jak to probíhá</a></p>
       ${poznZdarma}
       <p class="small note">Peer podpora, ne terapie ani krizová pomoc. V akutní krizi ${CRISIS}. <a href="/o-mne#hranice">Moje hranice</a></p>
@@ -1004,6 +1006,34 @@ add('/', {
   <div class="wrap">${loopSvg}</div>
 </section>
 
+${ZKUSENOSTI.length ? `<section class="wrap block zkusenosti" id="reference" aria-labelledby="zk-h">
+  <p class="eyebrow">Reference</p>
+  <h2 id="zk-h">Jak spolupráci popisují lidé, kteří ji zkusili</h2>
+  <div class="zk-carousel" role="region" aria-roledescription="carousel" aria-label="Zkušenosti lidí">
+    <div class="zk-track" tabindex="0">
+${ZKUSENOSTI.map((z) => `    <figure class="zk-card">
+      <blockquote>
+        <p class="zk-vyber">${esc(z.vyber)}</p>
+        <details class="zk-vice">
+          <summary>Číst celé</summary>
+${z.odstavce.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
+        </details>
+      </blockquote>
+      <figcaption><strong>${esc(z.jmeno)}</strong><span>${esc(z.meta ? `${z.tema} · ${z.meta}` : z.tema)}</span></figcaption>
+    </figure>`).join('\n')}
+    </div>
+    <div class="zk-ctrl">
+      <button type="button" class="zk-btn zk-prev"><span aria-hidden="true">←</span><span class="sr-only">Předchozí zkušenost</span></button>
+      <button type="button" class="zk-btn zk-pause"><span class="zk-s-stop">Zastavit posouvání</span><span class="zk-s-play">Pustit posouvání</span></button>
+      <button type="button" class="zk-btn zk-next"><span aria-hidden="true">→</span><span class="sr-only">Další zkušenost</span></button>
+    </div>
+  </div>
+  <p class="small zk-note">Jsou to individuální zkušenosti zveřejněné se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
+  <div class="cta zk-cta">
+    <a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a>
+  </div>
+</section>
+` : ''}
 <div class="band band-soft">
 <section class="wrap block" aria-labelledby="lp-h">
   <h2 id="lp-h">Znáte to?</h2>
@@ -1088,27 +1118,6 @@ ${JAK.cenik.map((c) => `    <div class="price-chip"><span class="price-name">${e
   <p class="how-links"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a> <a href="/jak-to-probiha">Ceník a časté dotazy</a></p>
 </section>
 
-${ZKUSENOSTI.length ? `<section class="wrap block zkusenosti" aria-labelledby="zk-h">
-  <p class="eyebrow">Zkušenosti</p>
-  <h2 id="zk-h">Jak spolupráci popisují lidé, kteří ji zkusili</h2>
-  <div class="zk-carousel" role="region" aria-roledescription="carousel" aria-label="Zkušenosti lidí">
-    <div class="zk-track" tabindex="0">
-${ZKUSENOSTI.map((z) => `    <figure class="zk-card">
-      <blockquote>
-${z.odstavce.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
-      </blockquote>
-      <figcaption><strong>${esc(z.jmeno)}</strong><span>${esc(z.meta ? `${z.tema} · ${z.meta}` : z.tema)}</span></figcaption>
-    </figure>`).join('\n')}
-    </div>
-    <div class="zk-ctrl">
-      <button type="button" class="zk-btn zk-prev"><span aria-hidden="true">←</span><span class="sr-only">Předchozí zkušenost</span></button>
-      <button type="button" class="zk-btn zk-pause"><span class="zk-s-stop">Zastavit posouvání</span><span class="zk-s-play">Pustit posouvání</span></button>
-      <button type="button" class="zk-btn zk-next"><span aria-hidden="true">→</span><span class="sr-only">Další zkušenost</span></button>
-    </div>
-  </div>
-  <p class="small zk-note">Jsou to individuální zkušenosti zveřejněné se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
-</section>
-` : ''}
 <div class="band band-soft">
 <section class="wrap block">
   <p class="eyebrow">Online semináře</p>

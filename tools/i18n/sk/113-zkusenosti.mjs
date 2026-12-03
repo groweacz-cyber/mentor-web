@@ -23,4 +23,12 @@ export default [
   ["{1}Pavel K.{/1}{2}Kontrolování a čistota · 3 měsíce spolupráce{/2}","{1}Pavel K.{/1}{2}Kontrolovanie a čistota · 3 mesiace spolupráce{/2}"],
   ["{1}František Ch.{/1}{2}Obavy z nemocí a ujišťování{/2}","{1}František Ch.{/1}{2}Obavy z chorôb a uisťovanie{/2}"],
   ["{1}Anonymní klientka{/1}{2}Strach z kontaminace{/2}","{1}Anonymná klientka{/1}{2}Strach z kontaminácie{/2}"],
+  ["Reference","Referencie"],
+  ["Číst celé","Čítať celé"],
+  ["Co říkají lidé, kteří to zkusili →","Čo hovoria ľudia, ktorí to vyskúšali →"],
+  ["Dnes se cítím mnohem svobodnější. Kontrolování mi zabírá výrazně méně času, nemusím se tolik vracet ke stejným věcem a dokážu se více soustředit na to, co se děje kolem mě.","Dnes sa cítim oveľa slobodnejšie. Kontrolovanie mi zaberá výrazne menej času, nemusím sa toľko vracať k tým istým veciam a dokážem sa viac sústrediť na to, čo sa deje okolo mňa."],
+  ["Dnes se snažím více důvěřovat sám sobě a vtíravým myšlenkám už nepřikládat takovou váhu. Ne vždy je všechno jednoduché, ale můj život je dnes mnohem svobodnější a krásnější.","Dnes sa snažím viac dôverovať sám sebe a vtieravým myšlienkam už nepripisovať takú váhu. Nie vždy je všetko jednoduché, ale môj život je dnes oveľa slobodnejší a krajší."],
+  ["Postupně jsem získala odvahu přistupovat k běžným situacím jinak. Dnes už například dokážu přesadit květinu bez rukavic, aniž bych se musela neustále obávat, že se mi něco stane.","Postupne som získala odvahu pristupovať k bežným situáciám inak. Dnes už napríklad dokážem presadiť kvetinu bez rukavíc, bez toho aby som sa musela neustále obávať, že sa mi niečo stane."],
+  ["{1}Reference{/1}","{1}Referencie{/1}"],
+  ["{1}Co říkají lidé, kteří to zkusili →{/1}","{1}Čo hovoria ľudia, ktorí to vyskúšali →{/1}"],
 ];

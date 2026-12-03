@@ -23,4 +23,12 @@ export default [
   ["{1}Pavel K.{/1}{2}Kontrolování a čistota · 3 měsíce spolupráce{/2}","{1}Pavel K.{/1}{2}Checking and cleanliness · 3 months of working together{/2}"],
   ["{1}František Ch.{/1}{2}Obavy z nemocí a ujišťování{/2}","{1}František Ch.{/1}{2}Fear of illness and seeking reassurance{/2}"],
   ["{1}Anonymní klientka{/1}{2}Strach z kontaminace{/2}","{1}Anonymous client{/1}{2}Fear of contamination{/2}"],
+  ["Reference","References"],
+  ["Číst celé","Read the full story"],
+  ["Co říkají lidé, kteří to zkusili →","What people who tried it say →"],
+  ["Dnes se cítím mnohem svobodnější. Kontrolování mi zabírá výrazně méně času, nemusím se tolik vracet ke stejným věcem a dokážu se více soustředit na to, co se děje kolem mě.","Today I feel much freer. Checking takes up far less of my time, I don't have to keep going back to the same things, and I can focus more on what is happening around me."],
+  ["Dnes se snažím více důvěřovat sám sobě a vtíravým myšlenkám už nepřikládat takovou váhu. Ne vždy je všechno jednoduché, ale můj život je dnes mnohem svobodnější a krásnější.","Today I try to trust myself more and no longer give intrusive thoughts so much weight. Not everything is always easy, but my life today is much freer and more beautiful."],
+  ["Postupně jsem získala odvahu přistupovat k běžným situacím jinak. Dnes už například dokážu přesadit květinu bez rukavic, aniž bych se musela neustále obávat, že se mi něco stane.","Gradually I found the courage to approach everyday situations differently. Today I can, for example, repot a flower without gloves, without constantly fearing that something will happen to me."],
+  ["{1}Reference{/1}","{1}References{/1}"],
+  ["{1}Co říkají lidé, kteří to zkusili →{/1}","{1}What people who tried it say →{/1}"],
 ];

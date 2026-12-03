@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const nacti = (p) => readFileSync(join(ROOT, p), 'utf8');
+const S = '/';
 const data = JSON.parse(nacti('assets/data/zkusenosti.json'));
 
 test('zkušenosti: každá karta má téma a odstavce; žádné hvězdičky ani falešné hodnocení', () => {
@@ -33,6 +34,15 @@ test('zkušenosti: úvodní stránka (CS, EN, SK) obsahuje všechny karty a upoz
     assert.match(h, /class="zk-btn zk-pause"/, `${p}: tlačítko pro zastavení posouvání (WCAG 2.2.2)`);
     assert.ok(h.includes('/assets/js/zkusenosti.js'), `${p}: skript carouselu`);
   }
+  // Reference jsou hned pod úvodním blokem (před „Znáte to?“), mají kotvu, odkaz z úvodu, položku v menu a tlačítko k rezervaci.
+  const cs0 = nacti('index.html');
+  assert.ok(cs0.indexOf('id="reference"') > 0 && cs0.indexOf('id="reference"') < cs0.indexOf('id="lp-h"'), 'reference před „Znáte to?“');
+  assert.match(cs0, /class="hero-links hero-ref"><a href="#reference">/, 'odkaz z úvodního bloku');
+  assert.ok(cs0.includes('<li><a href="' + S + '#reference">Reference</a></li>'), 'položka Reference v menu');
+  assert.ok(nacti('en' + S + 'index.html').includes('<li><a href="' + S + 'en#reference">References</a></li>'), 'EN menu vede na anglický úvod');
+  assert.ok(nacti('sk' + S + 'index.html').includes('<li><a href="' + S + 'sk#reference">Referencie</a></li>'), 'SK menu vede na slovenský úvod');
+  assert.ok(cs0.split('id="reference"')[1].split('</section>')[0].includes('class="btn btn-cta" href="' + S + 'kontakt" data-book'), 'po referencích tlačítko k rezervaci');
+  for (const z of data) assert.ok(z.vyber && z.odstavce.join(' ').includes(z.vyber), 'zkrácená citace je doslova z textu autora');
   const js = nacti('assets/js/zkusenosti.js');
   assert.match(js, /prefers-reduced-motion/, 'respektuje omezení pohybu');
   assert.match(js, /calm/, 'respektuje klidný režim');

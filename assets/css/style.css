@@ -983,6 +983,15 @@ html:not(.js) .nav-sub-arrow { display: none; }
 .zk-track::-webkit-scrollbar { display: none; }
 .zk-track:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .zk-track .zk-card { flex: 0 0 min(27rem, 86%); scroll-snap-align: start; }
+.zk-track { align-items: flex-start; }
+.zkusenosti { scroll-margin-top: 5.5rem; }
+.zk-vyber { font-size: 1.04rem; }
+.zk-vice { margin-top: .9rem; }
+.zk-vice summary { cursor: pointer; font-weight: 700; font-style: normal; color: var(--link, var(--ink)); text-decoration: underline; text-underline-offset: .2em; min-height: 2.75rem; display: flex; align-items: center; }
+.zk-vice summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.zk-vice[open] summary { margin-bottom: .4rem; }
+.zk-cta { margin: .4rem 0 0; }
+.hero-small .hero-ref { font-size: .95rem; font-weight: 700; margin-top: 0; }
 .zk-ctrl { display: flex; align-items: center; justify-content: center; gap: .7rem; margin-top: .2rem; }
 .zk-btn { font: inherit; font-size: .95rem; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1.1rem; min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; }
 .zk-btn:hover { border-color: var(--ink-soft); }

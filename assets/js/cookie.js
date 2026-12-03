@@ -60,6 +60,7 @@
       else if (/^mailto:/.test(href)) zapocti('klik-email');
       else if (/^tel:/.test(href)) zapocti('klik-telefon');
       else if (/^https:\/\/wa\.me\//.test(href)) zapocti('klik-whatsapp');
+      else if (/^https:\/\/m\.me\//.test(href)) zapocti('klik-messenger');
     }, true);
 
     if (!/^\/(en|sk)?\/?$/.test(location.pathname)) return;

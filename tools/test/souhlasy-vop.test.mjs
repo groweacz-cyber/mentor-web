@@ -106,8 +106,8 @@ test('e-mail účastníkovi nese poučení o odstoupení a potvrzení souhlasů 
 });
 
 test('upozornění, že e-mail a WhatsApp nejsou vhodné pro citlivé údaje, je zvýrazněné na kontaktu i v zásadách ochrany údajů', () => {
-  assert.match(nacti('kontakt/index.html'), /class="callout-inline"><strong>E-mail ani WhatsApp nejsou vhodné pro citlivé údaje\.<\/strong>/);
-  assert.match(nacti('ochrana-osobnich-udaju/index.html'), /class="callout-inline"><strong>Upozornění:<\/strong> e-mail ani WhatsApp nejsou vhodné/);
+  assert.match(nacti('kontakt/index.html'), /class="callout-inline"><strong>E-mail, WhatsApp ani Messenger nejsou vhodné pro citlivé údaje\.<\/strong>/);
+  assert.match(nacti('ochrana-osobnich-udaju/index.html'), /class="callout-inline"><strong>Upozornění:<\/strong> e-mail, WhatsApp ani Messenger nejsou vhodné/);
 });
 
 test('bezplatná konzultace má vlastní tlačítko omezené jen na ni a bez okna se souhlasy; placená sezení souhlasy mají', () => {

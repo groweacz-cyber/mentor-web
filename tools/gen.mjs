@@ -1210,7 +1210,7 @@ add('/ebook', {
   body: `
 <section class="wrap page-head">
   <h1>E-book: Cesta k sebepřijetí, sebevíře a svobodnějšímu životu s OCD</h1>
-  <p class="lead">Krátký praktický e-book (19 stran, formát A5) od Bc. Václava Kodeše, který vychází z mé osobní zkušenosti s OCD. Není to návod na vyléčení ani diagnostický materiál a nenahrazuje odbornou péči. Slouží k tomu, abyste si před případnou spoluprací udělali obrázek, jak o OCD přemýšlím a zda vám tento způsob práce sedí.</p>
+  <p class="lead">Krátký praktický e-book (19 stran, formát A5) od Bc. Václava Kodeše, který vychází z mé osobní zkušenosti s OCD. Není to návod na vyléčení ani diagnostický materiál a nenahrazuje odbornou péči. Slouží k tomu, abyste si před případnou spoluprací udělali obrázek, jak o OCD přemýšlím.</p>
 </section>
 
 <section class="wrap block ebook-grid">

@@ -55,6 +55,8 @@ const SITE = 'https://ocdmentor.cz';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Obsah stránky „Jak to probíhá“ (kroky, ceník, FAQ) je v repozitáři: assets/data/jak-to-probiha.json
 const JAK = JSON.parse(readFileSync(join(OUT, 'assets/data/jak-to-probiha.json'), 'utf8'));
+// Zkušenosti lidí po spolupráci (zveřejněné se souhlasem autorů, bez jmen): assets/data/zkusenosti.json
+const ZKUSENOSTI = JSON.parse(readFileSync(join(OUT, 'assets/data/zkusenosti.json'), 'utf8'));
 const hasPlaceholder = (t) => /\[[^\]]+\]/.test(t);
 const withPlaceholders = (t) => esc(t).replace(/\[[^\]]+\]/g, (m) => `<span class="placeholder">${m}</span>`);
 const routeHtml = (mod) => `<ol class="route${mod ? ' ' + mod : ''}">
@@ -1085,6 +1087,20 @@ ${JAK.cenik.map((c) => `    <div class="price-chip"><span class="price-name">${e
   <p class="how-links"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a> <a href="/jak-to-probiha">Ceník a časté dotazy</a></p>
 </section>
 
+${ZKUSENOSTI.length ? `<section class="wrap block zkusenosti" aria-labelledby="zk-h">
+  <p class="eyebrow">Zkušenosti</p>
+  <h2 id="zk-h">Jak spolupráci popisují lidé, kteří ji zkusili</h2>
+  <div class="zk-cards">
+${ZKUSENOSTI.map((z) => `    <figure class="zk-card">
+      <blockquote>
+${z.odstavce.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
+      </blockquote>
+      <figcaption><strong>${esc(z.tema)}</strong>${z.meta ? `<span>${esc(z.meta)}</span>` : ''}</figcaption>
+    </figure>`).join('\n')}
+  </div>
+  <p class="small zk-note">Jsou to individuální zkušenosti, zveřejněné anonymně se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
+</section>
+` : ''}
 <div class="band band-soft">
 <section class="wrap block">
   <p class="eyebrow">Online semináře</p>

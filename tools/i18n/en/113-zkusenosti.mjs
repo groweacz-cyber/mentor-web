@@ -14,4 +14,9 @@ export default [
   ["Mám radost, že se mi daří vracet k obyčejným věcem, které jsem dříve považovala za problém. Život je díky tomu zase o něco svobodnější.", "I am glad that I am managing to return to ordinary things that I used to see as a problem. Life is a little freer because of it."],
   ["{1}Strach z kontaminace{/1}", "{1}Fear of contamination{/1}"],
   ["Jsou to individuální zkušenosti, zveřejněné anonymně se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.", "These are individual experiences, published anonymously with the authors' consent. They are not a promise of results, and everyone experiences this differently. Peer mentor support is not therapy or a health service and does not replace professional care."],
+  ["carousel","carousel"],
+  ["Zkušenosti lidí","People's experiences"],
+  ["{1}←{/1}{2}Předchozí zkušenost{/2}","{1}←{/1}{2}Previous experience{/2}"],
+  ["{1}Zastavit posouvání{/1}{2}Pustit posouvání{/2}","{1}Pause scrolling{/1}{2}Resume scrolling{/2}"],
+  ["{1}→{/1}{2}Další zkušenost{/2}","{1}→{/1}{2}Next experience{/2}"],
 ];

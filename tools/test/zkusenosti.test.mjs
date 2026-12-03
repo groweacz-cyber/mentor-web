@@ -26,6 +26,17 @@ test('zkušenosti: úvodní stránka (CS, EN, SK) obsahuje všechny karty a upoz
     assert.match(h, /class="small zk-note"/, `${p}: upozornění`);
     assert.ok(!/★|⭐/.test(h.split('zkusenosti')[1] || ''), `${p}: bez hvězdiček`);
   }
+  for (const p of ['index.html', 'en/index.html', 'sk/index.html']) {
+    const h = nacti(p);
+    assert.match(h, /class="zk-track" tabindex="0"/, `${p}: carousel lze posouvat klávesnicí`);
+    assert.match(h, /class="zk-btn zk-pause"/, `${p}: tlačítko pro zastavení posouvání (WCAG 2.2.2)`);
+    assert.ok(h.includes('/assets/js/zkusenosti.js'), `${p}: skript carouselu`);
+  }
+  const js = nacti('assets/js/zkusenosti.js');
+  assert.match(js, /prefers-reduced-motion/, 'respektuje omezení pohybu');
+  assert.match(js, /calm/, 'respektuje klidný režim');
+  assert.match(js, /mouseenter/, 'pauza při najetí');
+  assert.match(js, /focusin/, 'pauza při zaostření');
   const cs = nacti('index.html');
   for (const z of data) for (const o of z.odstavce) assert.ok(cs.includes(o), 'text karty je na úvodu beze změny');
 });

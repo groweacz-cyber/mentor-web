@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=94a9b506">
+<link rel="stylesheet" href="/assets/css/style.css?v=da142e9d">
 
 <script type="application/ld+json">
 {
@@ -489,7 +489,8 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
 <section class="wrap block reveal zkusenosti" aria-labelledby="zk-h">
   <p class="eyebrow">Zkušenosti</p>
   <h2 id="zk-h">Jak spolupráci popisují lidé, kteří ji zkusili</h2>
-  <div class="zk-cards">
+  <div class="zk-carousel" role="region" aria-roledescription="carousel" aria-label="Zkušenosti lidí">
+    <div class="zk-track" tabindex="0">
     <figure class="zk-card">
       <blockquote>
         <p>Dříve jsem měl neustálou potřebu kontrolovat, jestli jsem vypnul sporák, konvici nebo zamkl dveře. Často jsem se vracel a všechno kontroloval znovu, i když jsem věděl, že už jsem to udělal. K tomu se přidávala také přehnaná potřeba čistoty, která mi komplikovala běžný život.</p>
@@ -513,6 +514,12 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
       </blockquote>
       <figcaption><strong>Strach z kontaminace</strong></figcaption>
     </figure>
+    </div>
+    <div class="zk-ctrl">
+      <button type="button" class="zk-btn zk-prev"><span aria-hidden="true">←</span><span class="sr-only">Předchozí zkušenost</span></button>
+      <button type="button" class="zk-btn zk-pause"><span class="zk-s-stop">Zastavit posouvání</span><span class="zk-s-play">Pustit posouvání</span></button>
+      <button type="button" class="zk-btn zk-next"><span aria-hidden="true">→</span><span class="sr-only">Další zkušenost</span></button>
+    </div>
   </div>
   <p class="small zk-note">Jsou to individuální zkušenosti, zveřejněné anonymně se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
 </section>
@@ -690,6 +697,7 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
 <script defer src="/assets/js/rezervace-souhlas.js?v=87f64122"></script>
 <script src="/assets/js/cookie.js?v=4198cfd7" defer></script>
 
+<script src="/assets/js/zkusenosti.js?v=255c600c" defer></script>
 <script src="/assets/js/lista.js?v=8b03a2c6" defer></script>
 <script src="/assets/js/napsat.js?v=60b01b10" defer></script>
 <script src="/assets/js/uvod.js?v=a0a496be" defer></script>

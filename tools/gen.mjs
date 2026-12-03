@@ -769,6 +769,7 @@ ${sMailem ? mailModal : ''}${cookiesOn ? `<section class="cookie-banner" id="coo
 <script defer src="${jsPro('/assets/js/rezervace-souhlas.js')}"></script>
 ${cookiesOn ? `<script src="/assets/js/cookie.js" defer></script>` : ''}
 ${b.includes('class="gl-wrap"') ? `<script src="${jsPro('/assets/js/slovnicek.js')}" defer></script>` : ''}
+${b.includes('class="zk-track"') ? `<script src="${jsPro('/assets/js/zkusenosti.js')}" defer></script>` : ''}
 ${showFloat ? `<script src="${jsPro('/assets/js/lista.js')}" defer></script>` : ''}
 ${sMailem ? `<script src="${jsPro('/assets/js/napsat.js')}" defer></script>` : ''}
 ${[].concat(script || []).map((s) => `<script src="${jsPro(s)}" defer></script>`).join('\n')}
@@ -1090,13 +1091,20 @@ ${JAK.cenik.map((c) => `    <div class="price-chip"><span class="price-name">${e
 ${ZKUSENOSTI.length ? `<section class="wrap block zkusenosti" aria-labelledby="zk-h">
   <p class="eyebrow">Zkušenosti</p>
   <h2 id="zk-h">Jak spolupráci popisují lidé, kteří ji zkusili</h2>
-  <div class="zk-cards">
+  <div class="zk-carousel" role="region" aria-roledescription="carousel" aria-label="Zkušenosti lidí">
+    <div class="zk-track" tabindex="0">
 ${ZKUSENOSTI.map((z) => `    <figure class="zk-card">
       <blockquote>
 ${z.odstavce.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       </blockquote>
       <figcaption><strong>${esc(z.tema)}</strong>${z.meta ? `<span>${esc(z.meta)}</span>` : ''}</figcaption>
     </figure>`).join('\n')}
+    </div>
+    <div class="zk-ctrl">
+      <button type="button" class="zk-btn zk-prev"><span aria-hidden="true">←</span><span class="sr-only">Předchozí zkušenost</span></button>
+      <button type="button" class="zk-btn zk-pause"><span class="zk-s-stop">Zastavit posouvání</span><span class="zk-s-play">Pustit posouvání</span></button>
+      <button type="button" class="zk-btn zk-next"><span aria-hidden="true">→</span><span class="sr-only">Další zkušenost</span></button>
+    </div>
   </div>
   <p class="small zk-note">Jsou to individuální zkušenosti, zveřejněné anonymně se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
 </section>

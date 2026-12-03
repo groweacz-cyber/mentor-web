@@ -978,7 +978,20 @@ html:not(.js) .nav-sub-arrow { display: none; }
 .feel-card p { margin: 0; color: var(--ink-soft); }
 /* Zkušenosti lidí: karty s duhovým proužkem, kurzívou a velkou uvozovkou */
 .zkusenosti h2 { margin-bottom: 1.1rem; }
-.zk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.2rem; margin: 1.2rem 0 1rem; align-items: start; }
+.zk-carousel { margin: 1.2rem 0 1rem; }
+.zk-track { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: .4rem .3rem 1.4rem; margin: 0 -.3rem; border-radius: var(--radius); }
+.zk-track::-webkit-scrollbar { display: none; }
+.zk-track:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.zk-track .zk-card { flex: 0 0 min(27rem, 86%); scroll-snap-align: start; }
+.zk-ctrl { display: flex; align-items: center; justify-content: center; gap: .7rem; margin-top: .2rem; }
+.zk-btn { font: inherit; font-size: .95rem; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1.1rem; min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; }
+.zk-btn:hover { border-color: var(--ink-soft); }
+.zk-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.zk-btn[hidden] { display: none; }
+.zk-s-play, .zk-paused .zk-s-stop { display: none; }
+.zk-paused .zk-s-play { display: inline; }
+.zk-single .zk-ctrl { display: none; }
+@media (prefers-reduced-motion: reduce) { .zk-track { scroll-behavior: auto; } }
 .zk-card { position: relative; overflow: hidden; margin: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 3.5rem 1.5rem 1.4rem; }
 .zk-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--rainbow); }
 .zk-card::after { content: "\201E"; position: absolute; top: .15rem; left: 1.4rem; font-family: var(--font-head); font-size: 3.4rem; line-height: 1; height: 2rem; color: color-mix(in srgb, var(--ink-soft) 40%, transparent); pointer-events: none; }

@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=94a9b506">
+<link rel="stylesheet" href="/assets/css/style.css?v=da142e9d">
 
 <script type="application/ld+json">
 {
@@ -486,7 +486,8 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
 <section class="wrap block reveal zkusenosti" aria-labelledby="zk-h">
   <p class="eyebrow">Experiences</p>
   <h2 id="zk-h">How people who tried it describe working together</h2>
-  <div class="zk-cards">
+  <div class="zk-carousel" role="region" aria-roledescription="carousel" aria-label="People's experiences">
+    <div class="zk-track" tabindex="0">
     <figure class="zk-card">
       <blockquote>
         <p>I used to have a constant need to check whether I had turned off the stove, the kettle or locked the door. I often went back and checked everything again, even though I knew I had already done it. On top of that came an excessive need for cleanliness, which complicated my everyday life.</p>
@@ -510,6 +511,12 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
       </blockquote>
       <figcaption><strong>Fear of contamination</strong></figcaption>
     </figure>
+    </div>
+    <div class="zk-ctrl">
+      <button type="button" class="zk-btn zk-prev"><span aria-hidden="true">←</span><span class="sr-only">Previous experience</span></button>
+      <button type="button" class="zk-btn zk-pause"><span class="zk-s-stop">Pause scrolling</span><span class="zk-s-play">Resume scrolling</span></button>
+      <button type="button" class="zk-btn zk-next"><span aria-hidden="true">→</span><span class="sr-only">Next experience</span></button>
+    </div>
   </div>
   <p class="small zk-note">These are individual experiences, published anonymously with the authors' consent. They are not a promise of results, and everyone experiences this differently. Peer mentor support is not therapy or a health service and does not replace professional care.</p>
 </section>
@@ -683,6 +690,7 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
 <script defer src="/assets/js/rezervace-souhlas.js?v=87f64122"></script>
 <script src="/assets/js/cookie.js?v=4198cfd7" defer></script>
 
+<script src="/assets/js/zkusenosti.js?v=255c600c" defer></script>
 <script src="/assets/js/lista.js?v=8b03a2c6" defer></script>
 <script src="/assets/js/napsat.js?v=60b01b10" defer></script>
 <script src="/assets/js/en/uvod.js?v=3e6efa9a" defer></script>

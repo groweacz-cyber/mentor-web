@@ -1,5 +1,6 @@
-// Carousel zkušeností na úvodní stránce: karty se samy posouvají zprava doleva.
-// Pauza při najetí myší, doteku, zaostření (klávesnice) a mimo viditelnou část stránky; tlačítko Zastavit/Pustit, šipky.
+// Carousel zkušeností na úvodní stránce: karty se samy posouvají zprava doleva a točí se dokola (smyčka).
+// Smyčka: za originály jsou skryté kopie karet; po dojetí na kopii se bez viditelného skoku vrátíme na originál.
+// Pauza při najetí myší, doteku, zaostření (klávesnice), otevřené kartě a mimo viditelnou část stránky; tlačítko Zastavit/Pustit, šipky.
 // Bez posouvání při „omezit pohyb“ v systému a v klidném režimu (html.calm). Bez skriptu jde track posouvat ručně.
 (function () {
   'use strict';
@@ -10,15 +11,27 @@
   var prev = root.querySelector('.zk-prev');
   var next = root.querySelector('.zk-next');
   var pauseBtn = root.querySelector('.zk-pause');
-  if (cards.length < 2) { root.classList.add('zk-single'); return; }
+  var N = cards.length;
+  if (N < 2) { root.classList.add('zk-single'); return; }
 
-  var INTERVAL = 9000;
+  // Kopie karet pro smyčku: pro čtečky a klávesnici neexistují (aria-hidden + inert).
+  cards.forEach(function (c) {
+    var k = c.cloneNode(true);
+    k.classList.add('zk-clone');
+    k.setAttribute('aria-hidden', 'true');
+    k.setAttribute('inert', '');
+    track.appendChild(k);
+  });
+  var all = Array.prototype.slice.call(track.querySelectorAll('.zk-card'));
+
+  var INTERVAL = 4500;
   var userPaused = false;
   var hover = false;
   var focusIn = false;
   var touching = false;
   var visible = true;
   var timer = null;
+  var settle = null;
 
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function motionOff() {
@@ -26,28 +39,51 @@
   }
   function behavior() { return motionOff() ? 'auto' : 'smooth'; }
 
+  function setWidth() { return all[N].offsetLeft - all[0].offsetLeft; }
+  function jump(left) {
+    track.style.scrollSnapType = 'none';
+    track.scrollLeft = left;
+    // vrátit zachytávání až po překreslení, jinak by prohlížeč „přichytil“ k jiné kartě
+    window.requestAnimationFrame(function () { track.style.scrollSnapType = ''; });
+  }
+  // Jsme na kopii (nebo za začátkem kopií)? Přeskočit na stejnou kartu mezi originály.
+  function normalise() {
+    var w = setWidth();
+    if (w > 0 && track.scrollLeft >= w - 2) jump(track.scrollLeft - w);
+  }
+  function afterScroll() {
+    if (settle) window.clearTimeout(settle);
+    settle = window.setTimeout(normalise, 160);
+  }
+  track.addEventListener('scroll', afterScroll, { passive: true });
+
   function index() {
     var x = track.scrollLeft;
     var best = 0;
     var bestD = Infinity;
-    for (var i = 0; i < cards.length; i++) {
-      var d = Math.abs(cards[i].offsetLeft - track.offsetLeft - x);
+    for (var i = 0; i < all.length; i++) {
+      var d = Math.abs(all[i].offsetLeft - track.offsetLeft - x);
       if (d < bestD) { bestD = d; best = i; }
     }
     return best;
   }
-  function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
   function goTo(i) {
-    var c = cards[i];
-    track.scrollTo({ left: c.offsetLeft - track.offsetLeft, behavior: behavior() });
+    track.scrollTo({ left: all[i].offsetLeft - track.offsetLeft, behavior: behavior() });
   }
   function step(dir) {
-    if (dir > 0) { if (atEnd()) goTo(0); else goTo(Math.min(index() + 1, cards.length - 1)); }
-    else if (track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: behavior() });
-    else goTo(Math.max(index() - 1, 0));
+    normalise();
+    var i = index();
+    if (dir > 0) goTo(i + 1 < all.length ? i + 1 : 0);
+    else {
+      if (i === 0) { jump(setWidth()); i = N; }
+      goTo(i - 1);
+    }
   }
 
-  function running() { return !userPaused && !hover && !focusIn && !touching && visible && !motionOff() && document.visibilityState === 'visible'; }
+  function running() {
+    return !userPaused && !hover && !focusIn && !touching && visible && !motionOff() &&
+      document.visibilityState === 'visible' && !root.querySelector('details[open]');
+  }
   function tick() { if (running()) step(1); }
   function start() { if (!timer) timer = window.setInterval(tick, INTERVAL); }
   function restart() { if (timer) { window.clearInterval(timer); timer = null; } start(); }

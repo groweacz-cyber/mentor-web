@@ -35,7 +35,7 @@ export const PRINCIPLES = [
   { t: 'Expozícia bez uistenia', x: 'Expozičný text nesmie končiť uistením.' },
   { t: 'Vízia je život', x: 'Cieľová vízia opisuje život, nie absenciu choroby.' },
   { t: 'Tam, kde mám šancu', x: 'Začínam tam, kde mám šancu vyhrať, a postupujem k tomu, čo ma najviac obmedzuje.' },
-  { t: 'Odkiaľ strach prišiel', x: 'Pochopím, odkiaľ môj strach prišiel, bez viny a bez nekonečného rozoberania. Príbeh vysvetľuje, expozícia lieči.' },
+  { t: 'Odkiaľ strach prišiel', x: 'Pochopím, odkiaľ môj strach prišiel, bez viny a bez nekonečného rozoberania. Príbeh vysvetľuje, expozícia pomáha.' },
   { t: 'Telo a úzkosť', x: 'Telo hovorí jazykom úzkosti. Učím sa mu rozumieť, ale nenechám ho rozhodovať.' },
   { t: 'Hudba nabíja', x: 'Hudba ma nabíja, ale pred strachom ma neschováva.' },
   { t: 'Rátam s OCD', x: 'Nečakám, kým ma OCD prepadne. Rátam s ním, a keď príde, pozdravím ho a idem ďalej.' },

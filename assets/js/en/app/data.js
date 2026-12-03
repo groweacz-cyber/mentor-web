@@ -35,7 +35,7 @@ export const PRINCIPLES = [
   { t: 'Exposure without reassurance', x: 'An exposure text must not end with reassurance.' },
   { t: 'A vision is a life', x: 'The target vision describes a life, not the absence of an illness.' },
   { t: 'Where I have a chance', x: 'I start where I have a chance to win and work towards what limits me most.' },
-  { t: 'Where the fear came from', x: 'I understand where my fear came from, without blame and without endless analysis. The story explains, exposure heals.' },
+  { t: 'Where the fear came from', x: 'I understand where my fear came from, without blame and without endless analysis. The story explains, exposure helps.' },
   { t: 'Body and anxiety', x: 'The body speaks the language of anxiety. I learn to understand it, but I do not let it decide.' },
   { t: 'Music charges me up', x: 'Music recharges me, but it does not hide me from fear.' },
   { t: 'I count on OCD', x: 'I do not wait for OCD to ambush me. I expect it, and when it comes I greet it and carry on.' },

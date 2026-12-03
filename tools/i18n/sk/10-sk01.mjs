@@ -104,7 +104,7 @@ export default [["Peer mentoring při OCD online","Peer mentoring pri OCD online
 ["Expoziční text nesmí končit ujištěním.","Expozičný text nesmie končiť uistením."],
 ["Cílová vize popisuje život, ne absenci nemoci.","Cieľová vízia opisuje život, nie absenciu choroby."],
 ["Začínám tam, kde mám šanci vyhrát, a postupuji k tomu, co mě nejvíc omezuje.","Začínam tam, kde mám šancu vyhrať, a postupujem k tomu, čo ma najviac obmedzuje."],
-["Pochopím, odkud můj strach přišel, bez viny a bez nekonečného rozebírání. Příběh vysvětluje, expozice léčí.","Pochopím, odkiaľ môj strach prišiel, bez viny a bez nekonečného rozoberania. Príbeh vysvetľuje, expozícia lieči."],
+["Pochopím, odkud můj strach přišel, bez viny a bez nekonečného rozebírání. Příběh vysvětluje, expozice pomáhá.","Pochopím, odkiaľ môj strach prišiel, bez viny a bez nekonečného rozoberania. Príbeh vysvetľuje, expozícia pomáha."],
 ["Hudba mě nabíjí, ale před strachem mě neschovává.","Hudba ma nabíja, ale pred strachom ma neschováva."],
 ["Nečekám, až mě OCD přepadne. Počítám s ním, a když přijde, pozdravím ho a jdu dál.","Nečakám, kým ma OCD prepadne. Rátam s ním, a keď príde, pozdravím ho a idem ďalej."],
 ["Nejdřív pevná půda, pak porozumění, pak odvaha.","Najprv pevná pôda, potom porozumenie, potom odvaha."],

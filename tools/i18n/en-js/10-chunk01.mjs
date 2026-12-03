@@ -308,7 +308,7 @@ export default [
 ["Zapsáno. Víc není potřeba, jděte dál.","Saved. Nothing more is needed; go on."],
 ["Např. 2018 nebo „na střední“","E.g. 2018 or \"at secondary school\""],
 ["Co se stalo nebo změnilo, jednou větou","What happened or changed, in one sentence"],
-["Cílem je pochopit, odkud strach přišel, bez viny a bez nekonečného rozebírání. Příběh vysvětluje, expozice léčí. Bolestné vzpomínky a trauma patří k terapeutovi.","The aim is to understand where the fear came from, without blame and without endless analysing. A story explains; exposure heals. Painful memories and trauma belong with a therapist."],
+["Cílem je pochopit, odkud strach přišel, bez viny a bez nekonečného rozebírání. Příběh vysvětluje, expozice pomáhá. Bolestné vzpomínky a trauma patří k terapeutovi.","The aim is to understand where the fear came from, without blame and without endless analysing. A story explains; exposure helps. Painful memories and trauma belong with a therapist."],
 ["Nový milník","New milestone"],
 ["Max. 120 znaků.","Max. 120 characters."],
 ["Přidat","Add"],

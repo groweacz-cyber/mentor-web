@@ -17,8 +17,8 @@ export default [
   "Úvodná konzultácia (15 min)"
  ],
  [
-  "Úvodní 15minutová konzultace je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.",
-  "Úvodná 15-minútová konzultácia je zadarmo a k ničomu nezaväzuje. Zoznámime sa a povieme si, či vám tento druh podpory dáva zmysel. Ďalšie stretnutia trvajú 50 minút a prebiehajú online. Je to rozhovor s človekom, ktorý OCD pozná z vlastnej skúsenosti: môžete hovoriť o tom, čo prežívate, zdieľam, čo pomohlo mne, a pomáham vám zorientovať sa, kde hľadať odbornú starostlivosť. Neposkytujem psychoterapiu, neurčujem diagnózu, neradím s liekmi a nezadávam úlohy. Tempo aj témy určujete vy."
+  "Úvodní 15minutová konzultace je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.",
+  "Úvodná 15-minútová konzultácia je zadarmo a k ničomu nezaväzuje. Zoznámime sa a povieme si, či vám tento druh podpory dáva zmysel. Ďalšie stretnutia trvajú 50 minút a prebiehajú online. Je to rozhovor s človekom, ktorý OCD pozná z vlastnej skúsenosti: môžete hovoriť o tom, čo prežívate, zdieľam, čo pomohlo mne, a pomáham vám zorientovať sa, kde hľadať odbornú starostlivosť. Neposkytujem psychoterapiu ani psychologické poradenstvo, neurčujem diagnózu, neradím s liekmi a nezadávam úlohy. Tempo aj témy určujete vy."
  ],
  [
   "15 min",

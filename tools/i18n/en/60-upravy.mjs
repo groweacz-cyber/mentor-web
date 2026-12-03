@@ -89,16 +89,16 @@ export default [
   "How peer mentoring for OCD works: a free introductory consultation, then online meetings of 50 minutes for 490 CZK. Prices and frequently asked questions. Book online."
  ],
  [
-  "Psycholog nebo psychoterapeut je odborník, který může poskytovat zdravotní péči. Peer mentor má s OCD vlastní zkušenost a je vám oporou vedle odborné péče: sdílí, co pomohlo jemu, a pomáhá vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii, nestanovuji diagnózu a neradím s léky.",
-  "A psychologist or psychotherapist is a professional who may provide health care. A peer mentor has personal experience of OCD and is a support alongside professional care: they share what helped them and help you find your bearings in where to look for professional care. I do not provide psychotherapy, I do not diagnose and I do not advise on medication."
+  "Psycholog nebo psychoterapeut je odborník, který může poskytovat zdravotní péči. Peer mentor má s OCD vlastní zkušenost a je vám oporou vedle odborné péče: sdílí, co pomohlo jemu, a pomáhá vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu a neradím s léky.",
+  "A psychologist or psychotherapist is a professional who may provide health care. A peer mentor has personal experience of OCD and is a support alongside professional care: they share what helped them and help you find your bearings in where to look for professional care. I do not provide psychotherapy or psychological counselling, I do not diagnose and I do not advise on medication."
  ],
  [
   "Jak sezení probíhá",
   "How a meeting works"
  ],
  [
-  "Úvodní 20minutová konzultace je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.",
-  "The 20-minute introductory consultation is free and commits you to nothing. We get to know each other and see whether this kind of support makes sense for you. Further meetings last 50 minutes and take place online. It is a conversation with someone who knows OCD from personal experience: you can talk about what you are going through, I share what helped me, and I help you find your bearings in where to look for professional care. I do not provide psychotherapy, I do not diagnose, I do not advise on medication and I do not assign tasks. You set the pace and the topics."
+  "Úvodní 20minutová konzultace je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.",
+  "The 20-minute introductory consultation is free and commits you to nothing. We get to know each other and see whether this kind of support makes sense for you. Further meetings last 50 minutes and take place online. It is a conversation with someone who knows OCD from personal experience: you can talk about what you are going through, I share what helped me, and I help you find your bearings in where to look for professional care. I do not provide psychotherapy or psychological counselling, I do not diagnose, I do not advise on medication and I do not assign tasks. You set the pace and the topics."
  ],
  [
   "Setkání, ceník a časté dotazy",

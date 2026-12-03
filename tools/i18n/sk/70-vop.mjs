@@ -49,8 +49,8 @@ export default [
   "Zrušenie alebo presun najneskôr 24 hodín vopred je bezplatný. Pri neskoršom zrušení alebo nedostavení sa bez ospravedlnenia má poskytovateľ nárok na primeranú kompenzáciu za rezervovaný čas vo výške {1}[DOPLNIT: napr. 50 % ceny stretnutia]{/1}. Zvyšok ceny sa vráti do 14 dní. Pri chorobe alebo z vážnych dôvodov (vrátane akútneho zhoršenia zdravotného stavu) možno stretnutie presunúť bez poplatku aj po lehote. Tým nie je dotknuté právo spotrebiteľa na odstúpenie od zmluvy. Termín zrušíte alebo zmeníte priamo v Reservante alebo e-mailom na ocdmentor@gmail.com."
  ],
  [
-  "Nejsem terapeut, nestanovuji diagnózu, nevedu psychoterapii a neposkytuji zdravotní služby.",
-  "Nie som terapeut, neurčujem diagnózu, nevediem psychoterapiu a neposkytujem zdravotné služby."
+  "Nejsem terapeut, nestanovuji diagnózu, nevedu psychoterapii, neposkytuji psychologické poradenství ani zdravotní služby.",
+  "Nie som terapeut, neurčujem diagnózu, nevediem psychoterapiu, neposkytujem psychologické poradenstvo ani zdravotné služby."
  ],
  [
   "Neposkytuji ujištění, že se vaše obava nesplní.",

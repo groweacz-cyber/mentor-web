@@ -305,7 +305,7 @@ export default [
 ["Zapsáno. Víc není potřeba, jděte dál.","Zapísané. Viac nie je potrebné, choďte ďalej."],
 ["Např. 2018 nebo „na střední“","Napr. 2018 alebo „na strednej“"],
 ["Co se stalo nebo změnilo, jednou větou","Čo sa stalo alebo zmenilo, jednou vetou"],
-["Cílem je pochopit, odkud strach přišel, bez viny a bez nekonečného rozebírání. Příběh vysvětluje, expozice léčí. Bolestné vzpomínky a trauma patří k terapeutovi.","Cieľom je pochopiť, odkiaľ strach prišiel, bez viny a bez nekonečného rozoberania. Príbeh vysvetľuje, expozícia lieči. Bolestivé spomienky a trauma patria k terapeutovi."],
+["Cílem je pochopit, odkud strach přišel, bez viny a bez nekonečného rozebírání. Příběh vysvětluje, expozice pomáhá. Bolestné vzpomínky a trauma patří k terapeutovi.","Cieľom je pochopiť, odkiaľ strach prišiel, bez viny a bez nekonečného rozoberania. Príbeh vysvetľuje, expozícia pomáha. Bolestivé spomienky a trauma patria k terapeutovi."],
 ["Nový milník","Nový míľnik"],
 ["Max. 120 znaků.","Max. 120 znakov."],
 ["Přidat","Pridať"],

@@ -67,7 +67,7 @@ test('navigace neobsahuje Metodu, Dotazník ani Kvíz a úvodní stránka nemá 
 test('/jak-to-probiha obsahuje předepsaný popis sezení a zachovává cenu, upozornění a krizová čísla', () => {
   const h = nacti('jak-to-probiha/index.html');
   assert.ok(h.includes('Úvodní 15minutová konzultace je zdarma a k ničemu nezavazuje.'));
-  assert.ok(h.includes('Neposkytuji psychoterapii, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.'));
+  assert.ok(h.includes('Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.'));
   assert.ok(h.includes('890 Kč'));
   assert.ok(/112/.test(h) && /155/.test(h) && /116 123/.test(h));
   assert.ok(!/Zmapujeme|Z toho postavíme|žebřík|dotazník/i.test(h));
@@ -76,7 +76,7 @@ test('/jak-to-probiha obsahuje předepsaný popis sezení a zachovává cenu, up
 test('/o-mne: Absolvované kurzy, nové hranice, bez ERP/I-CBT a bez slibu „dá se z toho vyjít“; /pro-koho má kritéria a krizová čísla', () => {
   const h = nacti('o-mne/index.html');
   assert.ok(h.includes('<h2>Absolvované kurzy</h2>') && !h.includes('Absolvované vzdělání'));
-  assert.ok(h.includes('Nejsem terapeut, nestanovuji diagnózu, nevedu psychoterapii a neposkytuji zdravotní služby.'));
+  assert.ok(h.includes('Nejsem terapeut, nestanovuji diagnózu, nevedu psychoterapii, neposkytuji psychologické poradenství ani zdravotní služby.'));
   assert.ok(h.includes('Neposkytuji ujištění, že se vaše obava nesplní.') && !h.includes('Patří ke smyčce'));
   assert.ok(h.includes('id="hranice"'));
   assert.ok(h.includes('Rozhodl jsem se předávat dál, co mi pomohlo.'));

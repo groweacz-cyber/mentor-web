@@ -70,7 +70,7 @@
       "id": "smycka",
       "pojem": "Smyčka OCD",
       "auto": "\\bsmyčk\\w*",
-      "def": "Napětí vede k akci (kompulzi), akce přinese úlevu a úleva smyčku posílí. Práce s OCD znamená zůstat v ní jinak: s napětím, bez akce."
+      "def": "Napětí vede k akci (kompulzi), akce přinese úlevu a úleva smyčku posílí. Jiný přístup je zůstat v ní s napětím, bez akce."
     },
     {
       "id": "spoustec",

@@ -10,7 +10,7 @@ function render() {
   const when = h('input', { type: 'text', id: 'kd', maxlength: 20, placeholder: 'E.g. 2018 or "at secondary school"' });
   const what = h('input', { type: 'text', id: 'kc', maxlength: 120, placeholder: 'What happened or changed, in one sentence' });
   root.replaceChildren(
-    h('p', { class: 'banner banner-soft' }, 'The aim is to understand where the fear came from, without blame and without endless analysing. A story explains; exposure heals. Painful memories and trauma belong with a therapist.'),
+    h('p', { class: 'banner banner-soft' }, 'The aim is to understand where the fear came from, without blame and without endless analysing. A story explains; exposure helps. Painful memories and trauma belong with a therapist.'),
     h('div', { class: 'card app-card' }, h('h2', {}, 'New milestone'),
       h('div', { class: 'field' }, h('label', { for: 'kd' }, 'Kdy'), when),
       h('div', { class: 'field' }, h('label', { for: 'kc' }, 'Co ', h('span', { class: 'hint' }, 'Max. 120 characters.')), what),

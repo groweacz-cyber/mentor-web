@@ -103,7 +103,7 @@ export default [["Peer mentoring při OCD online","Online peer mentoring for OCD
 ["Sebepřijetí a sebedůvěra vtíravé myšlenky nezastaví, ale vezmou jim moc.","Self-acceptance and self-trust will not stop intrusive thoughts, but they take away their power."],
 ["Expoziční text nesmí končit ujištěním.","An exposure text must not end with reassurance."],
 ["Cílová vize popisuje život, ne absenci nemoci.","The target vision describes a life, not the absence of an illness."],
-["Pochopím, odkud můj strach přišel, bez viny a bez nekonečného rozebírání. Příběh vysvětluje, expozice léčí.","I understand where my fear came from, without blame and without endless analysis. The story explains, exposure heals."],
+["Pochopím, odkud můj strach přišel, bez viny a bez nekonečného rozebírání. Příběh vysvětluje, expozice pomáhá.","I understand where my fear came from, without blame and without endless analysis. The story explains, exposure helps."],
 ["Tělo mluví jazykem úzkosti. Učím se mu rozumět, ale nenechám ho rozhodovat.","The body speaks the language of anxiety. I learn to understand it, but I do not let it decide."],
 ["Hudba mě nabíjí, ale před strachem mě neschovává.","Music recharges me, but it does not hide me from fear."],
 ["Nečekám, až mě OCD přepadne. Počítám s ním, a když přijde, pozdravím ho a jdu dál.","I do not wait for OCD to ambush me. I expect it, and when it comes I greet it and carry on."],

@@ -10,7 +10,7 @@ function render() {
   const when = h('input', { type: 'text', id: 'kd', maxlength: 20, placeholder: 'Napr. 2018 alebo „na strednej“' });
   const what = h('input', { type: 'text', id: 'kc', maxlength: 120, placeholder: 'Čo sa stalo alebo zmenilo, jednou vetou' });
   root.replaceChildren(
-    h('p', { class: 'banner banner-soft' }, 'Cieľom je pochopiť, odkiaľ strach prišiel, bez viny a bez nekonečného rozoberania. Príbeh vysvetľuje, expozícia lieči. Bolestivé spomienky a trauma patria k terapeutovi.'),
+    h('p', { class: 'banner banner-soft' }, 'Cieľom je pochopiť, odkiaľ strach prišiel, bez viny a bez nekonečného rozoberania. Príbeh vysvetľuje, expozícia pomáha. Bolestivé spomienky a trauma patria k terapeutovi.'),
     h('div', { class: 'card app-card' }, h('h2', {}, 'Nový míľnik'),
       h('div', { class: 'field' }, h('label', { for: 'kd' }, 'Kdy'), when),
       h('div', { class: 'field' }, h('label', { for: 'kc' }, 'Co ', h('span', { class: 'hint' }, 'Max. 120 znakov.')), what),

@@ -1433,7 +1433,7 @@ add('/jak-to-probiha', {
 
 <section class="wrap block">
   <h2>Jak sezení probíhá</h2>
-  <p>Úvodní 15minutová konzultace je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.</p>
+  <p>Úvodní 15minutová konzultace je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.</p>
   <p>Služba je určena osobám starším 18 let.</p>
   <p><strong>Jak se spojíme:</strong> sezení probíhají jako videohovor 1:1 přes Google Meet nebo WhatsApp. Nemusíte se mi ozývat sami, po rezervaci se vám ozvu já a domluvíme spojení. Aplikace si můžete stáhnout předem, odkazy do obchodů a QR kódy najdete u každého semináře, například na stránce <a href="${SEM_ADRESA['pro-lidi-s-ocd']}#spojeni">${SEMINARE_PROGRAMY[0].kratkyNazev}</a>.</p>
 </section>
@@ -1512,7 +1512,7 @@ add('/o-mne', {
   <p>Co dělám a co ne. Tyto hranice platí vždy.</p>
   <ul class="rules">
     <li>Neslibuji vyléčení ani konkrétní výsledek.</li>
-    <li>Nejsem terapeut, nestanovuji diagnózu, nevedu psychoterapii a neposkytuji zdravotní služby.</li>
+    <li>Nejsem terapeut, nestanovuji diagnózu, nevedu psychoterapii, neposkytuji psychologické poradenství ani zdravotní služby.</li>
     <li>Nepředepisuji ani neřeším léky. Nikdy vás nepovedu k jejich vysazení ani k ukončení péče u lékaře nebo terapeuta.</li>
     <li>Tempo určujete vy.</li>
     <li>Neposkytuji ujištění, že se vaše obava nesplní.</li>

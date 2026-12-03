@@ -29,8 +29,8 @@ export default [
   "Cancelling or rescheduling at least 24 hours in advance is free of charge. If you cancel later or fail to attend without an apology, the provider is entitled to reasonable compensation for the reserved time in the amount of {1}[DOPLNIT: e.g. 50 % of the session price]{/1}. The rest of the price is refunded within 14 days. In case of illness or for serious reasons (including an acute worsening of health), a meeting can be rescheduled free of charge even after the deadline. This does not affect the consumer’s right to withdraw from the contract. You can cancel or change the date directly in Reservanto or by e-mail to ocdmentor@gmail.com."
  ],
  [
-  "Nejsem terapeut, nestanovuji diagnózu, nevedu psychoterapii a neposkytuji zdravotní služby.",
-  "I am not a therapist, I do not diagnose, I do not conduct psychotherapy and I do not provide health services."
+  "Nejsem terapeut, nestanovuji diagnózu, nevedu psychoterapii, neposkytuji psychologické poradenství ani zdravotní služby.",
+  "I am not a therapist, I do not diagnose, I do not conduct psychotherapy, I do not provide psychological counselling or health services."
  ],
  [
   "Neposkytuji ujištění, že se vaše obava nesplní.",

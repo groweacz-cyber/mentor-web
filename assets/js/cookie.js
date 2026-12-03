@@ -152,6 +152,7 @@
   var ano = document.getElementById('cookie-accept');
   var ne = document.getElementById('cookie-reject');
   var nastaveni = document.getElementById('cookie-settings');
+  var vice = document.getElementById('cookie-more');
 
   function zobraz(zaostrit) {
     if (!lista) return;
@@ -161,6 +162,11 @@
   function skryj() {
     if (lista) lista.hidden = true;
   }
+  // Na telefonu je text lišty zkrácený; tlačítko ho rozbalí celý.
+  if (vice && lista) vice.addEventListener('click', function () {
+    var otevreno = lista.classList.toggle('cookie-open');
+    vice.setAttribute('aria-expanded', otevreno ? 'true' : 'false');
+  });
 
   var volba = precti();
   if (volba && volba.marketing) nactiPixel();

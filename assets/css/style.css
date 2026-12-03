@@ -1213,3 +1213,18 @@ a.soc:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* Úvod: věta pro lidi, kteří čekají na odborníka. */
 .hero-cekani { margin: .7rem 0 0; padding-left: .7rem; border-left: 4px solid var(--sun); font-size: 1.05rem; line-height: 1.35; color: var(--ink); text-wrap: balance; }
 @media (max-width: 40rem) and (max-height: 46rem) { .hero-cekani { margin-top: .4rem; font-size: .88rem; line-height: 1.3; border-left-width: 3px; } }
+
+/* Lišta cookies na telefonu: zkrácený text (2 řádky) s tlačítkem pro celý text, bez nadpisu */
+.cookie-more { display: none; }
+@media (max-width: 40rem) {
+  .cookie-inner h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cookie-inner { padding: .45rem .75rem .55rem; gap: .1rem; }
+  .cookie-inner p { font-size: .74rem; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .cookie-banner.cookie-open .cookie-inner p { display: block; overflow: visible; }
+  .cookie-banner.cookie-open { max-height: 80vh; overflow-y: auto; }
+  .cookie-more { display: inline-flex; align-items: center; justify-self: start; min-height: 1.6rem; padding: 0 .1rem; border: 0; background: none; color: var(--ink); font: inherit; font-size: .74rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  .cookie-more .cm-close, .cookie-more[aria-expanded="true"] .cm-open { display: none; }
+  .cookie-more[aria-expanded="true"] .cm-close { display: inline; }
+  .cookie-actions { margin-top: .2rem; }
+  .cookie-actions .btn { min-height: 2.4rem; padding-top: .2rem; padding-bottom: .2rem; font-size: .88rem; }
+}

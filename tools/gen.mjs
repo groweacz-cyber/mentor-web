@@ -755,7 +755,8 @@ ${floatHtml}<dialog id="rsv-modal" aria-labelledby="rsv-modal-h" aria-modal="tru
 ${sMailem ? mailModal : ''}${cookiesOn ? `<section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-h" hidden>
   <div class="cookie-inner">
     <h2 id="cookie-h">Cookies a měření reklamy</h2>
-    <p>Web funguje i bez cookies. Se svolením zapneme Meta Pixel (Facebook) a značku Google Ads, které nám pomáhají vyhodnotit, jak se k nám lidé dostanou z naší reklamy. Meta a Google se tím dozví, že jste na webu byli, Google také to, že jste klikli na tlačítko rezervace. Svolení můžete kdykoli změnit v patičce přes „Nastavení cookies“. <a href="/ochrana-osobnich-udaju#cookies">Více informací</a></p>
+    <p id="cookie-text">Web funguje i bez cookies. Se svolením zapneme Meta Pixel (Facebook) a značku Google Ads, které nám pomáhají vyhodnotit, jak se k nám lidé dostanou z naší reklamy. Meta a Google se tím dozví, že jste na webu byli, Google také to, že jste klikli na tlačítko rezervace. Svolení můžete kdykoli změnit v patičce přes „Nastavení cookies“. <a href="/ochrana-osobnich-udaju#cookies">Více informací</a></p>
+    <button type="button" id="cookie-more" class="cookie-more" aria-expanded="false" aria-controls="cookie-text"><span class="cm-open">Zobrazit celý text</span><span class="cm-close">Skrýt text</span></button>
     <div class="cookie-actions">
       <button type="button" id="cookie-accept" class="btn btn-ghost">Souhlasím</button>
       <button type="button" id="cookie-reject" class="btn btn-ghost">Odmítnout</button>

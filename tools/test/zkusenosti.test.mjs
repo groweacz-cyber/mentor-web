@@ -13,6 +13,7 @@ const data = JSON.parse(nacti('assets/data/zkusenosti.json'));
 test('zkušenosti: každá karta má téma a odstavce; žádné hvězdičky ani falešné hodnocení', () => {
   assert.ok(data.length >= 1);
   for (const z of data) {
+    assert.ok(z.jmeno && z.jmeno.length > 3, 'jméno nebo označení autora');
     assert.ok(z.tema && z.tema.length > 3, 'téma');
     assert.ok(Array.isArray(z.odstavce) && z.odstavce.length >= 1, 'odstavce');
     assert.ok(!('hodnoceni' in z) && !('hvezdy' in z), 'bez hodnocení');

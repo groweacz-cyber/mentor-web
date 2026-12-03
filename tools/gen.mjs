@@ -55,7 +55,7 @@ const SITE = 'https://ocdmentor.cz';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Obsah stránky „Jak to probíhá“ (kroky, ceník, FAQ) je v repozitáři: assets/data/jak-to-probiha.json
 const JAK = JSON.parse(readFileSync(join(OUT, 'assets/data/jak-to-probiha.json'), 'utf8'));
-// Zkušenosti lidí po spolupráci (zveřejněné se souhlasem autorů, bez jmen): assets/data/zkusenosti.json
+// Zkušenosti lidí po spolupráci (zveřejněné se souhlasem autorů, se jmény podle souhlasu): assets/data/zkusenosti.json
 const ZKUSENOSTI = JSON.parse(readFileSync(join(OUT, 'assets/data/zkusenosti.json'), 'utf8'));
 const hasPlaceholder = (t) => /\[[^\]]+\]/.test(t);
 const withPlaceholders = (t) => esc(t).replace(/\[[^\]]+\]/g, (m) => `<span class="placeholder">${m}</span>`);
@@ -1097,7 +1097,7 @@ ${ZKUSENOSTI.map((z) => `    <figure class="zk-card">
       <blockquote>
 ${z.odstavce.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       </blockquote>
-      <figcaption><strong>${esc(z.tema)}</strong>${z.meta ? `<span>${esc(z.meta)}</span>` : ''}</figcaption>
+      <figcaption><strong>${esc(z.jmeno)}</strong><span>${esc(z.meta ? `${z.tema} · ${z.meta}` : z.tema)}</span></figcaption>
     </figure>`).join('\n')}
     </div>
     <div class="zk-ctrl">
@@ -1106,7 +1106,7 @@ ${z.odstavce.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       <button type="button" class="zk-btn zk-next"><span aria-hidden="true">→</span><span class="sr-only">Další zkušenost</span></button>
     </div>
   </div>
-  <p class="small zk-note">Jsou to individuální zkušenosti, zveřejněné anonymně se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
+  <p class="small zk-note">Jsou to individuální zkušenosti zveřejněné se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
 </section>
 ` : ''}
 <div class="band band-soft">

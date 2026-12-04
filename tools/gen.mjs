@@ -1090,7 +1090,7 @@ ${z.odstavce.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
 </section>
 
 
-<section class="wrap block selfcheck js-only" aria-labelledby="sc-h">
+<section class="wrap block selfcheck js-only" id="sebehodnoceni" aria-labelledby="sc-h">
   <div class="sc-card">
     <h2 id="sc-h">Jak moc vás dnes nutkání ovládá?</h2>
     <div class="field">
@@ -1474,7 +1474,7 @@ add('/jak-to-probiha', {
 </section>
 
 <section class="wrap block">
-  <h2>Ceník</h2>
+  <h2 id="cenik">Ceník</h2>
   <div class="cards price-cards">
 ${JAK.cenik.map((c) => `    <article class="card">
       <h3>${esc(c.nazev)}</h3>

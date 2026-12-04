@@ -985,6 +985,7 @@ html:not(.js) .nav-sub-arrow { display: none; }
 .zk-track .zk-card { flex: 0 0 min(27rem, 86%); scroll-snap-align: start; }
 .zk-track { align-items: flex-start; }
 .zkusenosti { scroll-margin-top: 5.5rem; }
+#sebehodnoceni, #cenik { scroll-margin-top: 5.5rem; }
 .zk-vyber { font-size: 1.04rem; }
 .zk-vice { margin-top: .9rem; }
 .zk-vice summary { cursor: pointer; font-weight: 700; font-style: normal; color: var(--link, var(--ink)); text-decoration: underline; text-underline-offset: .2em; min-height: 2.75rem; display: flex; align-items: center; }

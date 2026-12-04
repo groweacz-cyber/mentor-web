@@ -1,3 +1,5 @@
+> **Pozor (2026-12-04):** texty v tomto návrhu používají staré znění (mentor, konzultace, sezení). Platné texty jsou v seo/reklamy-bezpecna-slova-2026-12-04.md.
+
 # Google Ads: anglická kampaň (UK + EU) – PUBLIKOVANÁ, POZASTAVENÁ
 
 Stav: 2026-12-04. V účtu 157-774-2786 je kampaň „OCD mentor - EN - UK a EU - vyhledávání“ (campaignId 24595142624) **publikovaná na pokyn majitele a hned pozastavená** (0 zobrazení, 0 Kč). Zapnutí (a platbu) dělá majitel: Kampaně → řádek kampaně → stav → Aktivovat. České kampaně se nezměnily.

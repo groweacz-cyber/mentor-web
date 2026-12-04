@@ -1,3 +1,5 @@
+> **Pozor (2026-12-04):** texty v tomto návrhu používají staré znění (mentor, konzultace, sezení). Platné texty jsou v seo/reklamy-bezpecna-slova-2026-12-04.md.
+
 # Meta reklamy OCD mentor: kontrola a návrhy (2026-12-04)
 
 Stav: jen návrh a kontrola, nic v reklamním účtu jsem nezměnil. Účet „OCD Peer Mentor“ (1122593686836564). Údaje v Ads Manageru jsou za 4. 11.–3. 12. 2026.

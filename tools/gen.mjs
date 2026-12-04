@@ -26,23 +26,23 @@ const ICO = '87690772';
 const AUTHOR = 'Bc. Václav Kodeš';
 const ADDRESS = 'Strážkovice 128, 374 01 Trhové Sviny';
 // Oficiální widget rezervačního systému Reservanto (id 25616). Barvy nastavené na odstín zeleně webu.
-const bookDiv = `<div class="reservanto-widget" data-text="Domluvit si konzultaci" data-id="25616" data-color-text="#ffffff" data-color-text-shadow="transparent" data-color-bg="#1f6b46" data-color-bg-hover="#2a7f5b" data-color-boxshadow="#163a41"></div>`;
+const bookDiv = `<div class="reservanto-widget" data-text="Domluvit si setkání" data-id="25616" data-color-text="#ffffff" data-color-text-shadow="transparent" data-color-bg="#1f6b46" data-color-bg-hover="#2a7f5b" data-color-boxshadow="#163a41"></div>`;
 const bookScript = `<script defer id="reservanto-widget-script" type="text/javascript" src="https://booking.reservanto.cz/Script/reservanto-script.js?id=25616"></script>`;
-// Bezplatná úvodní konzultace: Reservanto ukáže jen tuto službu (číslo 121756 v Reservantu), takže se přes tohle tlačítko
+// Bezplatné úvodní setkání: Reservanto ukáže jen tuto službu (číslo 121756 v Reservantu), takže se přes tohle tlačítko
 // nedá objednat nic placeného. Proto před ním není okno se souhlasy k ceně a odstoupení (třída rsv-zdarma, viz rezervace-souhlas.js).
-const TEXT_ZDARMA = 'Domluvit si úvodní 15\u00a0min online konzultaci zdarma';
+const TEXT_ZDARMA = 'Domluvit si úvodní 15\u00a0min online setkání zdarma';
 const bookDivFree = bookDiv
   .replace('class="reservanto-widget"', 'class="reservanto-widget rsv-zdarma"')
   .replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121756"')
-  .replace('data-text="Domluvit si konzultaci"', `data-text="${TEXT_ZDARMA}"`);
-const bookDivPaid = (text) => bookDiv.replace('data-text="Domluvit si konzultaci"', `data-text="${text}"`).replace('data-color-bg="#1f6b46"', 'data-color-bg="#1b2a41"').replace('data-color-bg-hover="#2a7f5b"', 'data-color-bg-hover="#25406b"');
-// Pro ty, kdo už úvodní konzultaci měli: jen placená sezení, předvybrané navazující. Souhlasy se před ním ukazují.
-const bookDivFollow = bookDivPaid('Rezervovat navazující konzultaci').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
-// Karty ceníku (JAK.cenik: [0] zdarma, [1] sezení 50 min, [2] balíček dvou): každá nabídne jen svou službu, ať se v českém
+  .replace('data-text="Domluvit si setkání"', `data-text="${TEXT_ZDARMA}"`);
+const bookDivPaid = (text) => bookDiv.replace('data-text="Domluvit si setkání"', `data-text="${text}"`).replace('data-color-bg="#1f6b46"', 'data-color-bg="#1b2a41"').replace('data-color-bg-hover="#2a7f5b"', 'data-color-bg-hover="#25406b"');
+// Pro ty, kdo už úvodní setkání měli: jen placená setkání, předvybrané navazující. Souhlasy se před ním ukazují.
+const bookDivFollow = bookDivPaid('Rezervovat navazující setkání').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
+// Karty ceníku (JAK.cenik: [0] zdarma, [1] setkání 50 min, [2] balíček dvou): každá nabídne jen svou službu, ať se v českém
 // okně neukazují anglické služby (a naopak). Anglická verze (/en) dostává při generování anglické služby, viz RSV_EN.
 const SLUZBA_KARTY = ['121756', '121757', '121758'];
 // Anglické služby v Reservantu (založil majitel 2026-12-04): úvodní 15 min zdarma = 123148, navazující 50 min za 890 Kč = 123149.
-// Anglický balíček dvou sezení ani sezení pro blízké v Reservantu anglicky zatím nejsou, proto na /en zůstává u balíčku česká služba 121758.
+// Anglický balíček dvou setkání ani setkání pro blízké v Reservantu anglicky zatím nejsou, proto na /en zůstává u balíčku česká služba 121758.
 const RSV_EN = [
   ['data-allowedserviceids="121756"', 'data-allowedserviceids="123148"'],
   ['data-allowedserviceids="121757,121758,122206"', 'data-allowedserviceids="123149"'],
@@ -60,11 +60,11 @@ const eurEn = (html) => html.split('\n').map((ln) => {
   ln = ln.replace(/<strong class="price-val">(890|1,600) CZK<\/strong>/g, (m, c) => `${m}<span class="price-eur">approx. €${EUR_EN[c]}</span>`);
   return ln.replace(/(?<![\d,>])(890|1,600) CZK(?! \(approx)/g, (m, c) => `${m} (approx. €${EUR_EN[c]})`);
 }).join('\n');
-const poznZdarma = '<p class="small rsv-note">Rezervací bezplatné konzultace berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
+const poznZdarma = '<p class="small rsv-note">Rezervací bezplatného setkání berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
 const bookBtn = () => `${bookDivFree}\n${bookScript}`;
 // Záložní tlačítko uvnitř každého widgetu: je na stránce od první chvíle (skript Reservanta se spouští až po načtení
 // celé stránky) a ten ho pak vymění za své. Když se nenačte vůbec, vede rovnou na rezervační stránku Reservanta.
-// U placených sezení vede bez skriptu jen na /kontakt; na Reservanto pošle až rezervace-souhlas.js po potvrzení souhlasů.
+// U placených setkání vede bez skriptu jen na /kontakt; na Reservanto pošle až rezervace-souhlas.js po potvrzení souhlasů.
 const sZalohou = (html) => html.replace(/<div class="(reservanto-widget[^"]*)"([^>]*)><\/div>/g, (m, cls, attrs) => {
   const text = /data-text="([^"]*)"/.exec(attrs)?.[1];
   if (!text) return m;
@@ -355,11 +355,11 @@ const personNode = () => ({
   '@type': 'Person',
   '@id': PERSON_ID,
   name: AUTHOR,
-  jobTitle: 'Peer mentor s vlastní zkušeností s OCD',
-  description: 'Peer mentor se zkušeností s OCD. Není terapeut ani psycholog.',
+  jobTitle: 'Poskytovatel peer podpory s vlastní zkušeností s OCD',
+  description: 'Poskytuje peer podporu ze zkušenosti s OCD. Není terapeut ani psycholog.',
   image: `${SITE}/assets/img/o-mne-vaclav.webp`,
   url: `${SITE}/o-mne`,
-  knowsAbout: ['OCD', 'obsedantně-kompulzivní porucha', 'vtíravé myšlenky', 'nutkání a rituály', 'peer mentoring', 'podpora blízkých'],
+  knowsAbout: ['OCD', 'obsedantně-kompulzivní porucha', 'vtíravé myšlenky', 'nutkání a rituály', 'peer podpora', 'podpora blízkých'],
   ...(profily.length ? { sameAs: profily } : {}),
 });
 const websiteNode = () => ({
@@ -388,9 +388,9 @@ const priceNum = (c) => (/zdarma/i.test(c) ? 0 : Number(String(c).replace(/[^\d]
 const serviceNode = () => ({
   '@type': 'Service',
   '@id': `${SITE}/jak-to-probiha#sluzba`,
-  name: 'Peer mentoring při OCD (online)',
-  serviceType: 'Peer mentoring',
-  description: 'Online podpora lidí s OCD od peer mentora s vlastní zkušeností. Doplněk k odborné péči, ne zdravotní služba.',
+  name: 'Peer podpora při OCD (online)',
+  serviceType: 'Peer podpora',
+  description: 'Online podpora lidí s OCD od člověka s vlastní zkušeností. Doplněk k odborné péči, ne zdravotní služba.',
   url: `${SITE}/jak-to-probiha`,
   provider: { '@id': PERSON_ID },
   areaServed: { '@type': 'Country', name: 'Česko' },
@@ -473,8 +473,8 @@ function glossify(html) {
 // ---------- Související stránky ----------
 const LABELS = {
   '/': 'Úvod',
-  '/pro-koho': 'Pro koho je peer mentoring',
-  '/jak-to-probiha': 'Jak probíhá peer mentoring',
+  '/pro-koho': 'Pro koho je peer podpora',
+  '/jak-to-probiha': 'Jak probíhá peer podpora',
   '/o-mne': 'O mně',
   '/kontakt': 'Kontakt',
   '/clanky': 'Články o OCD',
@@ -644,7 +644,7 @@ function page({ path: pathArg, title, desc, body, jsonld, noindex, robots, scrip
   const FLOAT_OFF = new Set(['/pomoc', '/kontakt', '/jak-to-probiha', '/obchodni-podminky', '/ochrana-osobnich-udaju', '/koncepty', '/offline', '/404', '/seminare', ...SEM_STRANKY_PROGRAMU, '/seminare/rezervace', '/seminare/rezervace/potvrzeni']);
   const showFloat = floatCta ?? (!isNoindex && !app && !draft && !FLOAT_OFF.has(path));
   const floatHtml = showFloat
-    ? `<aside class="float-cta js-only" id="float-cta" aria-label="Konzultace zdarma" hidden>\n  <a class="btn btn-cta btn-sm float-book" href="/kontakt">Konzultace zdarma</a>\n  <button type="button" class="float-close" aria-label="Zavřít lištu">×</button>\n</aside>\n`
+    ? `<aside class="float-cta js-only" id="float-cta" aria-label="Úvodní setkání zdarma" hidden>\n  <a class="btn btn-cta btn-sm float-book" href="/kontakt">Úvodní setkání zdarma</a>\n  <button type="button" class="float-close" aria-label="Zavřít lištu">×</button>\n</aside>\n`
     : '';
   const ogUrl = `${SITE}${ogPath(noindex ? '/' : pathArg)}`;
   const csUrl = SITE + (path === '/' ? '/' : path);
@@ -760,8 +760,8 @@ ${floatHtml}<dialog id="rsv-modal" aria-labelledby="rsv-modal-h" aria-modal="tru
   <div class="rsv-inner">
     <h2 id="rsv-modal-h">Než budete pokračovat k rezervaci</h2>
     <div class="rsv-text">
-      <p><strong>Úvodní 15minutová konzultace je zdarma, nic neplatíte.</strong></p>
-      <p>Jako spotřebitel můžete do 14 dnů od uzavření smlouvy od ní odstoupit bez udání důvodu. Pokud chcete, aby sezení proběhlo dříve, musíte o to výslovně požádat. Plné znění najdete v <a href="/obchodni-podminky#odstoupeni" target="_blank" rel="noopener">obchodních podmínkách</a>.</p>
+      <p><strong>Úvodní 15minutové setkání je zdarma, nic neplatíte.</strong></p>
+      <p>Jako spotřebitel můžete do 14 dnů od uzavření smlouvy od ní odstoupit bez udání důvodu. Pokud chcete, aby setkání proběhlo dříve, musíte o to výslovně požádat. Plné znění najdete v <a href="/obchodni-podminky#odstoupeni" target="_blank" rel="noopener">obchodních podmínkách</a>.</p>
     </div>
     <label class="rsv-check">
       <input type="checkbox" id="rsv-consent-vop">
@@ -859,7 +859,7 @@ const loopChips = `<ol class="loop" aria-label="Smyčka OCD">
   <li>Napětí</li><li>Akce</li><li>Úleva</li><li>Posílení</li>
 </ol>`;
 
-// ---------- Články: seznam, karta a výzva ke konzultaci ----------
+// ---------- Články: seznam, karta a výzva k setkání ----------
 const ARTICLES = [
   {
     slug: 'druhy-ocd-9-typu',
@@ -943,8 +943,8 @@ const kartaClanku = (a) => `<article class="card article-card">${a.imgThumb ? `<
 const vyzvaKonzultace = (tykani) => `<section class="wrap block final-cta">
   <div class="final-cta-box">
     <h2>${tykani ? 'Chceš si o tom promluvit?' : 'Chcete si o tom promluvit?'}</h2>
-    <p>OCD znám z vlastní zkušenosti. Úvodní 15minutová konzultace je online, zdarma a k ničemu nezavazuje. Peer podpora doplňuje odbornou péči a nenahrazuje ji.</p>
-    <p class="cta"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a> <a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Konzultace">Napsat zprávu</a></p>
+    <p>OCD znám z vlastní zkušenosti. Úvodní 15minutové setkání je online, zdarma a k ničemu nezavazuje. Peer podpora doplňuje odbornou péči a nenahrazuje ji.</p>
+    <p class="cta"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní setkání zdarma</a> <a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Setk%C3%A1n%C3%AD">Napsat zprávu</a></p>
   </div>
 </section>`;
 const clanekLd = (a, popis) => ({
@@ -967,16 +967,16 @@ const S_VYZVOU = new Set(['/vtirave-myslenky', '/typy-ocd', '/myty-o-ocd', '/slo
 const DOMACI_FAQ = [
   ['Co je OCD?', 'OCD je zkratka pro obsedantně-kompulzivní poruchu. Typické jsou vtíravé myšlenky (obsese) a opakované úkony nebo rituály (kompulze), které berou čas a energii. Diagnózu může stanovit jen odborník.'],
   ['Co můžu dělat, když mě trápí vtíravé myšlenky?', 'Začít můžete u praktického lékaře, psychiatra nebo psychologa se zkušeností s OCD. Peer podpora je doplněk: můžete mluvit s někým, kdo to zná z vlastní zkušenosti.'],
-  ['Co je peer mentoring? Je to terapie?', 'Peer mentoring je podpora od člověka s vlastní zkušeností. Není to terapie ani zdravotní služba: nestanovuje diagnózu a neradí s léky. Doplňuje odbornou péči a nenahrazuje ji.'],
-  ['Jak probíhá první setkání a kolik to stojí?', `Úvodní konzultace trvá 15 minut, je online a zdarma a k ničemu nezavazuje. Další setkání trvá 50 minut a stojí ${JAK.cenik[1].cena}, balíček dvou setkání ${JAK.cenik[2].cena}.`],
+  ['Co je peer podpora? Je to terapie?', 'Peer podpora je podpora od člověka s vlastní zkušeností. Není to terapie ani zdravotní služba: nestanovuje diagnózu a neradí s léky. Doplňuje odbornou péči a nenahrazuje ji.'],
+  ['Jak probíhá první setkání a kolik to stojí?', `Úvodní setkání trvá 15 minut, je online a zdarma a k ničemu nezavazuje. Další setkání trvá 50 minut a stojí ${JAK.cenik[1].cena}, balíček dvou setkání ${JAK.cenik[2].cena}.`],
   ['Žiju s někým, kdo má OCD. Je tu něco i pro mě?', 'Ano. Pro blízké je určený individuální online program „Když OCD žije vedle vás“ a stránka Pro blízké.'],
   ['Pro koho tato podpora není?', 'Služba je určena osobám starším 18 let. Při psychóze, sebevražedných myšlenkách, závažné depresi nebo akutní krizi patří péče do rukou odborníka. V akutní krizi volejte 112, 155 nebo Linku první psychické pomoci 116 123.'],
 ];
 add('/', {
   title: "OCD a vtíravé myšlenky: podpora online | ocdmentor.cz",
-  desc: "Vtíravé myšlenky, nutkání, kontrolování? Online podpora při OCD od peer mentora s vlastní zkušeností. Úvodní konzultace 15 minut je zdarma.",
+  desc: "Vtíravé myšlenky, nutkání, kontrolování? Online podpora při OCD od člověka s vlastní zkušeností. Úvodní setkání 15 minut je zdarma.",
   jsonld: { '@graph': [organizaceNode(), videoNode(), serviceNode(), { '@type': 'FAQPage', mainEntity: DOMACI_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
-  ogTitle: 'Peer mentoring při OCD',
+  ogTitle: 'Peer podpora při OCD',
   ogSub: 'Jednat i ve chvíli, kdy se bojíte.',
   ogArt: '/assets/img/uvod-poster.webp',
   script: '/assets/js/uvod.js',
@@ -984,16 +984,16 @@ add('/', {
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow rise" style="--d:.1s">Peer mentoring · OCD (obsedantně-kompulzivní porucha)</p>
+      <p class="eyebrow rise" style="--d:.1s">Peer podpora · OCD (obsedantně-kompulzivní porucha)</p>
       <h1 class="rise" style="--d:.2s">Myšlenky, které se vracejí. Rituály, které berou <span class="hl">čas</span>. <svg class="heart" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.6L12 21.2z" fill="#e0314b"/></svg></h1>
-      <p class="lead rise" style="--d:.35s">Pomáhám online lidem s OCD (obsedantně-kompulzivní poruchou) jako peer mentor: sdílím, co pomohlo mně. Nic neslibuji, jdu vedle vás.</p>
+      <p class="lead rise" style="--d:.35s">Pomáhám online lidem s OCD (obsedantně-kompulzivní poruchou) formou peer podpory: sdílím, co pomohlo mně. Nic neslibuji, jdu vedle vás.</p>
       <p class="hero-cekani rise" style="--d:.38s"><strong>Čekáte na psychologa nebo psychiatra? Nemusíte čekat sami.</strong></p>
     </div>
     <div class="hero-actions">
       <div class="hero-offer rise" style="--d:.4s">
-        <p class="hero-mista"><span class="hero-mista-bod" aria-hidden="true"></span>Ještě jsou volná místa na konzultace, než se zaplní.</p>
+        <p class="hero-mista"><span class="hero-mista-bod" aria-hidden="true"></span>Ještě jsou volná místa na setkání, než se zaplní.</p>
         <div class="free-hook">
-          <p><strong>Úvodní 15minutová konzultace je zdarma.</strong> Nemusíte nic připravovat ani se k ničemu zavazovat. Stačí se ozvat.</p>
+          <p><strong>Úvodní 15minutové setkání je zdarma.</strong> Nemusíte nic připravovat ani se k ničemu zavazovat. Stačí se ozvat.</p>
         </div>
         ${bookDivFree}
         <ul class="hero-klid">
@@ -1003,7 +1003,7 @@ add('/', {
         </ul>
       </div>
       <div class="hero-alt rise" style="--d:.45s">
-        <a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Konzultace">Napsat zprávu</a>
+        <a class="btn btn-ghost" href="mailto:${EMAIL}?subject=Setk%C3%A1n%C3%AD">Napsat zprávu</a>
         <a class="btn btn-ghost" href="${MESSENGER}" target="_blank" rel="noopener">Napsat na Messenger</a>
         ${bookDivFollow}
       </div>
@@ -1054,9 +1054,9 @@ ${z.odstavce.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
       <button type="button" class="zk-btn zk-next"><span aria-hidden="true">→</span><span class="sr-only">Další zkušenost</span></button>
     </div>
   </div>
-  <p class="small zk-note">Jsou to individuální zkušenosti zveřejněné se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
+  <p class="small zk-note">Jsou to individuální zkušenosti zveřejněné se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Peer podpora není terapie ani zdravotní služba a nenahrazuje odbornou péči.</p>
   <div class="cta zk-cta">
-    <a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a>
+    <a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní setkání zdarma</a>
   </div>
 </section>
 ` : ''}
@@ -1071,7 +1071,7 @@ ${z.odstavce.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
   <p class="feel-lead">Peer podpora od člověka, který OCD zná z vlastní zkušenosti. Doplňuje odbornou péči a nenahrazuje ji.</p>
   <p class="small disclaimer lp-note">Nejde o diagnózu. Pokud se v OCD poznáváte, probírejte to s odborníkem. Já vám rád dám podporu vedle něj.</p>
   <div class="cta">
-    <a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a>
+    <a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní setkání zdarma</a>
     <a class="btn btn-ghost" href="/pro-koho">Pro koho je peer podpora</a>
   </div>
 </section>
@@ -1096,7 +1096,7 @@ ${z.odstavce.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
     <div class="exp-stat"><strong>100&nbsp;%</strong><span>vlastní zkušenost</span></div>
     <div class="exp-stat"><strong>4</strong><span>oblasti vlastní zkušenosti</span></div>
   </div>
-  <p class="story-consultant">Odborný konzultant pro peer mentoring: <strong>doc. MUDr. Bohuslav Hanuš</strong>, psychiatr. <a href="/o-mne#odborny-konzultant">Více o konzultantovi</a></p>
+  <p class="story-consultant">Odborný konzultant pro peer podporu: <strong>doc. MUDr. Bohuslav Hanuš</strong>, psychiatr. <a href="/o-mne#odborny-konzultant">Více o konzultantovi</a></p>
     </div>
   </div>
 </section>
@@ -1128,7 +1128,7 @@ ${z.odstavce.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
     </div>
     <p class="sc-msg" id="sc-msg" aria-live="polite"></p>
     <div class="cta sc-cta" id="sc-cta" hidden>
-      <a class="btn btn-cta" id="sc-book" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a>
+      <a class="btn btn-cta" id="sc-book" href="/kontakt" data-book>Rezervovat úvodní setkání zdarma</a>
     </div>
     <p class="small sc-note">Nejde o test ani diagnózu. Pokud jste v akutní krizi, ${CRISIS}.</p>
   </div>
@@ -1141,7 +1141,7 @@ ${z.odstavce.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
   <div class="price-strip">
 ${JAK.cenik.map((c) => `    <div class="price-chip"><span class="price-name">${esc(c.nazev)}</span><span class="price-meta">${esc(c.delka)}</span><strong class="price-val">${esc(c.cena)}</strong>${priceNum(c.cena) ? '<span class="price-final">cena je konečná</span>' : ''}${c.poznamka ? `<span class="price-note">${esc(c.poznamka)}</span>` : ''}</div>`).join('\n')}
   </div>
-  <p class="how-links"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a> <a href="/jak-to-probiha">Ceník a časté dotazy</a></p>
+  <p class="how-links"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní setkání zdarma</a> <a href="/jak-to-probiha">Ceník a časté dotazy</a></p>
 </section>
 
 <div class="band band-soft">
@@ -1190,8 +1190,8 @@ ${DOMACI_FAQ.map(([q, a]) => `  <details>
 <section class="wrap block final-cta">
   <div class="final-cta-box">
     <h2>Začněte rozhovorem</h2>
-    <p>Úvodní konzultace trvá 15 minut, je zdarma a k ničemu nezavazuje. Tempo i témata určujete vy.</p>
-    <p><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a></p>
+    <p>Úvodní setkání trvá 15 minut, je zdarma a k ničemu nezavazuje. Tempo i témata určujete vy.</p>
+    <p><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní setkání zdarma</a></p>
     <p class="small">Peer podpora, ne terapie ani krizová pomoc. V akutní krizi ${CRISIS}.</p>
   </div>
 </section>
@@ -1200,11 +1200,11 @@ ${DOMACI_FAQ.map(([q, a]) => `  <details>
 
 // ---------- Pro koho ----------
 add('/pro-koho', {
-  title: "Pro koho je peer mentoring při OCD | ocdmentor.cz",
-  desc: "Pro koho je peer mentoring při OCD vhodný a kdy se obrátit na odborníka. Přečtěte si to a domluvte si konzultaci zdarma.",
+  title: "Pro koho je peer podpora při OCD | ocdmentor.cz",
+  desc: "Pro koho je peer podpora při OCD vhodná a kdy se obrátit na odborníka. Přečtěte si to a domluvte si setkání zdarma.",
   gloss: true,
   related: ['/jak-to-probiha', '/pomoc'],
-  ogTitle: 'Pro koho je peer mentoring při OCD',
+  ogTitle: 'Pro koho je peer podpora při OCD',
   body: `
 <section class="wrap page-head">
   <h1>Pro koho</h1>
@@ -1215,12 +1215,12 @@ add('/pro-koho', {
   <h2>Komu může peer podpora sedět</h2>
   <p>Lidem s OCD, kteří hledají oporu od někoho, kdo to zná z vlastní zkušenosti. Můžete mluvit o tom, co prožíváte, a sdílím, co pomohlo mně.</p>
   <p>Služba je určena osobám starším 18 let.</p>
-  <p>Peer mentoring jde dobře skloubit s odbornou péčí. Odborná pomoc a vlastní aktivita se nevylučují. Léky nikdy neměňte ani nevysazujte bez domluvy s lékařem, který vám je předepsal.</p>
+  <p>Peer podpora jde dobře skloubit s odbornou péčí. Odborná pomoc a vlastní aktivita se nevylučují. Léky nikdy neměňte ani nevysazujte bez domluvy s lékařem, který vám je předepsal.</p>
 </section>
 
 <section class="wrap block callout">
   <h2>Kdy peer podporu nevyužívat</h2>
-  <p>V těchto situacích je správným krokem odborník (psychiatr, klinický psycholog, psychoterapeut), ne peer mentoring:</p>
+  <p>V těchto situacích je správným krokem odborník (psychiatr, klinický psycholog, psychoterapeut), ne peer podpora:</p>
   <ul>
     <li>aktivní psychóza,</li>
     <li>sebevražedné myšlenky,</li>
@@ -1295,7 +1295,7 @@ add('/ebook', {
     <li><strong>Kompulze a každodenní svoboda</strong> – jak rozpoznat, zda hledám jistotu.</li>
     <li><strong>Čtyři praktické pracovní listy</strong> a rady, když se obtíže vracejí a kdy vyhledat odbornou pomoc.</li>
   </ul>
-  <p class="callout-inline disclaimer"><strong>Důležité:</strong> Nejsem psycholog, psychoterapeut ani psychiatr. Peer mentoring nenahrazuje odbornou diagnostiku ani léčbu.</p>
+  <p class="callout-inline disclaimer"><strong>Důležité:</strong> Nejsem psycholog, psychoterapeut ani psychiatr. Peer podpora nenahrazuje odbornou diagnostiku ani léčbu.</p>
 </section>
 `,
 });
@@ -1336,7 +1336,7 @@ const programServiceNode = (p, jaz = 'cs') => {
     offers: { '@type': 'Offer', name: jaz === 'en' ? `${pp.nazev}: ${p.pocetSetkani} meetings of ${p.delkaMinut} minutes` : `${pp.nazev}: ${p.pocetSetkani} setkání po ${p.delkaMinut} minutách`, price: String(p.cena), priceCurrency: 'CZK', url },
   };
 };
-const bookBtnEn = () => `${bookDivFree.replace(`data-text="${TEXT_ZDARMA}"`, 'data-text="Book a free 15\u00a0min online consultation"')}\n${bookScript}\n  <p class="small">The booking calendar opens in Czech. If you prefer, write to me at <a href="mailto:ocdmentor@gmail.com">ocdmentor@gmail.com</a>.</p>`;
+const bookBtnEn = () => `${bookDivFree.replace(`data-text="${TEXT_ZDARMA}"`, 'data-text="Book a free 15\u00a0min online meeting"')}\n${bookScript}\n  <p class="small">The booking calendar opens in Czech. If you prefer, write to me at <a href="mailto:ocdmentor@gmail.com">ocdmentor@gmail.com</a>.</p>`;
 
 add('/seminare', {
   title: 'Online semináře o OCD pro vás i blízké | ocdmentor.cz',
@@ -1434,15 +1434,15 @@ add('/seminare/rezervace/potvrzeni', {
 
 // ---------- Online kurz ----------
 add('/kurz', {
-  title: "Online kurz o OCD a peer mentoringu | ocdmentor.cz",
-  desc: "Krátký psychoedukační online kurz: co OCD je a není, proč ujišťování nepomáhá a jak probíhá peer mentoring. Nenahrazuje odbornou péči.",
+  title: "Online kurz o OCD a peer podpoře | ocdmentor.cz",
+  desc: "Krátký psychoedukační online kurz: co OCD je a není, proč ujišťování nepomáhá a jak probíhá peer podpora. Nenahrazuje odbornou péči.",
   robots: 'noindex, follow',
   ogTitle: 'Online kurz o OCD',
   body: `
 <section class="wrap page-head">
   <h1>Online kurz</h1>
   <p class="callout-inline disclaimer"><strong>Tento kurz je psychoedukační</strong> a slouží k pochopení OCD. Nejde o terapii, neobsahuje individuální léčebný plán a nenahrazuje práci s odborníkem. Je vhodný i jako doplněk pro lidi, kteří jsou v péči terapeuta nebo se do ní chystají.</p>
-  <p class="lead">Krátký psychoedukační mini-kurz: 3–4 krátké lekce, které vysvětlují, co OCD je a není, proč ujišťování nepomáhá a jak probíhá peer mentoring.</p>
+  <p class="lead">Krátký psychoedukační mini-kurz: 3–4 krátké lekce, které vysvětlují, co OCD je a není, proč ujišťování nepomáhá a jak probíhá peer podpora.</p>
 </section>
 
 <section class="wrap block">
@@ -1458,7 +1458,7 @@ add('/kurz', {
       <p class="placeholder">[video bude doplněno]</p>
     </article>
     <article class="card">
-      <h3>3. Co je peer mentoring a jak probíhá</h3>
+      <h3>3. Co je peer podpora a jak probíhá</h3>
       <p>Co od spolupráce můžete čekat, co ne, a čím se liší od terapie.</p>
       <p class="placeholder">[video bude doplněno]</p>
     </article>
@@ -1474,11 +1474,11 @@ add('/kurz', {
 // ---------- Jak to probíhá ----------
 const faqVisible = JAK.faq.filter((f) => !hasPlaceholder(f.a));
 add('/jak-to-probiha', {
-  title: "Jak probíhá peer mentoring: setkání a ceník | ocdmentor.cz",
-  desc: "Jak probíhá peer mentoring při OCD: úvodní konzultace zdarma, další online setkání po 50 minutách za 890 Kč. Ceník a časté dotazy. Rezervujte online.",
+  title: "Jak probíhá peer podpora: setkání a ceník | ocdmentor.cz",
+  desc: "Jak probíhá peer podpora při OCD: úvodní setkání zdarma, další online setkání po 50 minutách za 890 Kč. Ceník a časté dotazy. Rezervujte online.",
   gloss: true,
   related: ['/pro-koho'],
-  ogTitle: 'Jak probíhá peer mentoring',
+  ogTitle: 'Jak probíhá peer podpora',
   ogSub: 'Setkání, ceník a časté dotazy',
   // Do FAQPage se zatím nedávají odpovědi s nedoplněným [placeholderem]; až budou texty hotové, přibudou samy.
   jsonld: {
@@ -1493,10 +1493,10 @@ add('/jak-to-probiha', {
 </section>
 
 <section class="wrap block">
-  <h2>Jak sezení probíhá</h2>
-  <p>Úvodní 15minutová konzultace je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.</p>
+  <h2>Jak setkání probíhá</h2>
+  <p>Úvodní 15minutové setkání je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.</p>
   <p>Služba je určena osobám starším 18 let.</p>
-  <p><strong>Jak se spojíme:</strong> sezení probíhají jako videohovor 1:1 přes Google Meet nebo WhatsApp. Nemusíte se mi ozývat sami, po rezervaci se vám ozvu já a domluvíme spojení. Aplikace si můžete stáhnout předem, odkazy do obchodů a QR kódy najdete u každého semináře, například na stránce <a href="${SEM_ADRESA['pro-lidi-s-ocd']}#spojeni">${SEMINARE_PROGRAMY[0].kratkyNazev}</a>.</p>
+  <p><strong>Jak se spojíme:</strong> setkání probíhají jako videohovor 1:1 přes Google Meet nebo WhatsApp. Nemusíte se mi ozývat sami, po rezervaci se vám ozvu já a domluvíme spojení. Aplikace si můžete stáhnout předem, odkazy do obchodů a QR kódy najdete u každého semináře, například na stránce <a href="${SEM_ADRESA['pro-lidi-s-ocd']}#spojeni">${SEMINARE_PROGRAMY[0].kratkyNazev}</a>.</p>
 </section>
 
 <section class="wrap block">
@@ -1508,7 +1508,7 @@ ${JAK.cenik.map((c) => `    <article class="card">
       <p class="price">${esc(c.cena)}</p>
       ${priceNum(c.cena) ? '<p class="price-final">cena je konečná</p>' : ''}
       ${c.poznamka ? `<p class="price-note">${esc(c.poznamka)}</p>` : ''}
-      <div class="price-book">${priceNum(c.cena) ? bookDivPaid('Objednat sezení').replace('data-id="25616"', `data-id="25616" data-allowedserviceids="${SLUZBA_KARTY[JAK.cenik.indexOf(c)]}"`) : bookDivFree + '\n' + poznZdarma}</div>
+      <div class="price-book">${priceNum(c.cena) ? bookDivPaid('Objednat setkání').replace('data-id="25616"', `data-id="25616" data-allowedserviceids="${SLUZBA_KARTY[JAK.cenik.indexOf(c)]}"`) : bookDivFree + '\n' + poznZdarma}</div>
     </article>`).join('\n')}
   </div>
   ${bookScript}
@@ -1527,18 +1527,18 @@ ${JAK.faq.map((f) => `  <details>
 // ---------- O mně ----------
 add('/o-mne', {
   art: false,
-  title: "O mně: peer mentor s vlastní zkušeností s OCD | ocdmentor.cz",
-  desc: "O mně: peer mentor s vlastní zkušeností s OCD. Co dělám a co ne, jaké mám kurzy a jaké hranice platí vždy. Domluvte si konzultaci zdarma.",
+  title: "O mně: člověk s vlastní zkušeností s OCD | ocdmentor.cz",
+  desc: "O mně: člověk s vlastní zkušeností s OCD. Co dělám a co ne, jaké mám kurzy a jaké hranice platí vždy. Domluvte si setkání zdarma.",
   gloss: true,
   related: ['/jak-to-probiha', '/pomoc'],
-  ogTitle: 'O mně: peer mentor s vlastní zkušeností s OCD',
+  ogTitle: 'O mně: člověk s vlastní zkušeností s OCD',
   ogArt: '/assets/img/o-mne-vaclav.webp',
   body: `
 <section class="wrap page-head">
   <div class="about-grid">
     <div>
       <h1>O mně</h1>
-      <p class="lead"><strong>Nejsem terapeut ani psycholog. Jsem peer mentor v přípravě.</strong></p>
+      <p class="lead"><strong>Nejsem terapeut ani psycholog. Poskytuji peer podporu a dále se vzdělávám.</strong></p>
     </div>
     <img class="about-photo" src="/assets/img/o-mne-vaclav.webp" width="700" height="933" alt="${AUTHOR}, autor webu OCD mentor" loading="eager">
   </div>
@@ -1564,8 +1564,8 @@ add('/o-mne', {
     <img class="consultant-photo" src="/assets/img/konzultant-hanus.jpg" width="679" height="450" alt="doc. MUDr. Bohuslav Hanuš" loading="lazy">
     <div>
       <p class="consultant-name"><strong>doc. MUDr. Bohuslav Hanuš</strong></p>
-      <p class="consultant-role">Psychiatr · odborný konzultant pro peer mentoring</p>
-      <p>Při své práci peer mentora se obracím na odborného konzultanta.</p>
+      <p class="consultant-role">Psychiatr · odborný konzultant pro peer podporu</p>
+      <p>Při poskytování peer podpory se obracím na odborného konzultanta.</p>
     </div>
   </div>
 
@@ -2313,8 +2313,8 @@ add('/clanky', {
   <h2>Když má OCD někdo blízký</h2>
   <p>Pomáhá klidný zájem bez posměchu a bez nátlaku, aby s tím dotyčný prostě přestal. Opakované ujišťování nebo přebírání rituálů přináší úlevu jen na chvíli. Jak být oporou, popisuje stránka <a href="/pro-blizke">pro blízké</a>.</p>
 
-  <h2>Peer mentoring: podpora od člověka se zkušeností</h2>
-  <p>Jako peer mentor nabízím rozhovor s někým, kdo OCD zná z vlastního života. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, <a href="/jak-to-probiha">jak setkání probíhá</a>, nebo si <a href="/o-mne">přečti něco o mně</a>.</p>
+  <h2>Peer podpora: rozhovor s člověkem se zkušeností</h2>
+  <p>V rámci peer podpory nabízím rozhovor s někým, kdo OCD zná z vlastního života. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, <a href="/jak-to-probiha">jak setkání probíhá</a>, nebo si <a href="/o-mne">přečti něco o mně</a>.</p>
 
   <h2>Časté otázky o OCD</h2>
   ${faqOcd.map(([q, o]) => `<h3>${q}</h3>\n  <p>${o}</p>`).join('\n  ')}
@@ -2395,7 +2395,7 @@ add('/clanky', {
   <p>Čekání bývá nepříjemné. Pomoct může někdo blízký, komu věříš, literatura doporučená odborníkem a člověk, který OCD zná z vlastní zkušenosti. Když se stav prudce zhorší, nečekej a obrať se na krizovou linku nebo pohotovost.</p>
 
   <h2>Peer podpora od člověka se zkušeností</h2>
-  <p>Peer mentor neposkytuje terapii, nestanovuje diagnózu a neradí s léky. Můžeš s ním ale mluvit o tom, jaké to je, a nebýt na to sám. Nabízím ji online a úvodní 15minutová konzultace je zdarma. Podívej se, <a href="/jak-to-probiha">jak to probíhá</a> a <a href="/pro-koho">pro koho se hodí</a>.</p>
+  <p>Peer podpora neposkytuje terapii, nestanovuje diagnózu a neradí s léky. Můžeš v ní ale mluvit o tom, jaké to je, a nebýt na to sám. Nabízím ji online a úvodní 15minutové setkání je zdarma. Podívej se, <a href="/jak-to-probiha">jak to probíhá</a> a <a href="/pro-koho">pro koho se hodí</a>.</p>
 
   <h2>Když pomoc hledáš pro blízkého</h2>
   <p>Netlač a neposmívej se. Zeptej se, co by mu pomohlo, a nabídni třeba doprovod na první návštěvu. Víc najdeš na stránce <a href="/pro-blizke">pro blízké</a>.</p>
@@ -2478,7 +2478,7 @@ add('/clanky', {
   <p>Prvním krokem může být praktický lékař, psychiatr nebo klinický psycholog. Přehled najdeš v článku <a href="/clanky/kam-se-obratit-s-ocd">Pomoc s OCD: kam se obrátit</a>. Co OCD je a jak se projevuje, popisuje článek o <a href="/clanky/obsedantne-kompulzivni-porucha">obsedantně-kompulzivní poruše</a>.</p>
 
   <h2>Jakou roli má peer podpora</h2>
-  <p>Peer mentor není lékař ani terapeut a neléčí. Může ale být oporou: mluvíš s někým, kdo ví, jaké to je, a nemusíš všechno vysvětlovat od začátku. Doplňuje odbornou péči, nenahrazuje ji. Takovou podporu nabízím online, podívej se, <a href="/jak-to-probiha">jak probíhá</a>.</p>
+  <p>Peer podpora není lékařská ani terapeutická služba a neléčí. Může ale být oporou: mluvíš s někým, kdo ví, jaké to je, a nemusíš všechno vysvětlovat od začátku. Doplňuje odbornou péči, nenahrazuje ji. Takovou podporu nabízím online, podívej se, <a href="/jak-to-probiha">jak probíhá</a>.</p>
 
   <h2>Časté otázky o léčbě OCD</h2>
   ${faq.map(([q, o]) => `<h3>${q}</h3>\n  <p>${o}</p>`).join('\n  ')}
@@ -2558,7 +2558,7 @@ add('/clanky', {
   <p>Pomáhá také říct o svých potížích jednomu člověku, kterému důvěřuješ. Stačí začít větou: „Něco mi zabírá hodně času a stydím se o tom mluvit.“</p>
 
   <h2>Peer podpora: někdo, kdo to zná</h2>
-  <p>Jako peer mentor nabízím rozhovor lidem, kteří žijí s OCD, a opírám se o vlastní zkušenost. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, <a href="/jak-to-probiha">jak setkání probíhá</a>.</p>
+  <p>V rámci peer podpory nabízím rozhovor lidem, kteří žijí s OCD, a opírám se o vlastní zkušenost. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, <a href="/jak-to-probiha">jak setkání probíhá</a>.</p>
 
   <h2>Časté otázky</h2>
   ${faq.map(([q, o]) => `<h3>${q}</h3>\n  <p>${o}</p>`).join('\n  ')}
@@ -2580,15 +2580,15 @@ add('/clanky', {
 // ---------- Kontakt ----------
 add('/kontakt', {
   art: false,
-  title: "Kontakt a rezervace konzultace zdarma | ocdmentor.cz",
-  desc: "Kontakt na peer mentora při OCD: napište e-mail nebo si rezervujte úvodní konzultaci zdarma (15 min online). Peer podpora doplňuje odbornou péči.",
-  ogTitle: 'Kontakt a rezervace konzultace',
+  title: "Kontakt a rezervace úvodního setkání zdarma | ocdmentor.cz",
+  desc: "Kontakt pro peer podporu při OCD: napište e-mail nebo si rezervujte úvodní setkání zdarma (15 min online). Peer podpora doplňuje odbornou péči.",
+  ogTitle: 'Kontakt a rezervace setkání',
   body: `
 <section class="wrap page-head">
   <div class="contact-grid">
     <div>
       <h1>Kontakt</h1>
-      <p class="lead">Nejjednodušší je domluvit si konzultaci, nebo mi napsat.</p>
+      <p class="lead">Nejjednodušší je domluvit si setkání, nebo mi napsat.</p>
       <div class="cta cta-stack">
         ${bookDivFree}
         ${bookDivFollow}
@@ -2627,12 +2627,12 @@ add('/ochrana-osobnich-udaju', {
 
   <h2>Co a jak zpracováváme</h2>
   <p>Pokud mi v e-mailu, telefonicky nebo přes WhatsApp sami sdělíte podrobnosti o svém zdravotním stavu, zpracovávám je jen v rozsahu nutném k domluvení spolupráce. Zdravotní údaje, které mi dobrovolně sdělíte, zpracovávám na základě vašeho výslovného souhlasu (čl. 9 odst. 2 písm. a) GDPR), který uděluji odesláním zprávy po přečtení tohoto upozornění. Souhlas můžete kdykoli odvolat. Písemné poznámky o jednotlivých obtížích, nutkáních nebo kompulzích si nevedu.</p>
-  <p class="callout-inline"><strong>Upozornění:</strong> e-mail, WhatsApp ani Messenger nejsou vhodné pro přenos citlivých údajů o zdraví. Uvádějte v nich jen to, co jste ochotni sdílet, a podrobnosti si nechte na sezení.</p>
+  <p class="callout-inline"><strong>Upozornění:</strong> e-mail, WhatsApp ani Messenger nejsou vhodné pro přenos citlivých údajů o zdraví. Uvádějte v nich jen to, co jste ochotni sdílet, a podrobnosti si nechte na setkání.</p>
   <ol class="rules">
     <li><strong>Aplikace (/aplikace):</strong> vaše odpovědi se ukládají jen ve vašem zařízení, v úložišti prohlížeče (localStorage). Nikdy se neodesílají na žádný server ani nám. Smazat je můžete kdykoli v sekci <a href="/aplikace/nastaveni">Data a připomínky</a>. Právní základ: váš souhlas udělený při prvním spuštění aplikace.</li>
     <li><strong>E-mailová komunikace:</strong> pokud nám napíšete, zpracováváme váš e-mail a obsah zprávy jen za účelem odpovědi a vyřízení dotazu. Právní základ: jednání před uzavřením spolupráce nebo oprávněný zájem odpovědět na dotaz (čl. 6 odst. 1 písm. b, f GDPR). E-mail není šifrovaná zpráva.</li>
-    <li><strong>Rezervace konzultace:</strong> tlačítko pro rezervaci konzultace (na úvodní stránce a na stránkách Jak to probíhá, Online semináře a Pro blízké) načítá widget společnosti Reservanto s.r.o. (IČ 24298395, Liberec). Už samotným načtením stránky se vaše IP adresa dostane k Reservantu. Pokud si rezervaci dokončíte, zadáváte do Reservanta jméno, telefon a e-mail, které slouží k vyřízení rezervace a ke komunikaci s vámi. Zda Reservanto tyto údaje zpracovává jako samostatný správce, nebo jako náš zpracovatel, se řídí jeho aktuálními podmínkami — podrobnosti najdete ve <a href="https://reservanto.cz/ochrana-osobnich-udaju" target="_blank" rel="noopener noreferrer">vlastních zásadách ochrany osobních údajů Reservanta</a>. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
-    <li><strong>Telefon a WhatsApp:</strong> po rezervaci vás zpravidla kontaktuji telefonicky nebo přes WhatsApp, abychom domluvili podrobnosti sezení. Vaše telefonní číslo k tomu použiji jen za tímto účelem. Komunikace přes WhatsApp probíhá přes službu provozovanou společností WhatsApp Ireland Limited (Meta), která zprávy přenáší přes svou infrastrukturu; neslibuji, že tyto zprávy zůstávají jen na vašem nebo mém zařízení. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
+    <li><strong>Rezervace setkání:</strong> tlačítko pro rezervaci setkání (na úvodní stránce a na stránkách Jak to probíhá, Online semináře a Pro blízké) načítá widget společnosti Reservanto s.r.o. (IČ 24298395, Liberec). Už samotným načtením stránky se vaše IP adresa dostane k Reservantu. Pokud si rezervaci dokončíte, zadáváte do Reservanta jméno, telefon a e-mail, které slouží k vyřízení rezervace a ke komunikaci s vámi. Zda Reservanto tyto údaje zpracovává jako samostatný správce, nebo jako náš zpracovatel, se řídí jeho aktuálními podmínkami — podrobnosti najdete ve <a href="https://reservanto.cz/ochrana-osobnich-udaju" target="_blank" rel="noopener noreferrer">vlastních zásadách ochrany osobních údajů Reservanta</a>. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
+    <li><strong>Telefon a WhatsApp:</strong> po rezervaci vás zpravidla kontaktuji telefonicky nebo přes WhatsApp, abychom domluvili podrobnosti setkání. Vaše telefonní číslo k tomu použiji jen za tímto účelem. Komunikace přes WhatsApp probíhá přes službu provozovanou společností WhatsApp Ireland Limited (Meta), která zprávy přenáší přes svou infrastrukturu; neslibuji, že tyto zprávy zůstávají jen na vašem nebo mém zařízení. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
     <li><strong>Messenger:</strong> pokud mi napíšete přes Facebook Messenger, zprávu zpracovává také Meta Platforms Ireland Limited, která ji přenáší a ukládá přes svou infrastrukturu; neslibuji, že zpráva zůstane jen na vašem nebo mém zařízení. Zdravotní údaje do zprávy raději nepište a podrobnosti si nechte na domluvený rozhovor. Zprávu uchovávám jen po dobu nutnou k vyřízení dotazu a poté nejdéle 1 rok po skončení spolupráce. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
     <li><strong>Rezervace online semináře (/seminare):</strong> zpracovávám jméno, příjmení, e-mail, telefonní číslo (ke spojení, například přes WhatsApp) a informace o rezervaci a platbě (zvolený běh a termíny, variabilní symbol, částka; číslo účtu odesílatele vidím v bance po připsání platby). Samotná účast na semináři o OCD může vypovídat o zdravotním stavu účastníka nebo jeho blízkého, což je zvláštní kategorie údajů. U programu pro blízké prodejce údaje o člověku s OCD neshromažďuje. Pokud je účastník přesto na setkání sdělí, použije je prodejce jen pro účel daného hovoru a nezaznamenává je. Formulář odesílá údaje na serverovou funkci webu hostovanou ve Vercelu (region EU), která z nich jen sestaví a odešle e-maily (účastníkovi s platebními údaji a mně s upozorněním na novou rezervaci) a nic neukládá. Účel a právní základ: rezervace a plnění smlouvy (čl. 6 odst. 1 písm. b GDPR), plnění účetních a daňových povinností (čl. 6 odst. 1 písm. c) a výslovný souhlas se zpracováním informace o zdravotním stavu plynoucí z účasti (čl. 9 odst. 2 písm. a).</li>
     <li><strong>Technické údaje o připojení</strong> (např. IP adresa) zpracovává automaticky náš hostingový poskytovatel Vercel Inc. jen za účelem doručení stránky a zabezpečení provozu, po krátkou technicky nutnou dobu. K měření návštěvnosti veřejných stránek používáme Vercel Web Analytics od společnosti Vercel Inc.: nepoužívá cookies a ukazuje nám jen souhrnné údaje (navštívená stránka, odkud návštěva přišla, země, typ zařízení a prohlížeče). V aplikaci a na potvrzení rezervace se neměří. Právním základem je náš oprávněný zájem vědět, jak se web používá (čl. 6 odst. 1 písm. f GDPR). Cookies pro měření reklamy zapínáme jen s vaším souhlasem (viz část Cookies, Meta Pixel a Google Ads níže). Widget Reservanto (viz výše) je ale skript třetí strany a může při načtení nebo otevření rezervace nastavit vlastní cookies podle svých podmínek.</li>
@@ -2643,7 +2643,7 @@ add('/ochrana-osobnich-udaju', {
   <ul class="rules">
     <li>Jméno, e-mailová adresa a telefonní číslo (komunikace, rezervace).</li>
     <li>Obsah zprávy nebo telefonátu, včetně údajů o zdravotním stavu, pokud se rozhodnete je sdílet.</li>
-    <li>Zvolený termín a typ služby při rezervaci konzultace.</li>
+    <li>Zvolený termín a typ služby při rezervaci setkání.</li>
     <li>Při rezervaci semináře: zvolený běh a termíny, variabilní symbol a částka; samotná účast na semináři může vypovídat o zdravotním stavu.</li>
     <li>Technické údaje o připojení, např. IP adresa (hosting).</li>
   </ul>
@@ -2655,7 +2655,7 @@ add('/ochrana-osobnich-udaju', {
   <p>Souhlas je dobrovolný, jeho odmítnutí nemá na používání webu žádný vliv. Můžete jej kdykoli odvolat nebo znovu udělit přes odkaz „Nastavení cookies“ v patičce každé stránky; odvolání nemá vliv na zákonnost zpracování před odvoláním. Platnost vaší volby je 12 měsíců, poté se zeptáme znovu. Volba se ukládá jen ve vašem prohlížeči. Cookies Meta i Google můžete smazat také v nastavení prohlížeče.</p>
 
   <h2>Zdroj osobních údajů</h2>
-  <p>Veškeré osobní údaje získáváme přímo od vás: z vaší e-mailové zprávy, z údajů, které zadáte při rezervaci konzultace přes Reservanto, nebo z údajů, které zadáte do rezervačního formuláře semináře.</p>
+  <p>Veškeré osobní údaje získáváme přímo od vás: z vaší e-mailové zprávy, z údajů, které zadáte při rezervaci setkání přes Reservanto, nebo z údajů, které zadáte do rezervačního formuláře semináře.</p>
 
   <h2>Doba uchování</h2>
   <p>U aplikace žádná: tato data u nás vůbec nejsou uložena. U e-mailové, telefonické a WhatsApp komunikace jen po dobu nutnou k vyřízení dotazu nebo k domluvené spolupráci a poté 1 rok po skončení spolupráce. Dobu uchování vašich údajů v systému Reservanto určuje Reservanto podle svých podmínek. U rezervace semináře uchovávám údaje o platbě po dobu stanovenou účetními a daňovými předpisy a e-mailovou komunikaci 1 rok po skončení programu. Zápisy ani nahrávky ze setkání nepořizuji, případné krátké poznámky mažu nejpozději 30 dnů po skončení programu.</p>
@@ -2687,25 +2687,25 @@ add('/ochrana-osobnich-udaju', {
 // ---------- Obchodní podmínky ----------
 add('/obchodni-podminky', {
   title: "Obchodní podmínky | ocdmentor.cz",
-  desc: 'Obchodní podmínky peer mentoringu OCD mentor: nabídka služeb, rezervace přes Reservanto, storno podmínky a odstoupení od smlouvy.',
+  desc: 'Obchodní podmínky peer podpory OCD mentor: nabídka služeb, rezervace přes Reservanto, storno podmínky a odstoupení od smlouvy.',
   ogTitle: 'Obchodní podmínky',
   body: `
 <section class="wrap page-head"><h1>Obchodní podmínky</h1>
-<p class="lead">Podmínky služeb, které poskytuje ${AUTHOR} pod značkou ${BRAND}. <a href="#cast-a">Část A</a> (individuální mentoring, rezervace přes Reservanto) i <a href="#cast-b">Část B</a> (Online semináře) jsou účinné od 23. 11. 2026. Starší znění je <a href="#historie">ke stažení níže</a>.</p></section>
+<p class="lead">Podmínky služeb, které poskytuje ${AUTHOR} pod značkou ${BRAND}. <a href="#cast-a">Část A</a> (individuální peer podpora, rezervace přes Reservanto) i <a href="#cast-b">Část B</a> (Online semináře) jsou účinné od 23. 11. 2026. Od 4. 12. 2026 platí znění s upravenou terminologií (bez změny práv a povinností). Starší znění je <a href="#historie">ke stažení níže</a>.</p></section>
 <section class="wrap block prose">
-  <h2 id="cast-a">Část A: Individuální mentoring a konzultace (rezervace přes Reservanto)</h2>
-  <p class="small">Část A se týká úvodní konzultace, individuálního mentoringu a balíčku sezení. Pro Online semináře platí Část B níže.</p>
+  <h2 id="cast-a">Část A: Individuální peer podpora a setkání (rezervace přes Reservanto)</h2>
+  <p class="small">Část A se týká úvodního setkání, individuální peer podpory a balíčku setkání. Pro Online semináře platí Část B níže.</p>
 
   <h3>1. Úvodní ustanovení a poskytovatel</h3>
-  <p>Tyto obchodní podmínky upravují vzájemná práva a povinnosti mezi poskytovatelem a klientem vzniklé v souvislosti se službami peer mentoringu nabízenými na webu ${SITE}, nebo na jeho základě uzavřené.</p>
+  <p>Tyto obchodní podmínky upravují vzájemná práva a povinnosti mezi poskytovatelem a klientem vzniklé v souvislosti se službami peer podpory nabízenými na webu ${SITE}, nebo na jeho základě uzavřené.</p>
   <p><strong>Poskytovatel:</strong> ${AUTHOR}, IČ ${ICO}, se sídlem ${ADDRESS}, e-mail <a href="mailto:${EMAIL}">${EMAIL}</a>, telefon +420 720 385 282, web ${SITE} (dále jen „poskytovatel“). Živnostenské oprávnění: úřad příslušný podle § 71 odst. 2 živnostenského zákona je Magistrát města České Budějovice; obor činnosti mj. mimoškolní výchova a vzdělávání, pořádání kurzů, školení, včetně lektorské činnosti.</p>
   <p><strong>Klient:</strong> fyzická osoba, která si u poskytovatele objedná některou ze služeb popsaných níže (dále jen „klient“).</p>
   <p>Právní vztahy mezi poskytovatelem a klientem, které tyto podmínky výslovně neupravují, se řídí zejména zákonem č. 89/2012 Sb., občanský zákoník, a je-li klient spotřebitelem, také zákonem č. 634/1992 Sb., o ochraně spotřebitele.</p>
 
   <h3>2. Charakter služby</h3>
   <ul class="rules">
-    <li>${BRAND} nabízí peer mentoring založený na osobní zkušenosti poskytovatele s OCD.</li>
-    <li>Peer mentoring není psychoterapie ani zdravotní služba.</li>
+    <li>${BRAND} nabízí peer podporu založenou na osobní zkušenosti poskytovatele s OCD.</li>
+    <li>Peer podpora není psychoterapie ani zdravotní služba.</li>
     <li>Nenahrazuje odbornou diagnostiku, léčbu ani krizovou intervenci.</li>
     <li>Poskytovatel neslibuje a nezaručuje vyléčení OCD ani konkrétní výsledek spolupráce.</li>
     <li>Poskytovatel neposkytuje psychoterapii ani zdravotní služby, nestanovuje diagnózu a neradí s léky ani s ukončením odborné péče.</li>
@@ -2715,39 +2715,39 @@ add('/obchodni-podminky', {
 
   <h3>3. Nabízené služby a ceny</h3>
   <ul class="rules">
-    <li><strong>Úvodní online konzultace</strong> — 15 minut, zdarma. Konzultace klienta k ničemu nezavazuje a sama o sobě není podmínkou objednání dalších služeb.</li>
-    <li><strong>Individuální online mentoring</strong> — 50 minut, 890 Kč.</li>
-    <li><strong>Balíček dvou mentoringových sezení</strong> — 2× 50 minut, 1 600 Kč.</li>
+    <li><strong>Úvodní online setkání</strong> — 15 minut, zdarma. Setkání klienta k ničemu nezavazuje a samo o sobě není podmínkou objednání dalších služeb.</li>
+    <li><strong>Individuální online setkání</strong> — 50 minut, 890 Kč.</li>
+    <li><strong>Balíček dvou setkání</strong> — 2× 50 minut, 1 600 Kč.</li>
   </ul>
   <p>Aktuální nabídka a ceny jsou vždy k dispozici i přímo v rezervačním systému Reservanto při objednávání. V případě rozporu mezi touto stránkou a rezervačním systémem se použije znění platné v okamžiku objednávky v Reservantu.</p>
   <p>Poskytovatel není plátcem DPH. Uvedené ceny jsou tedy konečné a nejsou navyšovány o DPH.</p>
 
   <h3>4. Rezervace a platba</h3>
   <ul class="rules">
-    <li>Rezervace probíhá online přes rezervační systém Reservanto, dostupný přes tlačítko „Domluvit si konzultaci“ na webu poskytovatele.</li>
+    <li>Rezervace probíhá online přes rezervační systém Reservanto, dostupný přes tlačítko „Domluvit si setkání“ na webu poskytovatele.</li>
     <li>Klient si může rezervovat i termín na tentýž den, pokud je v Reservantu volný.</li>
-    <li>Placená sezení klient hradí při rezervaci, způsobem nabízeným v Reservantu.</li>
+    <li>Placená setkání klient hradí při rezervaci, způsobem nabízeným v Reservantu.</li>
     <li>Smlouva mezi poskytovatelem a klientem je uzavřena okamžikem potvrzení rezervace v Reservantu.</li>
-    <li>Služby se poskytují online (např. formou videohovoru), způsob spojení poskytovatel klientovi upřesní před sezením.</li>
+    <li>Služby se poskytují online (např. formou videohovoru), způsob spojení poskytovatel klientovi upřesní před setkáním.</li>
   </ul>
 
   <h3>5. Storno podmínky</h3>
   <ul class="rules">
-    <li>Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny sezení. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy.</li>
+    <li>Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy.</li>
     <li>Změna termínu závisí na dostupnosti poskytovatele a vzájemné dohodě.</li>
     <li>Zrušení i změnu termínu klient řeší přímo v Reservantu nebo e-mailem na <a href="mailto:${EMAIL}">${EMAIL}</a>.</li>
   </ul>
 
   <h3 id="odstoupeni">6. Odstoupení od smlouvy (spotřebitelé)</h3>
   <p>Je-li klient spotřebitelem a smlouva byla uzavřena distančním způsobem (online přes Reservanto), má právo podle § 1829 občanského zákoníku odstoupit od smlouvy do 14 dnů od jejího uzavření, a to bez udání důvodu.</p>
-  <p>Toto právo se netýká úvodní konzultace zdarma, protože za ni klient nic neplatí.</p>
+  <p>Toto právo se netýká úvodního setkání zdarma, protože za ně klient nic neplatí.</p>
   <p>U placené služby, kterou si klient rezervuje na termín spadající ještě do této 14denní lhůty, platí následující zvláštní pravidla:</p>
   <ul class="rules">
-    <li>Poskytovatel smí se sezením začít ještě v průběhu lhůty pro odstoupení pouze tehdy, pokud o to klient výslovně požádá (§ 1834 občanského zákoníku). Samotná rezervace blízkého termínu sama o sobě takovou žádostí není.</li>
-    <li>Právo klienta na odstoupení od smlouvy u takové služby zaniká až okamžikem, kdy je sezení poskytnuto v plném rozsahu, a to jen tehdy, pokud jsou splněny obě tyto podmínky zároveň (§ 1837 písm. a) občanského zákoníku): klient ještě před uzavřením smlouvy (tj. před potvrzením rezervace) udělil předchozí výslovný souhlas s tím, že sezení proběhne už v průběhu lhůty pro odstoupení, a poskytovatel ho před uzavřením smlouvy výslovně poučil, že poskytnutím sezení v plném rozsahu toto právo zanikne. Nejsou-li obě podmínky splněny, právo klienta na odstoupení trvá i po poskytnutí sezení.</li>
+    <li>Poskytovatel smí se setkáním začít ještě v průběhu lhůty pro odstoupení pouze tehdy, pokud o to klient výslovně požádá (§ 1834 občanského zákoníku). Samotná rezervace blízkého termínu sama o sobě takovou žádostí není.</li>
+    <li>Právo klienta na odstoupení od smlouvy u takové služby zaniká až okamžikem, kdy je setkání poskytnuto v plném rozsahu, a to jen tehdy, pokud jsou splněny obě tyto podmínky zároveň (§ 1837 písm. a) občanského zákoníku): klient ještě před uzavřením smlouvy (tj. před potvrzením rezervace) udělil předchozí výslovný souhlas s tím, že setkání proběhne už v průběhu lhůty pro odstoupení, a poskytovatel ho před uzavřením smlouvy výslovně poučil, že poskytnutím setkání v plném rozsahu toto právo zanikne. Nejsou-li obě podmínky splněny, právo klienta na odstoupení trvá i po poskytnutí setkání.</li>
     <li>Samotná rezervace blízkého termínu nebo souhlas s těmito obchodními podmínkami při objednávce sama o sobě nepředstavuje výslovný souhlas ani poučení podle předchozí odrážky. Text těchto obchodních podmínek sám o sobě tuto podmínku nesplňuje a nenahrazuje výslovný souhlas, který musí klient projevit zvlášť a prokazatelně v rámci konkrétní rezervace.</li>
-    <li>Pokud klient odstoupí od smlouvy poté, co sezení na jeho výslovnou žádost již částečně proběhlo, uhradí poskytovateli poměrnou část sjednané ceny odpovídající plnění poskytnutému do okamžiku, kdy poskytovateli sdělí, že od smlouvy odstupuje (§ 1834 občanského zákoníku).</li>
-    <li>Pokud klient od smlouvy odstoupí předtím, než sezení začalo, vrátí mu poskytovatel celou uhrazenou částku bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení.</li>
+    <li>Pokud klient odstoupí od smlouvy poté, co setkání na jeho výslovnou žádost již částečně proběhlo, uhradí poskytovateli poměrnou část sjednané ceny odpovídající plnění poskytnutému do okamžiku, kdy poskytovateli sdělí, že od smlouvy odstupuje (§ 1834 občanského zákoníku).</li>
+    <li>Pokud klient od smlouvy odstoupí předtím, než setkání začalo, vrátí mu poskytovatel celou uhrazenou částku bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení.</li>
   </ul>
   <p>Samotné zrušení nebo přeložení termínu podle storno podmínek v bodě 5 je něco jiného než zákonné odstoupení od smlouvy popsané v tomto bodě. Klient může využít kterékoli z těchto práv, na které má podle okolností nárok.</p>
   <p>Odstoupení od smlouvy může klient poskytovateli oznámit e-mailem na <a href="mailto:${EMAIL}">${EMAIL}</a>, případně jiným jednoznačným prohlášením. Stačí, aby klient oznámení o odstoupení odeslal před uplynutím 14denní lhůty; k jeho doručení poskytovateli může dojít i později.</p>
@@ -2771,16 +2771,16 @@ add('/obchodni-podminky', {
 
   <h3>7. Práva a povinnosti stran</h3>
   <ul class="rules">
-    <li>Poskytovatel se zavazuje poskytnout objednanou službu s odbornou péčí odpovídající roli peer mentora, v mezích uvedených v bodě 2 těchto podmínek.</li>
-    <li>Klient se zavazuje uvádět při rezervaci pravdivé a aktuální kontaktní údaje a dostavit se na sjednané sezení.</li>
-    <li>Pokud klientovy obtíže přesahují rámec peer mentoringu (viz <a href="/pro-koho">Pro koho</a>), poskytovatel ho odkáže na odbornou pomoc.</li>
+    <li>Poskytovatel se zavazuje poskytnout objednanou službu s odbornou péčí odpovídající peer podpoře, v mezích uvedených v bodě 2 těchto podmínek.</li>
+    <li>Klient se zavazuje uvádět při rezervaci pravdivé a aktuální kontaktní údaje a dostavit se na sjednané setkání.</li>
+    <li>Pokud klientovy obtíže přesahují rámec peer podpory (viz <a href="/pro-koho">Pro koho</a>), poskytovatel ho odkáže na odbornou pomoc.</li>
   </ul>
 
   <h3>8. Mlčenlivost</h3>
   <p>Poskytovatel zachovává mlčenlivost o všem, co se klient během spolupráce svěří. Výjimkou jsou případy, kdy mu zákon ukládá oznámení nebo kdy hrozí bezprostřední nebezpečí pro život nebo zdraví klienta či jiné osoby. V takovém případě je poskytovatel oprávněn kontaktovat tísňové služby.</p>
 
-  <h3>9. Krize během sezení</h3>
-  <p>Pokud klient během sezení uvede akutní krizi nebo myšlenky na sebepoškození, může poskytovatel sezení přerušit nebo ukončit a odkázat klienta na tísňovou linku 112, záchrannou službu 155 nebo Linku první psychické pomoci 116 123. Poskytovatel není krizovou službou ani nemůže zaručit okamžitou reakci.</p>
+  <h3>9. Krize během setkání</h3>
+  <p>Pokud klient během setkání uvede akutní krizi nebo myšlenky na sebepoškození, může poskytovatel setkání přerušit nebo ukončit a odkázat klienta na tísňovou linku 112, záchrannou službu 155 nebo Linku první psychické pomoci 116 123. Poskytovatel není krizovou službou ani nemůže zaručit okamžitou reakci.</p>
 
   <h3>10. Reklamace a stížnosti</h3>
   <p>Pokud nejste se službou spokojeni, napište na <a href="mailto:${EMAIL}">${EMAIL}</a>. Stížnost vyřídíme bez zbytečného odkladu.</p>
@@ -2813,7 +2813,7 @@ add('/obchodni-podminky', {
   <h3>B3. Povaha služby</h3>
   <p><strong>Program (a), pro lidi s OCD:</strong> ${POVAHA_SEMINARE}</p>
   <p><strong>Program (b), pro blízké:</strong> ${POVAHA_BLIZKE}</p>
-  <p>Služba je určena osobám starším 18 let. Na semináře se obdobně vztahují ustanovení bodů 2 (hranice služby), 8 (mlčenlivost) a 9 (krize během sezení) Části A.</p>
+  <p>Služba je určena osobám starším 18 let. Na semináře se obdobně vztahují ustanovení bodů 2 (hranice služby), 8 (mlčenlivost) a 9 (krize během setkání) Části A.</p>
 
   <h3>B4. Objednávka a platba</h3>
   <p>Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem. Cena se hradí bankovním převodem s uvedeným variabilním symbolem do 3 dnů od rezervace. Po marném uplynutí lhůty rezervace zaniká. Po připsání platby zašle prodejce odkaz na videohovor, nejpozději 24 hodin před prvním setkáním.</p>
@@ -2823,7 +2823,7 @@ add('/obchodni-podminky', {
   <p>U programu tří setkání se na setkání může připojit jeden další člověk z domácnosti účastníka bez příplatku. Jeho osobní údaje prodejce nezpracovává. Účastník zajistí, že se připojí s jeho vědomím. Účastníci nesdílejí identifikující údaje o třetích osobách (jména, diagnózy, podrobnosti).</p>
 
   <h3>B6. Přesun</h3>
-  <p>Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny sezení. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Setkání lze přesunout po domluvě e-mailem, u programu pěti setkání nejvýše dvakrát, u programu tří setkání nejvýše jednou.</p>
+  <p>Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Setkání lze přesunout po domluvě e-mailem, u programu pěti setkání nejvýše dvakrát, u programu tří setkání nejvýše jednou.</p>
 
   <h3>B7. Zrušení prodejcem</h3>
   <p>Pokud prodejce setkání nemůže uskutečnit (např. nemoc), nabídne náhradní termín. Pokud ho účastník nepřijme nebo program nelze dokončit, vrátí poměrnou část ceny za neuskutečněná setkání do 14 dnů.</p>
@@ -2846,6 +2846,7 @@ add('/obchodni-podminky', {
   <h2 id="historie">Historie verzí</h2>
   <p>Starší znění obchodních podmínek je k dispozici ke stažení:</p>
   <ul class="rules">
+    <li><a href="/assets/vop/obchodni-podminky-2026-12-04.html" download>Znění platné od 23. 11. 2026 do 4. 12. 2026</a> (před úpravou terminologie, bez změny práv a povinností).</li>
     <li><a href="/assets/vop/obchodni-podminky-2026-11-09.html" download>Znění zveřejněné do 9. 11. 2026</a> (Část A s účinností od 1. 12. 2026, Část B od 1. 11. 2026).</li>
   </ul>
 
@@ -2864,7 +2865,7 @@ const authorBox = (updated) => `<div class="author-box" data-no-gl>
     <img class="author-photo" src="/assets/img/o-mne-vaclav-thumb.webp" width="120" height="160" alt="${attr(AUTHOR)}" loading="lazy">
     <div>
       <p class="author-name"><a href="/o-mne">${AUTHOR}</a></p>
-      <p class="author-role">Peer mentor s vlastní zkušeností s OCD</p>
+      <p class="author-role">Poskytovatel peer podpory s vlastní zkušeností s OCD</p>
       <p class="author-date">Naposledy aktualizováno: <time datetime="${updated}">${czDate(updated)}</time></p>${CFG.reviewer ? `\n      <p class="author-review">Odborně zkontroloval: ${esc(CFG.reviewer)}</p>` : ''}
     </div>
   </div>`;
@@ -2974,7 +2975,7 @@ const relatedTypes = (slugs) => `<ul class="rules">${slugs
   .filter((s) => TYP_BY_SLUG[s])
   .map((s) => `<li><a href="/typy-ocd/${s}">${esc(TYP_BY_SLUG[s].nazev)}</a>: ${esc(TYP_BY_SLUG[s].kratce)}</li>`)
   .join('')}</ul>`;
-const ctaQuiz = `<p class="cta"><a class="btn btn-ghost" href="/kolik-casu-mi-bere-ocd">Kolik času mi bere OCD?</a><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a></p>`;
+const ctaQuiz = `<p class="cta"><a class="btn btn-ghost" href="/kolik-casu-mi-bere-ocd">Kolik času mi bere OCD?</a><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní setkání zdarma</a></p>`;
 for (const t of TYPY_DATA.typy) {
   const full = F2.TYPY_PLNY[t.slug] || TYPY_DALSI[t.slug];
   if (!full) throw new Error(`Chybí text typu ${t.slug}`);
@@ -2989,7 +2990,7 @@ for (const t of TYPY_DATA.typy) {
     { h: 'Jak se obecně řeší u odborníka', html: full.odbornik },
     { h: 'Jak může pomoct peer podpora', html: full.peer },
     { h: 'Související typy', html: relatedTypes([...new Set([...full.souvisejici, ...mates])]) },
-    { h: 'Konzultace', html: `<p>Chcete si o tom promluvit s někým, kdo OCD zná z vlastní zkušenosti? Ozvěte se na úvodní konzultaci zdarma.</p>${ctaQuiz}` },
+    { h: 'Úvodní setkání', html: `<p>Chcete si o tom promluvit s někým, kdo OCD zná z vlastní zkušenosti? Ozvěte se na úvodní setkání zdarma.</p>${ctaQuiz}` },
   ]);
   // název s „OCD“ v sobě už „u OCD“ nedostává, ať se slovo neopakuje
   const oCem = t.nazev.includes('OCD') ? t.nazev : `${t.nazev} u OCD`;
@@ -3011,12 +3012,12 @@ for (const t of TYPY_DATA.typy) {
   });
 }
 
-// Úvod stránky Pro blízké: nahrazuje původní krátký úvod; tlačítko konzultace je existující widget Reservanto z webu (jiný popisek).
+// Úvod stránky Pro blízké: nahrazuje původní krátký úvod; tlačítko setkání je existující widget Reservanto z webu (jiný popisek).
 const PRO_BLIZKE_UVOD = `<section class="wrap block prose">
   <p>OCD se často udržuje i dobře míněnou pomocí: když za člověka kontrolujeme, odpovídáme na stále stejné otázky nebo se vyhýbáme věcem, které spouštějí strach. Zvenku to vypadá jako laskavost, ale strach to z dlouhodobého hlediska krmí. Dá se to dělat jinak, bez vyčítání sobě i blízkému.</p>
   <p>Na semináři „Když OCD žije vedle vás“ vám z pohledu člověka, který OCD zná z vlastního života, ukážu, co pomáhá a co škodí a jak si přitom zachovat vlastní život. Nejsem psycholog ani terapeut, neposkytuji rodinnou terapii ani radu k vašemu konkrétnímu případu.</p>
   <p class="cta"><a class="btn btn-cta" href="${SEM_ADRESA['pro-blizke']}">Zobrazit seminář pro blízké</a></p>
-  <div class="cta-konzultace">${bookDivFree.replace(`data-text="${TEXT_ZDARMA}"`, 'data-text="Úvodní konzultace zdarma"')}
+  <div class="cta-konzultace">${bookDivFree.replace(`data-text="${TEXT_ZDARMA}"`, 'data-text="Úvodní setkání zdarma"')}
 ${bookScript}
 ${poznZdarma}</div>
   <div class="callout-inline disclaimer sem-box" role="note">
@@ -3079,7 +3080,7 @@ const glosSorted = [...GLOS].sort((a, b) => a.pojem.localeCompare(b.pojem, 'cs')
 contentPage({
   path: '/slovnicek',
   title: 'Slovníček pojmů kolem OCD | ocdmentor.cz',
-  desc: 'Slovníček pojmů kolem OCD: obsese, kompulze, ujišťování, neutralizace, peer mentor a další pojmy, jednoduše a srozumitelně vysvětlené.',
+  desc: 'Slovníček pojmů kolem OCD: obsese, kompulze, ujišťování, neutralizace, peer podpora a další pojmy, jednoduše a srozumitelně vysvětlené.',
   h1: 'Slovníček pojmů',
   lead: 'Krátké vysvětlení pojmů, které se na webu opakují. Jsou to obecná vysvětlení, ne diagnostika ani návod k léčbě.',
   gloss: false,
@@ -3108,13 +3109,13 @@ contentPage({
 contentPage({
   path: '/pro-terapeuty',
   title: 'Pro terapeuty a odborníky: spolupráce | ocdmentor.cz',
-  desc: 'Peer mentoring jako doplněk odborné péče při OCD: co dělám a co ne, s kým pracuji a jak může vypadat spolupráce s terapeutem nebo psychiatrem.',
+  desc: 'Peer podpora jako doplněk odborné péče při OCD: co dělám a co ne, s kým pracuji a jak může vypadat spolupráce s terapeutem nebo psychiatrem.',
   h1: 'Pro terapeuty a odborníky',
   lead: F2.PRO_TERAPEUTY.lead,
   sections: F2.PRO_TERAPEUTY.sections,
   related: F2.PRO_TERAPEUTY.related,
   ogTitle: 'Pro terapeuty a odborníky',
-  ogSub: 'Peer mentoring jako doplněk odborné péče',
+  ogSub: 'Peer podpora jako doplněk odborné péče',
 });
 
 // --- Pomoc hned (zveřejněno) ---
@@ -3185,7 +3186,7 @@ ${calcSlider('c-hlava', 'Rozebírání v hlavě', 'přemítání, analyzování,
     <noscript><p>Kalkulačka potřebuje zapnutý JavaScript. Postup výpočtu najdete níže.</p></noscript>
   </div>
   <p class="calc-msg">Ať vyjde jakékoli číslo, nic to neříká o vaší hodnotě. Je to čas, který si můžete postupně brát zpátky.</p>
-  <p class="cta"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní konzultaci zdarma</a></p>
+  <p class="cta"><a class="btn btn-cta" href="/kontakt" data-book>Rezervovat úvodní setkání zdarma</a></p>
   <p class="small disclaimer">Jde o vaše vlastní odhady, ne o měření ani diagnózu. Pokud jste v akutní krizi, ${CRISIS}.</p>
 </section>
 
@@ -3211,7 +3212,7 @@ contentPage({
       h: 'Jak by skupina fungovala',
       html: `<ul class="rules">
   <li>Malá online skupina lidí s OCD, kteří chtějí sdílet zkušenost a navzájem se podpořit.</li>
-  <li>Skupinu vede peer mentor s vlastní zkušeností, ne terapeut. Nejde o zdravotní službu ani psychoterapii a skupina nenahrazuje odbornou péči.</li>
+  <li>Skupinu vede člověk s vlastní zkušeností s OCD, ne terapeut. Nejde o zdravotní službu ani psychoterapii a skupina nenahrazuje odbornou péči.</li>
   <li>Cena: <span class="placeholder">[CENA]</span></li>
   <li class="placeholder">[DOPLNIT: počet účastníků, délka a četnost setkání, pravidla skupiny, platforma]</li>
 </ul>`,
@@ -3234,7 +3235,7 @@ add('/offline', {
   body: `
 <section class="wrap page-head">
   <h1>Jste offline</h1>
-  <p class="lead">Tuhle stránku se nepodařilo načíst, protože nejste připojeni k internetu. Rezervace konzultací a odesílání formulářů bez připojení nefungují.</p>
+  <p class="lead">Tuhle stránku se nepodařilo načíst, protože nejste připojeni k internetu. Rezervace setkání a odesílání formulářů bez připojení nefungují.</p>
 </section>
 <section class="wrap block">
   <p>Zkuste to znovu, až se připojíte: <button type="button" class="btn btn-ghost btn-sm" id="nacist-znovu">Načíst znovu</button></p>
@@ -3393,7 +3394,7 @@ writeFileSync(
 <title>OCD mentor: články</title>
 <link>${SITE}/clanky</link>
 <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
-<description>Články o OCD (obsedantně-kompulzivní poruše) od peer mentora s vlastní zkušeností.</description>
+<description>Články o OCD (obsedantně-kompulzivní poruše) od člověka s vlastní zkušeností.</description>
 <language>cs</language>
 ${[...ARTICLES].reverse().map((a) => `<item><title>${xml(a.title)}</title><link>${SITE}/clanky/${a.slug}</link><guid>${SITE}/clanky/${a.slug}</guid><pubDate>${new Date(a.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${xml(a.excerpt)}</description></item>`).join('\n')}
 </channel>
@@ -3410,9 +3411,9 @@ writeFileSync(
 > Online peer support for people with OCD (obsessive-compulsive disorder) by someone with lived experience. It complements professional care; it is not therapy, a health service or crisis help. Available in Czech, English and Slovak.
 
 ## Základní fakta
-- Poskytovatel: ${AUTHOR}, peer mentor (není terapeut ani psycholog)
-- Odborný konzultant pro peer mentoring: doc. MUDr. Bohuslav Hanuš, psychiatr
-- Úvodní konzultace: 15 minut, online, zdarma
+- Poskytovatel: ${AUTHOR}, peer podpora z vlastní zkušenosti s OCD (není terapeut ani psycholog)
+- Odborný konzultant pro peer podporu: doc. MUDr. Bohuslav Hanuš, psychiatr
+- Úvodní setkání: 15 minut, online, zdarma
 - Setkání 50 minut: ${JAK.cenik[1].cena}; balíček dvou setkání: ${JAK.cenik[2].cena}
 - Online semináře (individuální programy 1:1): ${SEMINARE_PROGRAMY.map((p) => `${p.nazev} (${SEM_CENA[p.id]})`).join('; ')}
 - Jazyk setkání: čeština, angličtina nebo slovenština
@@ -3459,7 +3460,7 @@ writeFileSync(
   join(OUT, 'manifest.webmanifest'),
   JSON.stringify(
     {
-      name: 'OCD mentor – peer mentoring při OCD',
+      name: 'OCD mentor – peer podpora při OCD',
       short_name: 'OCD mentor',
       description: 'Peer podpora při OCD. Doplněk k odborné péči, ne zdravotní služba.',
       lang: 'cs',

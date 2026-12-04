@@ -17,7 +17,7 @@ export default [
 ["Orientační výsledek","Indicative result"],
 ["Zkusit znovu","Try again"],
 ["Poslat kvíz někomu","Send the quiz to someone"],
-["Krátký kvíz o tom, která cesta v peer mentoringu při OCD vám sedí.","A short quiz on which path in peer mentoring for OCD suits you."],
+["Krátký kvíz o tom, která cesta v peer podpory při OCD vám sedí.","A short quiz on which path in peer support for OCD suits you."],
 ["Odkaz na kvíz je zkopírovaný.","The link to the quiz has been copied."],
 ["Odkaz na kvíz: ","Link to the quiz: "],
 ["Otočit zpět na mýtus","Flip back to the myth"],

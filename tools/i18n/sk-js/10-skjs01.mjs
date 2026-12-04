@@ -17,7 +17,7 @@ export default [
 ["Orientační výsledek","Orientačný výsledok"],
 ["Zkusit znovu","Skúsiť znova"],
 ["Poslat kvíz někomu","Poslať kvíz niekomu"],
-["Krátký kvíz o tom, která cesta v peer mentoringu při OCD vám sedí.","Krátky kvíz o tom, ktorá cesta v peer mentoringu pri OCD vám sedí."],
+["Krátký kvíz o tom, která cesta v peer podpory při OCD vám sedí.","Krátky kvíz o tom, ktorá cesta v peer podpory pri OCD vám sedí."],
 ["Odkaz na kvíz je zkopírovaný.","Odkaz na kvíz je skopírovaný."],
 ["Odkaz na kvíz: ","Odkaz na kvíz: "],
 ["Otočit zpět na mýtus","Otočiť späť na mýtus"],

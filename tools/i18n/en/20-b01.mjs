@@ -1,7 +1,7 @@
 // Slovník čeština → angličtina (část 01).
 export default [["expozice s prevencí reakce","exposure and response prevention"],
 ["inferenční kognitivně-behaviorální přístup","inference-based cognitive behavioural approach"],
-["About me: a peer mentor with personal experience of OCD | ocdmentor.cz","About me: a peer mentor with personal experience of OCD | ocdmentor.cz"],
+["About me: a person with personal experience of OCD | ocdmentor.cz","About me: a person with personal experience of OCD | ocdmentor.cz"],
 ["Například člověka napadne nepříjemná myšlenka a začne přemýšlet, proč se objevila, zda něco vypovídá o jeho osobnosti a jestli by mohla znamenat něco nebezpečného. Čím více se snaží dosáhnout definitivní jistoty, tím více pochybností může vznikat.{1/}{2/}Označení Pure O je poněkud zavádějící, protože i v těchto případech se mohou vyskytovat kompulze. Často mají podobu mentálních rituálů, které okolí nemusí vůbec zaznamenat.","For example, an unpleasant thought occurs to someone and they start to wonder why it appeared, whether it says something about their personality and whether it could mean something dangerous. The more they try to reach definitive certainty, the more doubts may arise.{1/}{2/}The label Pure O is somewhat misleading, because compulsions can occur in these cases too. They often take the form of mental rituals that those around the person may not notice at all."],
 ["5. Vztahové OCD (ROCD): Pochybnosti o partnerovi a vztahu","5. Relationship OCD (ROCD): doubts about a partner and the relationship"],
 ["Vztahové OCD, označované zkratkou ROCD, se týká obsesivních pochybností spojených s partnerským vztahem.","Relationship OCD, abbreviated ROCD, involves obsessive doubts connected with a romantic relationship."],

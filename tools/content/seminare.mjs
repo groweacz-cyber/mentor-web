@@ -252,7 +252,7 @@ export function spolecneFaq(p, data, jaz = 'cs') {
         a: 'Google Meet or WhatsApp. On a computer Google Meet works in the browser; on a phone or tablet you need the app. You will find store links and QR codes on this page.',
         html: 'Google Meet or WhatsApp. On a computer Google Meet works in the browser; on a phone or tablet you need the app. You will find store links and QR codes <a href="#spojeni">on this page</a>.',
       },
-      { q: 'Can I reschedule or cancel a meeting?', a: `Cancelling or rescheduling at least 24 hours in advance is free of charge. If you cancel later or fail to attend without an apology, the provider is entitled to reasonable compensation for the reserved time in the amount of 50 % of the session price. The rest of the price is refunded within 14 days. In case of illness or for serious reasons (including an acute worsening of health), a meeting can be rescheduled free of charge even after the deadline. This does not affect the consumer's right to withdraw from the contract. Rescheduling is possible by arrangement via e-mail, at most ${t.presunuSlovy} during the programme.` },
+      { q: 'Can I reschedule or cancel a meeting?', a: `Cancelling or rescheduling at least 24 hours in advance is free of charge. If you cancel later or fail to attend without an apology, the provider is entitled to reasonable compensation for the reserved time in the amount of 50 % of the meeting price. The rest of the price is refunded within 14 days. In case of illness or for serious reasons (including an acute worsening of health), a meeting can be rescheduled free of charge even after the deadline. This does not affect the consumer's right to withdraw from the contract. Rescheduling is possible by arrangement via e-mail, at most ${t.presunuSlovy} during the programme.` },
       {
         q: 'What if I get worse?',
         a: 'Please contact your doctor or therapist. You will find links and crisis contacts on the Help page. In an acute crisis call 112 or 116 123 (Czech).',
@@ -261,7 +261,7 @@ export function spolecneFaq(p, data, jaz = 'cs') {
       { q: 'I have not received the e-mail. What should I do?', a: 'Check your Spam folder and the Promotions or Updates tabs. Messages come from info@ocdmentor.cz and may land there. Mark the message as "Not spam". You also have the payment details on the page shown after you submit the booking. If you cannot find the e-mail there either, write to ocdmentor@gmail.com.' },
       { q: 'How do I pay?', a: `After booking you receive a QR code and payment details. You pay by bank transfer within ${data.splatnostDni} days, and the date is held for you until then. If you pay from abroad, use the IBAN shown with the payment details.` },
       { q: 'What is included in the price?', a: `${t.vsechnaSetkani} of ${p.delkaMinut} minutes. There are no other fees.` },
-      { q: 'How is a programme different from single sessions?', a: `Single sessions are free-form support based on the current topic. The programme is structured${o.kniha ? ' around the book' : ''} and consists of ${t.propojenaSetkani}.` },
+      { q: 'How is a programme different from single meetings?', a: `Single meetings are free-form support based on the current topic. The programme is structured${o.kniha ? ' around the book' : ''} and consists of ${t.propojenaSetkani}.` },
       { q: 'Are there meetings during the holidays?', a: `No, there are no meetings on ${vynechanaDnyText(data, 'en')}; the programme shifts by those weeks.` },
     ];
   }
@@ -274,7 +274,7 @@ export function spolecneFaq(p, data, jaz = 'cs') {
       a: 'Google Meet nebo WhatsApp. Na počítači Google Meet funguje v prohlížeči, na telefonu a tabletu je potřeba aplikace. Odkazy do obchodů a QR kódy najdete na této stránce.',
       html: 'Google Meet nebo WhatsApp. Na počítači Google Meet funguje v prohlížeči, na telefonu a tabletu je potřeba aplikace. Odkazy do obchodů a QR kódy najdete <a href="#spojeni">na této stránce</a>.',
     },
-    { q: 'Mohu setkání přesunout nebo zrušit?', a: `Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny sezení. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše ${t.presunuSlovy} během programu.` },
+    { q: 'Mohu setkání přesunout nebo zrušit?', a: `Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše ${t.presunuSlovy} během programu.` },
     {
       q: 'Co když se zhorším?',
       a: 'Obraťte se na svého lékaře nebo terapeuta. Odkazy a krizové kontakty najdete na stránce Pomoc. V akutní krizi volejte 112 nebo 116 123.',
@@ -283,7 +283,7 @@ export function spolecneFaq(p, data, jaz = 'cs') {
     { q: 'Nedorazil mi e-mail. Co mám dělat?', a: 'Zkontrolujte složku Spam a záložky Hromadné nebo Reklamy. Zprávy chodí z adresy info@ocdmentor.cz a mohou tam spadnout. Zprávu označte jako „Není spam“. Platební údaje máte i na stránce po odeslání rezervace. Pokud e-mail nenajdete ani tam, napište na ocdmentor@gmail.com.' },
     { q: 'Jak se platí?', a: `Po rezervaci dostanete QR kód a platební údaje. Platí se bankovním převodem do ${data.splatnostDni} dnů, termín je do té doby držený pro vás.` },
     { q: 'Co je v ceně?', a: `${t.vsechnaSetkani} po ${p.delkaMinut} minutách. Jiné poplatky nejsou.` },
-    { q: 'Čím se liší program od jednotlivých sezení?', a: `Jednotlivá sezení jsou volná podpora podle aktuálního tématu. Program je strukturovaný${o.kniha ? ' podle knihy' : ''} a tvoří ho ${t.propojenaSetkani}.` },
+    { q: 'Čím se liší program od jednotlivých setkání?', a: `Jednotlivá setkání jsou volná podpora podle aktuálního tématu. Program je strukturovaný${o.kniha ? ' podle knihy' : ''} a tvoří ho ${t.propojenaSetkani}.` },
     { q: 'Konají se setkání i o svátcích?', a: `Ne, ${vynechanaDnyText(data)} se nekonají, program se o tyto týdny posune.` },
   ];
 }
@@ -394,7 +394,7 @@ ${programy.map((p) => kartaProgramu(p, jaz)).join('\n')}
 </section>
 
 <section class="wrap block" id="konzultace">
-  <p><strong>${L(jaz, 'Chcete si nejdřív promluvit?', 'Would you like to talk first?')}</strong> ${L(jaz, 'Rezervujte si úvodní konzultaci zdarma (15 minut).', 'Book a free introductory consultation (15 minutes).')}</p>
+  <p><strong>${L(jaz, 'Chcete si nejdřív promluvit?', 'Would you like to talk first?')}</strong> ${L(jaz, 'Rezervujte si úvodní setkání zdarma (15 minut).', 'Book a free introductory meeting (15 minutes).')}</p>
   ${konzultaceHtml}
   <p class="small">${esc(krize(jaz))}</p>
 </section>

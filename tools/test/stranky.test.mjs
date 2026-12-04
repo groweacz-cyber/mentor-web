@@ -56,7 +56,7 @@ test('menu: skript otevírá podmenu myší i klávesnicí, Esc vrací fokus na 
   assert.match(css, /\.js \.has-split > \.nav-sub-arrow \{[^}]*min-height: 2\.9rem/, 'dostatečná klepací plocha na mobilu');
 });
 
-test('/seminare: přehled má úvod, dvě karty, rámeček o povaze semináře, konzultaci zdarma a krizové kontakty, bez záložek a FAQ', () => {
+test('/seminare: přehled má úvod, dvě karty, rámeček o povaze semináře, setkání zdarma a krizové kontakty, bez záložek a FAQ', () => {
   const h = nacti('seminare/index.html');
   const m = main(h);
   const t = text(m);
@@ -75,7 +75,7 @@ test('/seminare: přehled má úvod, dvě karty, rámeček o povaze semináře, 
   }
   assert.ok(m.indexOf('class="prog-cards"') < m.indexOf('class="callout-inline disclaimer sem-box"'), 'rámeček je pod kartami');
   assert.ok(t.includes(POVAHA_PREHLED));
-  assert.ok(t.includes('Chcete si nejdřív promluvit? Rezervujte si úvodní konzultaci zdarma (15 minut).'));
+  assert.ok(t.includes('Chcete si nejdřív promluvit? Rezervujte si úvodní setkání zdarma (15 minut).'));
   assert.ok(/reservanto-widget/.test(m), 'existující tlačítko Reservanto');
   assert.ok(/112/.test(t) && /116 123/.test(t), 'krizové kontakty');
 });
@@ -187,10 +187,10 @@ test('stránky programů: FAQ je ve viditelném HTML a ve strukturovaných datec
   const najdi = (id, q) => [...nacti(STRANKY[id]).matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map((m) => [text(m[1]), text(m[2])]).find(([k]) => k === q)[1];
   assert.equal(najdi('pro-lidi-s-ocd', 'Co je v ceně?'), 'Všech pět setkání po 60 minutách. Jiné poplatky nejsou.');
   assert.equal(najdi('pro-blizke', 'Co je v ceně?'), 'Všechna tři setkání po 60 minutách. Jiné poplatky nejsou.');
-  assert.equal(najdi('pro-lidi-s-ocd', 'Mohu setkání přesunout nebo zrušit?'), 'Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny sezení. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše dvakrát během programu.');
-  assert.equal(najdi('pro-blizke', 'Mohu setkání přesunout nebo zrušit?'), 'Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny sezení. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše jednou během programu.');
-  assert.equal(najdi('pro-lidi-s-ocd', 'Čím se liší program od jednotlivých sezení?'), 'Jednotlivá sezení jsou volná podpora podle aktuálního tématu. Program je strukturovaný podle knihy a tvoří ho pět propojených setkání.');
-  assert.equal(najdi('pro-blizke', 'Čím se liší program od jednotlivých sezení?'), 'Jednotlivá sezení jsou volná podpora podle aktuálního tématu. Program je strukturovaný a tvoří ho tři propojená setkání.');
+  assert.equal(najdi('pro-lidi-s-ocd', 'Mohu setkání přesunout nebo zrušit?'), 'Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše dvakrát během programu.');
+  assert.equal(najdi('pro-blizke', 'Mohu setkání přesunout nebo zrušit?'), 'Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše jednou během programu.');
+  assert.equal(najdi('pro-lidi-s-ocd', 'Čím se liší program od jednotlivých setkání?'), 'Jednotlivá setkání jsou volná podpora podle aktuálního tématu. Program je strukturovaný podle knihy a tvoří ho pět propojených setkání.');
+  assert.equal(najdi('pro-blizke', 'Čím se liší program od jednotlivých setkání?'), 'Jednotlivá setkání jsou volná podpora podle aktuálního tématu. Program je strukturovaný a tvoří ho tři propojená setkání.');
   for (const id of ['pro-lidi-s-ocd', 'pro-blizke']) {
     assert.equal(najdi(id, 'Konají se setkání i o svátcích?'), 'Ne, 24. a 31. prosince se nekonají, program se o tyto týdny posune.');
     assert.equal(najdi(id, 'Jak se platí?'), 'Po rezervaci dostanete QR kód a platební údaje. Platí se bankovním převodem do 3 dnů, termín je do té doby držený pro vás.');
@@ -324,7 +324,7 @@ test('obchodní podmínky: část B pro dva programy, oba texty o povaze, připo
   assert.ok(t.includes('Obě ceny jsou konečné, prodejce není plátcem DPH.'));
   assert.ok(t.includes('U programu tří setkání se na setkání může připojit jeden další člověk z domácnosti účastníka bez příplatku. Jeho osobní údaje prodejce nezpracovává. Účastník zajistí, že se připojí s jeho vědomím. Účastníci nesdílejí identifikující údaje o třetích osobách (jména, diagnózy, podrobnosti).'));
   assert.ok(t.includes('Setkání se nekonají 24. a 31. prosince, program se o tyto týdny posune.'));
-  assert.ok(t.includes('Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny sezení. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Setkání lze přesunout po domluvě e-mailem, u programu pěti setkání nejvýše dvakrát, u programu tří setkání nejvýše jednou.'));
+  assert.ok(t.includes('Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Setkání lze přesunout po domluvě e-mailem, u programu pěti setkání nejvýše dvakrát, u programu tří setkání nejvýše jednou.'));
   for (const veta of [
     'Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem. Cena se hradí bankovním převodem s uvedeným variabilním symbolem do 3 dnů od rezervace.',
     'Zbývající část se vrací do 14 dnů stejným způsobem, jakým byla platba přijata.',
@@ -421,7 +421,7 @@ test('/pro-blizke: nový úvod, title a popis, tlačítka, rámeček o povaze a 
   ]) assert.ok(t.includes(veta), veta.slice(0, 50));
   assert.ok(m.includes('href="/seminare/pro-blizke">Zobrazit seminář pro blízké</a>'), 'tlačítko vede na stránku semináře pro blízké');
   assert.ok(!m.includes('/seminare#'), 'žádný odkaz na zrušené záložky');
-  assert.ok(/reservanto-widget[^>]*data-text="Úvodní konzultace zdarma"/.test(m), 'tlačítko úvodní konzultace zdarma (existující Reservanto)');
+  assert.ok(/reservanto-widget[^>]*data-text="Úvodní setkání zdarma"/.test(m), 'tlačítko úvodní setkání zdarma (existující Reservanto)');
   assert.ok(/112/.test(t) && /116 123/.test(t), 'krizové kontakty');
   assert.ok(t.indexOf('Zobrazit seminář pro blízké') < t.indexOf(POVAHA_BLIZKE), 'rámeček je pod tlačítky');
   const sitemap = nacti('sitemap.xml');
@@ -442,7 +442,7 @@ test('rezervace a potvrzení: data stránek nemají slovo OCD v e-mailových ani
 test('SEO a AI vyhledávače: úvodní stránka má viditelné časté otázky shodné se strukturovanými daty a web má llms.txt bez slibů', () => {
   const h = nacti('index.html');
   assert.ok(h.includes('"@type": "FAQPage"') && h.includes('"@type": "Service"'));
-  for (const q of ['Co je OCD?', 'Co je peer mentoring? Je to terapie?', 'Pro koho tato podpora není?']) {
+  for (const q of ['Co je OCD?', 'Co je peer podpora? Je to terapie?', 'Pro koho tato podpora není?']) {
     assert.ok(h.includes(`<summary>${q}</summary>`), q);
     assert.ok(h.includes(`"name": "${q}"`), q);
   }

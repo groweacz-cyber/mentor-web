@@ -1,7 +1,7 @@
 {
   "kroky": [
     {
-      "nazev": "Úvodní konzultace zdarma",
+      "nazev": "Úvodní setkání zdarma",
       "meta": "15 min, online",
       "text": "Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. K ničemu nezavazuje."
     },
@@ -18,19 +18,19 @@
   ],
   "cenik": [
     {
-      "nazev": "Úvodní konzultace",
+      "nazev": "Úvodní setkání",
       "delka": "15 min",
       "cena": "zdarma",
       "poznamka": ""
     },
     {
-      "nazev": "Sezení",
+      "nazev": "Setkání",
       "delka": "50 min",
       "cena": "890 Kč",
       "poznamka": ""
     },
     {
-      "nazev": "Balíček 2 sezení",
+      "nazev": "Balíček 2 setkání",
       "delka": "2× 50 min",
       "cena": "1 600 Kč",
       "poznamka": "místo 1 780 Kč, sleva cca 10 %"
@@ -38,31 +38,31 @@
   ],
   "faq": [
     {
-      "q": "Jaký je rozdíl mezi peer mentorem a terapeutem?",
-      "a": "Psycholog nebo psychoterapeut je odborník, který může poskytovat zdravotní péči. Peer mentor má s OCD vlastní zkušenost a je vám oporou vedle odborné péče: sdílí, co pomohlo jemu, a pomáhá vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu a neradím s léky."
+      "q": "Jaký je rozdíl mezi peer podporou a terapií?",
+      "a": "Psycholog nebo psychoterapeut je odborník, který může poskytovat zdravotní péči. Při peer podpoře s vámi mluví člověk, který má s OCD vlastní zkušenost a je vám oporou vedle odborné péče: sdílí, co pomohlo jemu, a pomáhá vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu a neradím s léky."
     },
     {
       "q": "Potřebuji diagnózu nebo terapeuta?",
-      "a": "Na úvodní konzultaci ne. Pro pravidelnou spolupráci je ale důležité být v péči odborníka nebo se do ní aktivně objednávat. Pokud nevíte, kam se obrátit, pomohu vám zorientovat se."
+      "a": "Na úvodním setkání ne. Pro pravidelnou spolupráci je ale důležité být v péči odborníka nebo se do ní aktivně objednávat. Pokud nevíte, kam se obrátit, pomohu vám zorientovat se."
     },
     {
-      "q": "Jak probíhá online sezení?",
+      "q": "Jak probíhá online setkání?",
       "a": "Přes videohovor (Google Meet nebo WhatsApp), z domova nebo odkudkoli, kde máte klid. Stačí počítač nebo telefon se sluchátky. Nemusíte se mi ozývat sami: po rezervaci se vám ozvu já a domluvíme, jakou aplikaci použijeme. Aplikace si můžete stáhnout předem, odkazy do obchodů a QR kódy jsou na stránkách jednotlivých seminářů."
     },
     {
       "q": "Kolik to stojí a jak se platí?",
-      "a": "Úvodní konzultace (15 min) je zdarma. Sezení (50 min) stojí 890 Kč, balíček dvou sezení 1 600 Kč. Platí se online při rezervaci."
+      "a": "Úvodní setkání (15 min) je zdarma. Setkání (50 min) stojí 890 Kč, balíček dvou setkání 1 600 Kč. Platí se online při rezervaci."
     },
     {
       "q": "Můžu termín zrušit nebo přesunout?",
-      "a": "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny sezení. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Termín zrušíte nebo změníte přímo v Reservantu nebo e-mailem na ocdmentor@gmail.com."
+      "a": "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Termín zrušíte nebo změníte přímo v Reservantu nebo e-mailem na ocdmentor@gmail.com."
     },
     {
       "q": "Je to důvěrné?",
-      "a": "Co na sezení zazní, zůstává mezi námi. Výjimkou je jen situace, kdy by bylo vážně ohroženo vaše nebo cizí zdraví či život. Osobní údaje zpracovávám podle GDPR, podrobnosti najdete v zásadách ochrany osobních údajů."
+      "a": "Co na setkání zazní, zůstává mezi námi. Výjimkou je jen situace, kdy by bylo vážně ohroženo vaše nebo cizí zdraví či život. Osobní údaje zpracovávám podle GDPR, podrobnosti najdete v zásadách ochrany osobních údajů."
     },
     {
-      "q": "Kdy peer mentoring nestačí?",
+      "q": "Kdy peer podpora nestačí?",
       "a": "Při akutní krizi, myšlenkách na sebevraždu nebo sebepoškození, závažné depresi nebo psychóze patří péče do rukou odborníka. V akutní krizi volejte 112, 155 nebo Linku první psychické pomoci 116 123."
     }
   ]

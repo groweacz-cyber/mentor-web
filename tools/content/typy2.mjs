@@ -68,7 +68,7 @@ export const TYPY_DALSI = {
   'agresivni-vtirave-myslenky': {
     lead: 'Agresivní vtíravé myšlenky jsou nechtěné myšlenky nebo obrazy, že někomu ublížím, i když to vůbec nechci. Děsí právě proto, že odporují tomu, na čem člověku záleží.',
     co: `<p>Může jít o náhlý obraz, že upustím dítě, ublížím blízkému nebo ztratím kontrolu při řízení. Člověk je z takové myšlenky vyděšený, stydí se a snaží se ji zastavit nebo si ověřit, že by nic takového neudělal. Podobné nechtěné myšlenky se někdy objeví i lidem bez OCD, ale u OCD se „lepí“ a zabírají velkou část dne.</p>
-<p>Myšlenka sama o sobě není plán ani přání. U OCD ji člověk prožívá jako cizí a odpudivou a snaží se, aby se nikdy nesplnila. Úplnou jistotu ale nemůže mít nikdo, a proto se obava vrací. Dát takovou jistotu nedokáže ani tento web, ani peer mentor, k posouzení slouží odborník.</p>
+<p>Myšlenka sama o sobě není plán ani přání. U OCD ji člověk prožívá jako cizí a odpudivou a snaží se, aby se nikdy nesplnila. Úplnou jistotu ale nemůže mít nikdo, a proto se obava vrací. Dát takovou jistotu nedokáže ani tento web, ani peer podpora, k posouzení slouží odborník.</p>
 <aside class="fact"><p><strong>Důležité:</strong> Pokud cítíte skutečný záměr někomu ublížit nebo máte myšlenky na sebepoškození či sebevraždu, neodkládejte kontakt s odborníkem a ${CRISIS}.</p></aside>`,
     obsese: [
       'Co když ublížím svému dítěti, partnerovi nebo někomu blízkému?',
@@ -179,7 +179,7 @@ export const TYPY_DALSI = {
   'senzomotoricke-ocd': {
     lead: 'Senzomotorické OCD je podoba OCD, při které se pozornost zasekne na tělesných vjemech, které jinak běží samy: dýchání, mrkání, polykání nebo tep.',
     co: `<p>Jakmile si člověk začne uvědomovat, že dýchá nebo mrká, vjem se zesílí a „nejde pustit“. Pozornost se k němu vrací, i když se snažíme myslet na něco jiného, a vzniká obava, že to nikdy neskončí. Snaha vjem „nastavit správně“ ho obvykle udržuje.</p>
-<p>Důležité: OCD nevylučuje skutečné tělesné potíže. Pokud máte nový nebo trvající příznak, patří k lékaři. Zda jde o senzomotorické OCD, posoudí odborník, tento web ani peer mentor to nemůže.</p>`,
+<p>Důležité: OCD nevylučuje skutečné tělesné potíže. Pokud máte nový nebo trvající příznak, patří k lékaři. Zda jde o senzomotorické OCD, posoudí odborník, tento web ani peer podpora to nemůže.</p>`,
     obsese: [
       'Co když si budu pořád uvědomovat dýchání a už to nikdy nepustím?',
       'Strach, že si nepřirozeně uvědomuji tělo a už se to nevrátí do normálu.',

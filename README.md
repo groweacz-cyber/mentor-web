@@ -42,7 +42,7 @@ Soubory ze složek `tools` a `seo` se na web nenasazují (`.vercelignore`).
 - **Kalkulačka `/kolik-casu-mi-bere-ocd`:** `assets/js/kalkulacka.js`. Počítá jen v prohlížeči, nic se neukládá ani neodesílá. Odkaz na ni je na úvodní stránce a v souvisejících stránkách.
 - **Úvodní video:** `assets/video/uvod.webm` (+ `uvod.mp4`), titulky `assets/video/uvod.cs.vtt`, textový přepis je v `<p id="video-prepis" class="sr-only">`. Video se načte až po načtení stránky a nespustí se při `prefers-reduced-motion`, úsporném datovém režimu, v Klidném režimu ani při vypnutém pohybu.
 - **Klidný režim:** tlačítko v horní liště, vypíná animace a video; volba je jen v `localStorage` (`ocd-calm`) v prohlížeči návštěvníka.
-- **Plovoucí lišta „Konzultace zdarma“:** jen na mobilu, `assets/js/lista.js`; zobrazí se po odrolování, lze ji zavřít (pamatuje si to jen do konce návštěvy) a nezobrazuje se nad otevřeným dialogem nebo rezervačním oknem.
+- **Plovoucí lišta „Úvodní setkání zdarma“:** jen na mobilu, `assets/js/lista.js`; zobrazí se po odrolování, lze ji zavřít (pamatuje si to jen do konce návštěvy) a nezobrazuje se nad otevřeným dialogem nebo rezervačním oknem.
 - **PWA a offline:** `manifest.webmanifest` a `sw.js` generuje `tools/gen.mjs` (verze cache se mění s obsahem webu), šablona je `tools/sw.template.js`. Navštívené stránky fungují bez připojení, ostatní ukáží `/offline`. Ikony se vyrábějí příkazem `node tools/icons.mjs` do `assets/icons/`.
 - **Stránka 404:** ilustrace se bere z `notFoundImage` v `tools/config.json`; když je prázdné, použije se stávající ilustrace panáčka.
 

@@ -257,7 +257,7 @@ svg.scene{position:absolute;left:0;top:0}
 
 const adLayer = ({ h1, sub, theme }) => `
 <div class="hook" style="color:${theme === 'dark' ? C.bg : C.ink}"><h1>${h1}</h1><p style="color:${theme === 'dark' ? '#e9eefb' : C.soft}">${sub}</p></div>
-<div class="cta"><span class="brand">${sunLogo(58)}OCD mentor</span><span class="chip">Úvodní konzultace zdarma</span></div>
+<div class="cta"><span class="brand">${sunLogo(58)}OCD mentor</span><span class="chip">Úvodní setkání zdarma</span></div>
 <p class="small" style="color:${theme === 'dark' ? '#d5dcec' : C.soft}">Peer podpora, není to terapie · ocdmentor.cz</p>
 <div class="bar"></div>`;
 

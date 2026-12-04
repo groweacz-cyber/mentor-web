@@ -5,7 +5,7 @@ export default [
   "Skôr než budete pokračovať k rezervácii"
  ],
  [
-  "Jako spotřebitel můžete do 14 dnů od uzavření smlouvy od ní odstoupit bez udání důvodu. Pokud chcete, aby sezení proběhlo dříve, musíte o to výslovně požádat. Plné znění najdete v {1}obchodních podmínkách{/1}.",
+  "Jako spotřebitel můžete do 14 dnů od uzavření smlouvy od ní odstoupit bez udání důvodu. Pokud chcete, aby setkání proběhlo dříve, musíte o to výslovně požádat. Plné znění najdete v {1}obchodních podmínkách{/1}.",
   "Ako spotrebiteľ môžete do 14 dní od uzavretia zmluvy od nej odstúpiť bez udania dôvodu. Ak chcete, aby stretnutie prebehlo skôr, musíte o to výslovne požiadať. Úplné znenie nájdete v {1}obchodných podmienkach{/1}."
  ],
  [
@@ -29,11 +29,11 @@ export default [
   "Môžem stretnutie presunúť alebo zrušiť?"
  ],
  [
-  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši [DOPLNIT: např. 50 % ceny sezení]. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše dvakrát během programu.",
+  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši [DOPLNIT: např. 50 % ceny setkání]. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše dvakrát během programu.",
   "Zrušenie alebo presun najneskôr 24 hodín vopred je bezplatný. Pri neskoršom zrušení alebo nedostavení sa bez ospravedlnenia má poskytovateľ nárok na primeranú kompenzáciu za rezervovaný čas vo výške [DOPLNIT: napr. 50 % ceny stretnutia]. Zvyšok ceny sa vráti do 14 dní. Pri chorobe alebo z vážnych dôvodov (vrátane akútneho zhoršenia zdravotného stavu) možno stretnutie presunúť bez poplatku aj po lehote. Tým nie je dotknuté právo spotrebiteľa na odstúpenie od zmluvy. Presun je možný po dohode e-mailom, najviac dvakrát počas programu."
  ],
  [
-  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši [DOPLNIT: např. 50 % ceny sezení]. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše jednou během programu.",
+  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši [DOPLNIT: např. 50 % ceny setkání]. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Přesun je možný po domluvě e-mailem, nejvýše jednou během programu.",
   "Zrušenie alebo presun najneskôr 24 hodín vopred je bezplatný. Pri neskoršom zrušení alebo nedostavení sa bez ospravedlnenia má poskytovateľ nárok na primeranú kompenzáciu za rezervovaný čas vo výške [DOPLNIT: napr. 50 % ceny stretnutia]. Zvyšok ceny sa vráti do 14 dní. Pri chorobe alebo z vážnych dôvodov (vrátane akútneho zhoršenia zdravotného stavu) možno stretnutie presunúť bez poplatku aj po lehote. Tým nie je dotknuté právo spotrebiteľa na odstúpenie od zmluvy. Presun je možný po dohode e-mailom, najviac raz počas programu."
  ],
  [
@@ -45,7 +45,7 @@ export default [
   "{1/} {2}Výslovne žiadam, aby poskytovateľ začal poskytovať mnou rezervovanú službu pred uplynutím 14-dňovej lehoty na odstúpenie od zmluvy. Beriem na vedomie, že ak od zmluvy odstúpim, uhradím pomernú časť ceny za už poskytnuté plnenie, a že po úplnom poskytnutí služby právo na odstúpenie zaniká.{/2}"
  ],
  [
-  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši {1}[DOPLNIT: např. 50 % ceny sezení]{/1}. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Termín zrušíte nebo změníte přímo v Reservantu nebo e-mailem na ocdmentor@gmail.com.",
+  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši {1}[DOPLNIT: např. 50 % ceny setkání]{/1}. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Termín zrušíte nebo změníte přímo v Reservantu nebo e-mailem na ocdmentor@gmail.com.",
   "Zrušenie alebo presun najneskôr 24 hodín vopred je bezplatný. Pri neskoršom zrušení alebo nedostavení sa bez ospravedlnenia má poskytovateľ nárok na primeranú kompenzáciu za rezervovaný čas vo výške {1}[DOPLNIT: napr. 50 % ceny stretnutia]{/1}. Zvyšok ceny sa vráti do 14 dní. Pri chorobe alebo z vážnych dôvodov (vrátane akútneho zhoršenia zdravotného stavu) možno stretnutie presunúť bez poplatku aj po lehote. Tým nie je dotknuté právo spotrebiteľa na odstúpenie od zmluvy. Termín zrušíte alebo zmeníte priamo v Reservante alebo e-mailom na ocdmentor@gmail.com."
  ],
  [
@@ -61,7 +61,7 @@ export default [
   "Zdravotné údaje v rezervácii a komunikácii"
  ],
  [
-  "Informace o zdravotním stavu jsou zvláštní kategorie osobních údajů (čl. 9 GDPR). Zpracováváme je jen tehdy, když nám je sami sdělíte (na sezení, v e-mailu nebo při rezervaci), a to na základě vašeho výslovného souhlasu (čl. 9 odst. 2 písm. a) GDPR). Souhlas můžete kdykoli odvolat e-mailem na {1}ocdmentor@gmail.com{/1}.",
+  "Informace o zdravotním stavu jsou zvláštní kategorie osobních údajů (čl. 9 GDPR). Zpracováváme je jen tehdy, když nám je sami sdělíte (na setkání, v e-mailu nebo při rezervaci), a to na základě vašeho výslovného souhlasu (čl. 9 odst. 2 písm. a) GDPR). Souhlas můžete kdykoli odvolat e-mailem na {1}ocdmentor@gmail.com{/1}.",
   "Informácie o zdravotnom stave sú osobitná kategória osobných údajov (čl. 9 GDPR). Spracúvame ich len vtedy, keď nám ich sami oznámite (na stretnutí, v e-maile alebo pri rezervácii), a to na základe vášho výslovného súhlasu (čl. 9 ods. 2 písm. a) GDPR). Súhlas môžete kedykoľvek odvolať e-mailom na {1}ocdmentor@gmail.com{/1}."
  ],
  [
@@ -73,12 +73,12 @@ export default [
   "Príjemcovia: rezervačný systém Reservanto s.r.o., Google (videohovory Google Meet) a WhatsApp Ireland Limited (Meta), ak spolu komunikujeme cez WhatsApp. Technické spracovanie zabezpečujú Vercel Inc. a Resend, Inc."
  ],
  [
-  "{1}Upozornění:{/1} WhatsApp ani e-mail nejsou vhodné pro přenos citlivých údajů o zdraví. Uvádějte v nich jen to, co jste ochotni sdílet, a podrobnosti si nechte na sezení.",
+  "{1}Upozornění:{/1} WhatsApp ani e-mail nejsou vhodné pro přenos citlivých údajů o zdraví. Uvádějte v nich jen to, co jste ochotni sdílet, a podrobnosti si nechte na setkání.",
   "{1}Upozornenie:{/1} WhatsApp ani e-mail nie sú vhodné na prenos citlivých údajov o zdraví. Uvádzajte v nich len to, čo ste ochotní zdieľať, a podrobnosti si nechajte na stretnutie."
  ],
  [
-  "Podmínky služeb, které poskytuje Bc. Václav Kodeš pod značkou OCD mentor. {1}Část A{/1} (individuální mentoring, rezervace přes Reservanto) i {2}Část B{/2} (Online semináře) jsou účinné od {3}[DOPLNIT: datum účinnosti]{/3}. Starší znění je {4}ke stažení níže{/4}.",
-  "Podmienky služieb, ktoré poskytuje Bc. Václav Kodeš pod značkou OCD mentor. {1}Časť A{/1} (individuálny mentoring, rezervácia cez Reservanto) aj {2}Časť B{/2} (online semináre) sú účinné od {3}[DOPLNIT: dátum účinnosti]{/3}. Staršie znenie je {4}na stiahnutie nižšie{/4}."
+  "Podmínky služeb, které poskytuje Bc. Václav Kodeš pod značkou OCD mentor. {1}Část A{/1} (individuální peer podpora, rezervace přes Reservanto) i {2}Část B{/2} (Online semináře) jsou účinné od {3}[DOPLNIT: datum účinnosti]{/3}. Starší znění je {4}ke stažení níže{/4}.",
+  "Podmienky služieb, ktoré poskytuje Bc. Václav Kodeš pod značkou OCD mentor. {1}Časť A{/1} (individuálna peer podpora, rezervácia cez Reservanto) aj {2}Časť B{/2} (online semináre) sú účinné od {3}[DOPLNIT: dátum účinnosti]{/3}. Staršie znenie je {4}na stiahnutie nižšie{/4}."
  ],
  [
   "{1}Poskytovatel:{/1} Bc. Václav Kodeš, IČ 87690772, se sídlem Strážkovice 128, 374 01 Trhové Sviny, e-mail {2}ocdmentor@gmail.com{/2}, telefon {3}[DOPLNIT: telefon]{/3}, web https://ocdmentor.cz (dále jen „poskytovatel“). Živnostenské oprávnění: {4}[DOPLNIT: předmět podnikání]{/4}, vydal {5}[DOPLNIT: živnostenský úřad]{/5}, číslo {6}[DOPLNIT: číslo živnostenského oprávnění]{/6}.",
@@ -93,12 +93,12 @@ export default [
   "Služba je určená osobám starším ako 18 rokov."
  ],
  [
-  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši {1}[DOPLNIT: např. 50 % ceny sezení]{/1}. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy.",
+  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši {1}[DOPLNIT: např. 50 % ceny setkání]{/1}. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy.",
   "Zrušenie alebo presun najneskôr 24 hodín vopred je bezplatný. Pri neskoršom zrušení alebo nedostavení sa bez ospravedlnenia má poskytovateľ nárok na primeranú kompenzáciu za rezervovaný čas vo výške {1}[DOPLNIT: napr. 50 % ceny stretnutia]{/1}. Zvyšok ceny sa vráti do 14 dní. Pri chorobe alebo z vážnych dôvodov (vrátane akútneho zhoršenia zdravotného stavu) možno stretnutie presunúť bez poplatku aj po lehote. Tým nie je dotknuté právo spotrebiteľa na odstúpenie od zmluvy."
  ],
  [
-  "Poskytovatel se zavazuje poskytnout objednanou službu s odbornou péčí odpovídající roli peer mentora, v mezích uvedených v bodě 2 těchto podmínek.",
-  "Poskytovateľ sa zaväzuje poskytnúť objednanú službu s odbornou starostlivosťou zodpovedajúcou úlohe peer mentora, v medziach uvedených v bode 2 týchto podmienok."
+  "Poskytovatel se zavazuje poskytnout objednanou službu s odbornou péčí odpovídající peer podpoře, v mezích uvedených v bodě 2 těchto podmínek.",
+  "Poskytovateľ sa zaväzuje poskytnúť objednanú službu s odbornou starostlivosťou zodpovedajúcou peer podpore, v medziach uvedených v bode 2 týchto podmienok."
  ],
  [
   "8. Mlčenlivost",
@@ -109,11 +109,11 @@ export default [
   "Poskytovateľ zachováva mlčanlivosť o všetkom, čo sa klient počas spolupráce zverí. Výnimkou sú prípady, keď mu zákon ukladá oznámenie alebo keď hrozí bezprostredné nebezpečenstvo pre život alebo zdravie klienta či inej osoby. V takom prípade je poskytovateľ oprávnený kontaktovať tiesňové služby."
  ],
  [
-  "9. Krize během sezení",
+  "9. Krize během setkání",
   "9. Kríza počas stretnutia"
  ],
  [
-  "Pokud klient během sezení uvede akutní krizi nebo myšlenky na sebepoškození, může poskytovatel sezení přerušit nebo ukončit a odkázat klienta na tísňovou linku 112, záchrannou službu 155 nebo Linku první psychické pomoci 116 123. Poskytovatel není krizovou službou ani nemůže zaručit okamžitou reakci.",
+  "Pokud klient během setkání uvede akutní krizi nebo myšlenky na sebepoškození, může poskytovatel setkání přerušit nebo ukončit a odkázat klienta na tísňovou linku 112, záchrannou službu 155 nebo Linku první psychické pomoci 116 123. Poskytovatel není krizovou službou ani nemůže zaručit okamžitou reakci.",
   "Ak klient počas stretnutia uvedie akútnu krízu alebo myšlienky na sebapoškodenie, môže poskytovateľ stretnutie prerušiť alebo ukončiť a odkázať klienta na tiesňovú linku 112, záchrannú službu 155 alebo Linku dôvery Nezábudka 0800 800 566. Poskytovateľ nie je krízovou službou ani nemôže zaručiť okamžitú reakciu."
  ],
  [
@@ -145,7 +145,7 @@ export default [
   "Bc. Václav Kodeš, IČO 87690772, so sídlom Strážkovice 128, 374 01 Trhové Sviny, e-mail {1}ocdmentor@gmail.com{/1}, telefón {2}[DOPLNIT: telefón]{/2}. Predávajúci nie je platiteľom DPH. Živnostenské oprávnenie: {3}[DOPLNIT: predmet podnikania]{/3}, vydal {4}[DOPLNIT: živnostenský úrad]{/4}, číslo {5}[DOPLNIT: číslo živnostenského oprávnenia]{/5}."
  ],
  [
-  "Služba je určena osobám starším 18 let. Na semináře se obdobně vztahují ustanovení bodů 2 (hranice služby), 8 (mlčenlivost) a 9 (krize během sezení) Části A.",
+  "Služba je určena osobám starším 18 let. Na semináře se obdobně vztahují ustanovení bodů 2 (hranice služby), 8 (mlčenlivost) a 9 (krize během setkání) Části A.",
   "Služba je určená osobám starším ako 18 rokov. Na semináre sa obdobne vzťahujú ustanovenia bodov 2 (hranice služby), 8 (mlčanlivosť) a 9 (kríza počas stretnutia) Časti A."
  ],
  [
@@ -153,7 +153,7 @@ export default [
   "Zmluva vzniká okamihom potvrdenia rezervácie v Reservante. Cena sa uhrádza bankovým prevodom s uvedeným variabilným symbolom do 3 dní od rezervácie. Po márnom uplynutí lehoty rezervácia zaniká. Po pripísaní platby pošle predávajúci odkaz na videohovor, najneskôr 24 hodín pred prvým stretnutím."
  ],
  [
-  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši {1}[DOPLNIT: např. 50 % ceny sezení]{/1}. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Setkání lze přesunout po domluvě e-mailem, u programu pěti setkání nejvýše dvakrát, u programu tří setkání nejvýše jednou.",
+  "Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši {1}[DOPLNIT: např. 50 % ceny setkání]{/1}. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy. Setkání lze přesunout po domluvě e-mailem, u programu pěti setkání nejvýše dvakrát, u programu tří setkání nejvýše jednou.",
   "Zrušenie alebo presun najneskôr 24 hodín vopred je bezplatný. Pri neskoršom zrušení alebo nedostavení sa bez ospravedlnenia má poskytovateľ nárok na primeranú kompenzáciu za rezervovaný čas vo výške {1}[DOPLNIT: napr. 50 % ceny stretnutia]{/1}. Zvyšok ceny sa vráti do 14 dní. Pri chorobe alebo z vážnych dôvodov (vrátane akútneho zhoršenia zdravotného stavu) možno stretnutie presunúť bez poplatku aj po lehote. Tým nie je dotknuté právo spotrebiteľa na odstúpenie od zmluvy. Stretnutie možno presunúť po dohode e-mailom, pri programe piatich stretnutí najviac dvakrát, pri programe troch stretnutí najviac raz."
  ],
  [

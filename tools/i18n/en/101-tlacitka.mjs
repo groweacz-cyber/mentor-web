@@ -1,11 +1,11 @@
 // Slovník: popisky tlačítek rezervace.
 export default [
  [
-  "Domluvit si úvodní 15 min online konzultaci zdarma",
-  "Book a free 15 min online consultation"
+  "Domluvit si úvodní 15 min online setkání zdarma",
+  "Book a free 15 min online meeting"
  ],
  [
-  "Rezervovat navazující konzultaci",
-  "Book a follow-up session"
+  "Rezervovat navazující setkání",
+  "Book a follow-up meeting"
  ]
 ];

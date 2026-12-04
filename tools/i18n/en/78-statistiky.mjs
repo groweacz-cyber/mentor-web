@@ -1,8 +1,8 @@
 // Slovník: řádek „statistik“ u příběhu na úvodní stránce.
 export default [
  [
-  "{1}15 min{/1}{2}úvodní konzultace zdarma, k ničemu nezavazuje{/2}",
-  "{1}15 min{/1}{2}free introductory consultation, no obligation{/2}"
+  "{1}15 min{/1}{2}úvodní setkání zdarma, k ničemu nezavazuje{/2}",
+  "{1}15 min{/1}{2}free introductory meeting, no obligation{/2}"
  ],
  [
   "{1}reálná{/1}{2}vlastní zkušenost, ne z učebnice{/2}",

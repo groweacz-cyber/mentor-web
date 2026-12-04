@@ -1,8 +1,8 @@
 // Slovník: úprava formulací (odstranění metody, dotazníku a kvízu; peer podpora jako doplněk) – sk.
 export default [
  [
-  "Pomáhám lidem s OCD jako peer mentor: sdílím, co pomohlo mně. Nic neslibuji, jdu vedle vás.",
-  "Pomáhám ľuďom s OCD ako peer mentor: zdieľam, čo pomohlo mne. Nič nesľubujem, idem popri vás."
+  "Pomáhám lidem s OCD formou peer podpory: sdílím, co pomohlo mně. Nic neslibuji, jdu vedle vás.",
+  "Pomáhám ľuďom s OCD formou peer podpory: zdieľam, čo pomohlo mne. Nič nesľubujem, idem popri vás."
  ],
  [
   "Peer podpora vedle odborné péče",
@@ -49,8 +49,8 @@ export default [
   "Odovzdávam ďalej to, čo mi samotnému pomohlo zostať pri svojom živote."
  ],
  [
-  "Pro koho je peer mentoring při OCD vhodný a kdy se obrátit na odborníka. Přečtěte si to a domluvte si konzultaci zdarma.",
-  "Pre koho je peer mentoring pri OCD vhodný a kedy sa obrátiť na odborníka. Prečítajte si to a dohodnite si konzultáciu zadarmo."
+  "Pro koho je peer podpora při OCD vhodná a kdy se obrátit na odborníka. Přečtěte si to a domluvte si setkání zdarma.",
+  "Pre koho je peer podpora pri OCD vhodná a kedy sa obrátiť na odborníka. Prečítajte si to a dohodnite si stretnutie zadarmo."
  ],
  [
   "Komu může peer podpora sedět",
@@ -109,24 +109,24 @@ export default [
   "Chcete preberať svoju situáciu individuálne? {1}Kontaktujte ma{/1}."
  ],
  [
-  "Jak probíhá peer mentoring: setkání a ceník",
-  "Ako prebieha peer mentoring: stretnutia a cenník"
+  "Jak probíhá peer podpora: setkání a ceník",
+  "Ako prebieha peer podpora: stretnutia a cenník"
  ],
  [
-  "Jak probíhá peer mentoring při OCD: úvodní konzultace zdarma, další online setkání po 50 minutách za 490 Kč. Ceník a časté dotazy. Rezervujte online.",
-  "Ako prebieha peer mentoring pri OCD: úvodná konzultácia zadarmo, ďalšie online stretnutia po 50 minútach za 490 Kč. Cenník a časté otázky. Rezervujte online."
+  "Jak probíhá peer podpora při OCD: úvodní setkání zdarma, další online setkání po 50 minutách za 490 Kč. Ceník a časté dotazy. Rezervujte online.",
+  "Ako prebieha peer podpora pri OCD: úvodné stretnutie zadarmo, ďalšie online stretnutia po 50 minútach za 490 Kč. Cenník a časté otázky. Rezervujte online."
  ],
  [
-  "Psycholog nebo psychoterapeut je odborník, který může poskytovat zdravotní péči. Peer mentor má s OCD vlastní zkušenost a je vám oporou vedle odborné péče: sdílí, co pomohlo jemu, a pomáhá vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu a neradím s léky.",
-  "Psychológ alebo psychoterapeut je odborník, ktorý môže poskytovať zdravotnú starostlivosť. Peer mentor má s OCD vlastnú skúsenosť a je vám oporou popri odbornej starostlivosti: zdieľa, čo pomohlo jemu, a pomáha vám zorientovať sa, kde hľadať odbornú starostlivosť. Neposkytujem psychoterapiu ani psychologické poradenstvo, neurčujem diagnózu a neradím s liekmi."
+  "Psycholog nebo psychoterapeut je odborník, který může poskytovat zdravotní péči. Při peer podpoře s vámi mluví člověk, který má s OCD vlastní zkušenost a je vám oporou vedle odborné péče: sdílí, co pomohlo jemu, a pomáhá vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu a neradím s léky.",
+  "Psychológ alebo psychoterapeut je odborník, ktorý môže poskytovať zdravotnú starostlivosť. Pri peer podpore s vami hovorí človek, ktorý má s OCD vlastnú skúsenosť a je vám oporou popri odbornej starostlivosti: zdieľa, čo pomohlo jemu, a pomáha vám zorientovať sa, kde hľadať odbornú starostlivosť. Neposkytujem psychoterapiu ani psychologické poradenstvo, neurčujem diagnózu a neradím s liekmi."
  ],
  [
-  "Jak sezení probíhá",
+  "Jak setkání probíhá",
   "Ako stretnutie prebieha"
  ],
  [
-  "Úvodní 20minutová konzultace je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.",
-  "Úvodná 20-minútová konzultácia je zadarmo a k ničomu nezaväzuje. Zoznámime sa a povieme si, či vám tento druh podpory dáva zmysel. Ďalšie stretnutia trvajú 50 minút a prebiehajú online. Je to rozhovor s človekom, ktorý OCD pozná z vlastnej skúsenosti: môžete hovoriť o tom, čo prežívate, zdieľam, čo pomohlo mne, a pomáham vám zorientovať sa, kde hľadať odbornú starostlivosť. Neposkytujem psychoterapiu ani psychologické poradenstvo, neurčujem diagnózu, neradím s liekmi a nezadávam úlohy. Tempo aj témy určujete vy."
+  "Úvodní 20minutové setkání je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.",
+  "Úvodná 20-minútové stretnutie je zadarmo a k ničomu nezaväzuje. Zoznámime sa a povieme si, či vám tento druh podpory dáva zmysel. Ďalšie stretnutia trvajú 50 minút a prebiehajú online. Je to rozhovor s človekom, ktorý OCD pozná z vlastnej skúsenosti: môžete hovoriť o tom, čo prežívate, zdieľam, čo pomohlo mne, a pomáham vám zorientovať sa, kde hľadať odbornú starostlivosť. Neposkytujem psychoterapiu ani psychologické poradenstvo, neurčujem diagnózu, neradím s liekmi a nezadávam úlohy. Tempo aj témy určujete vy."
  ],
  [
   "Setkání, ceník a časté dotazy",
@@ -149,8 +149,8 @@ export default [
   "Tempo určujete vy."
  ],
  [
-  "Nejjednodušší je domluvit si konzultaci, nebo mi napsat.",
-  "Najjednoduchšie je dohodnúť si konzultáciu, alebo mi napísať."
+  "Nejjednodušší je domluvit si setkání, nebo mi napsat.",
+  "Najjednoduchšie je dohodnúť si stretnutie, alebo mi napísať."
  ],
  [
   "E-mail není šifrovaná zpráva. Zdravotní podrobnosti si nechte na domluvený rozhovor.",
@@ -165,8 +165,8 @@ export default [
   "Web funguje bez cookies a bez akéhokoľvek sledovania. Pri prvej návšteve sa vás opýtame, či súhlasíte s meraním reklamy. Kým súhlas neudelíte, nenačítava sa žiadny skript spoločnosti Meta a nenastavujú sa žiadne marketingové cookies. V aplikácii a na potvrdení rezervácie sa lišta ani Meta Pixel nezobrazujú vôbec."
  ],
  [
-  "Veškeré osobní údaje získáváme přímo od vás: z vaší e-mailové zprávy, z údajů, které zadáte při rezervaci konzultace přes Reservanto, nebo z údajů, které zadáte do rezervačního formuláře semináře.",
-  "Všetky osobné údaje získavame priamo od vás: z vašej e-mailovej správy, z údajov, ktoré zadáte pri rezervácii konzultácie cez Reservanto, alebo z údajov, ktoré zadáte do rezervačného formulára seminára."
+  "Veškeré osobní údaje získáváme přímo od vás: z vaší e-mailové zprávy, z údajů, které zadáte při rezervaci setkání přes Reservanto, nebo z údajů, které zadáte do rezervačního formuláře semináře.",
+  "Všetky osobné údaje získavame priamo od vás: z vašej e-mailovej správy, z údajov, ktoré zadáte pri rezervácii stretnutia cez Reservanto, alebo z údajov, ktoré zadáte do rezervačného formulára seminára."
  ],
  [
   "U aplikace žádná: tato data u nás vůbec nejsou uložena. U e-mailové, telefonické a WhatsApp komunikace jen po dobu nutnou k vyřízení dotazu nebo k domluvené spolupráci. Dobu uchování vašich údajů v systému Reservanto určuje Reservanto podle svých podmínek. U rezervace semináře uchovávám údaje o platbě po dobu stanovenou účetními a daňovými předpisy a e-mailovou komunikaci 1 rok po skončení programu. Zápisy ani nahrávky ze setkání nepořizuji, případné krátké poznámky mažu nejpozději 30 dnů po skončení programu.",
@@ -189,32 +189,32 @@ export default [
   "Konkrétne postupy tu nenájdete zámerne. Patria do rúk odborníka, nie do návodu na internete."
  ],
  [
-  "{1}Jak probíhá peer mentoring{/1}.",
-  "{1}Ako prebieha peer mentoring{/1}."
+  "{1}Jak probíhá peer podpora{/1}.",
+  "{1}Ako prebieha peer podpora{/1}."
  ],
  [
-  "Mohu být oporou vedle odborné péče: sdílím, co mně pomáhalo zůstat u svého života. Nediagnostikuji, neslibuji vyléčení, neradím s léky a nenahrazuji odborníka. Nevíte, kde začít? Podívejte se, {1}jak peer mentoring probíhá{/1}. Úvodní konzultace je zdarma.",
-  "Môžem byť oporou popri odbornej starostlivosti: zdieľam, čo mi pomáhalo zostať pri svojom živote. Nediagnostikujem, nesľubujem vyliečenie, neradím s liekmi a nenahrádzam odborníka. Neviete, kde začať? Pozrite si, {1}ako peer mentoring prebieha{/1}. Úvodná konzultácia je zadarmo."
+  "Mohu být oporou vedle odborné péče: sdílím, co mně pomáhalo zůstat u svého života. Nediagnostikuji, neslibuji vyléčení, neradím s léky a nenahrazuji odborníka. Nevíte, kde začít? Podívejte se, {1}jak peer podpora probíhá{/1}. Úvodní setkání je zdarma.",
+  "Môžem byť oporou popri odbornej starostlivosti: zdieľam, čo mi pomáhalo zostať pri svojom živote. Nediagnostikujem, nesľubujem vyliečenie, neradím s liekmi a nenahrádzam odborníka. Neviete, kde začať? Pozrite si, {1}ako peer podpora prebieha{/1}. Úvodné stretnutie je zadarmo."
  ],
  [
-  "Konzultace",
-  "Konzultácia"
+  "Setkání",
+  "Stretnutie"
  ],
  [
-  "Chcete si o tom promluvit s někým, kdo OCD zná z vlastní zkušenosti? Ozvěte se na úvodní konzultaci zdarma.",
-  "Chcete sa o tom porozprávať s niekým, kto OCD pozná z vlastnej skúsenosti? Ozvite sa na úvodnú konzultáciu zadarmo."
+  "Chcete si o tom promluvit s někým, kdo OCD zná z vlastní zkušenosti? Ozvěte se na úvodní setkání zdarma.",
+  "Chcete sa o tom porozprávať s niekým, kto OCD pozná z vlastnej skúsenosti? Ozvite sa na úvodné stretnutie zadarmo."
  ],
  [
-  "{1}Kolik času mi bere OCD?{/1}{2}Rezervovat úvodní konzultaci zdarma{/2}",
-  "{1}Koľko času mi berie OCD?{/1}{2}Rezervovať úvodnú konzultáciu zadarmo{/2}"
+  "{1}Kolik času mi bere OCD?{/1}{2}Rezervovat úvodní setkání zdarma{/2}",
+  "{1}Koľko času mi berie OCD?{/1}{2}Rezervovať úvodné stretnutie zadarmo{/2}"
  ],
  [
   "Není to návod, jak OCD řešit doma. Odbornou péči vede odborník, ne partner, rodič nebo kamarád. Role blízkého je podporovat, ne vést odbornou péči.",
   "Nie je to návod, ako OCD riešiť doma. Odbornú starostlivosť vedie odborník, nie partner, rodič alebo kamarát. Úlohou blízkeho je podporovať, nie viesť odbornú starostlivosť."
  ],
  [
-  "Slovníček pojmů kolem OCD: obsese, kompulze, ujišťování, neutralizace, peer mentor a další pojmy, jednoduše a srozumitelně vysvětlené.",
-  "Slovníček pojmov okolo OCD: obsesie, kompulzie, uisťovanie, neutralizácia, peer mentor a ďalšie pojmy, jednoducho a zrozumiteľne vysvetlené."
+  "Slovníček pojmů kolem OCD: obsese, kompulze, ujišťování, neutralizace, peer podpora a další pojmy, jednoduše a srozumitelně vysvětlené.",
+  "Slovníček pojmov okolo OCD: obsesie, kompulzie, uisťovanie, neutralizácia, peer podpora a ďalšie pojmy, jednoducho a zrozumiteľne vysvetlené."
  ],
  [
   "Důvěra, že když přijde obtíž, budu hledat způsob, jak ji řešit, a mohu požádat o pomoc. Nejde o záruku, že zvládnu cokoli. Buduje se zvládnutými situacemi, ne afirmacemi.",

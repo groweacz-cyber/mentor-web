@@ -31,10 +31,9 @@
       "def": "Obsedantně-kompulzivní porucha: stav, při kterém se opakují obsese a kompulze, zabírají čas a omezují život. Diagnózu může stanovit jen odborník, tento web ji nestanovuje."
     },
     {
-      "id": "peer-mentor",
-      "pojem": "Peer mentor",
-      "auto": "\\bpeer mentor\\w*",
-      "def": "Člověk s vlastní zkušeností s podobnými obtížemi, který druhé provází a podporuje vedle odborné péče. Nediagnostikuje, nevede psychoterapii a nepředepisuje léky."
+      "id": "peer-podpora",
+      "pojem": "Peer podpora",
+      "def": "Podpora od člověka s vlastní zkušeností s podobnými obtížemi, která se nabízí vedle odborné péče. Nejde o terapii ani zdravotní službu: nediagnostikuje se, nevede se psychoterapie a nepředepisují se léky."
     },
     {
       "id": "pure-o",

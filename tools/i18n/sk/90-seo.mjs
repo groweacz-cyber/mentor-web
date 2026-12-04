@@ -5,8 +5,8 @@ export default [
   "OCD a vtieravé myšlienky: podpora online"
  ],
  [
-  "Vtíravé myšlenky, nutkání, kontrolování? Online podpora při OCD od peer mentora s vlastní zkušeností. Úvodní konzultace 15 minut je zdarma.",
-  "Vtieravé myšlienky, nutkanie, kontrolovanie? Online podpora pri OCD od peer mentora s vlastnou skúsenosťou. 15-minútová úvodná konzultácia je zadarmo."
+  "Vtíravé myšlenky, nutkání, kontrolování? Online podpora při OCD od člověka s vlastní zkušeností. Úvodní setkání 15 minut je zdarma.",
+  "Vtieravé myšlienky, nutkanie, kontrolovanie? Online podpora pri OCD od človeka s vlastnou skúsenosťou. 15-minútové úvodné stretnutie je zadarmo."
  ],
  [
   "Co je OCD?",
@@ -25,20 +25,20 @@ export default [
   "Začať môžete u praktického lekára, psychiatra alebo psychológa so skúsenosťou s OCD. Peer podpora je doplnok: môžete sa rozprávať s niekým, kto to pozná z vlastnej skúsenosti."
  ],
  [
-  "Co je peer mentoring? Je to terapie?",
-  "Čo je peer mentoring? Je to terapia?"
+  "Co je peer podpora? Je to terapie?",
+  "Čo je peer podpora? Je to terapia?"
  ],
  [
-  "Peer mentoring je podpora od člověka s vlastní zkušeností. Není to terapie ani zdravotní služba: nestanovuje diagnózu a neradí s léky. Doplňuje odbornou péči a nenahrazuje ji.",
-  "Peer mentoring je podpora od človeka s vlastnou skúsenosťou. Nie je to terapia ani zdravotná služba: neurčuje diagnózu a neradí s liekmi. Dopĺňa odbornú starostlivosť a nenahrádza ju."
+  "Peer podpora je podpora od člověka s vlastní zkušeností. Není to terapie ani zdravotní služba: nestanovuje diagnózu a neradí s léky. Doplňuje odbornou péči a nenahrazuje ji.",
+  "Peer podpora je podpora od človeka s vlastnou skúsenosťou. Nie je to terapia ani zdravotná služba: neurčuje diagnózu a neradí s liekmi. Dopĺňa odbornú starostlivosť a nenahrádza ju."
  ],
  [
   "Jak probíhá první setkání a kolik to stojí?",
   "Ako prebieha prvé stretnutie a koľko to stojí?"
  ],
  [
-  "Úvodní konzultace trvá 15 minut, je online a zdarma a k ničemu nezavazuje. Další setkání trvá 50 minut a stojí 890 Kč, balíček dvou setkání 1 600 Kč.",
-  "Úvodná konzultácia trvá 15 minút, je online a zadarmo a k ničomu nezaväzuje. Ďalšie stretnutie trvá 50 minút a stojí 890 Kč, balíček dvoch stretnutí 1 600 Kč."
+  "Úvodní setkání trvá 15 minut, je online a zdarma a k ničemu nezavazuje. Další setkání trvá 50 minut a stojí 890 Kč, balíček dvou setkání 1 600 Kč.",
+  "Úvodné stretnutie trvá 15 minút, je online a zadarmo a k ničomu nezaväzuje. Ďalšie stretnutie trvá 50 minút a stojí 890 Kč, balíček dvoch stretnutí 1 600 Kč."
  ],
  [
   "Žiju s někým, kdo má OCD. Je tu něco i pro mě?",

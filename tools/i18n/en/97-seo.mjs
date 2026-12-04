@@ -37,12 +37,12 @@ export default [
   "Would you like to talk about it?"
  ],
  [
-  "OCD znám z vlastní zkušenosti. Úvodní 15minutová konzultace je online, zdarma a k ničemu nezavazuje. Peer podpora doplňuje odbornou péči a nenahrazuje ji.",
-  "I know OCD from my own experience. The initial 15-minute consultation is online, free and without any commitment. Peer support complements professional care and does not replace it."
+  "OCD znám z vlastní zkušenosti. Úvodní 15minutové setkání je online, zdarma a k ničemu nezavazuje. Peer podpora doplňuje odbornou péči a nenahrazuje ji.",
+  "I know OCD from my own experience. The initial 15-minute meeting is online, free and without any commitment. Peer support complements professional care and does not replace it."
  ],
  [
-  "{1}Rezervovat úvodní konzultaci zdarma{/1} {2}Napsat zprávu{/2}",
-  "{1}Book a free initial consultation{/1} {2}Send a message{/2}"
+  "{1}Rezervovat úvodní setkání zdarma{/1} {2}Napsat zprávu{/2}",
+  "{1}Book a free initial meeting{/1} {2}Send a message{/2}"
  ],
  [
   "Články o OCD: příznaky, pomoc, nutkání",
@@ -189,8 +189,8 @@ export default [
   "Peer support from someone with experience"
  ],
  [
-  "Peer mentor neposkytuje terapii, nestanovuje diagnózu a neradí s léky. Můžeš s ním ale mluvit o tom, jaké to je, a nebýt na to sám. Nabízím ji online a úvodní 15minutová konzultace je zdarma. Podívej se, {1}jak to probíhá{/1} a {2}pro koho se hodí{/2}.",
-  "A peer mentor does not provide therapy, make diagnoses or advise on medication. You can, however, talk with them about what it is like and not be alone with it. I offer this online and the initial 15-minute consultation is free. See {1}how it works{/1} and {2}who it is for{/2}."
+  "Peer podpora neposkytuje terapii, nestanovuje diagnózu a neradí s léky. Můžeš v ní ale mluvit o tom, jaké to je, a nebýt na to sám. Nabízím ji online a úvodní 15minutové setkání je zdarma. Podívej se, {1}jak to probíhá{/1} a {2}pro koho se hodí{/2}.",
+  "Peer support does not provide therapy, make diagnoses or advise on medication. You can, however, talk there about what it is like and not be alone with it. I offer this online and the initial 15-minute meeting is free. See {1}how it works{/1} and {2}who it is for{/2}."
  ],
  [
   "Když pomoc hledáš pro blízkého",
@@ -337,8 +337,8 @@ export default [
   "What role peer support plays"
  ],
  [
-  "Peer mentor není lékař ani terapeut a neléčí. Může ale být oporou: mluvíš s někým, kdo ví, jaké to je, a nemusíš všechno vysvětlovat od začátku. Doplňuje odbornou péči, nenahrazuje ji. Takovou podporu nabízím online, podívej se, {1}jak probíhá{/1}.",
-  "A peer mentor is not a doctor or a therapist and does not treat. They can, however, be a support: you talk with someone who knows what it is like, and you do not have to explain everything from the beginning. It complements professional care and does not replace it. I offer this kind of support online; see {1}how it works{/1}."
+  "Peer podpora není lékařská ani terapeutická služba a neléčí. Může ale být oporou: mluvíš s někým, kdo ví, jaké to je, a nemusíš všechno vysvětlovat od začátku. Doplňuje odbornou péči, nenahrazuje ji. Takovou podporu nabízím online, podívej se, {1}jak probíhá{/1}.",
+  "Peer support is not a medical or therapeutic service and does not treat. It can, however, be a support: you talk with someone who knows what it is like, and you do not have to explain everything from the beginning. It complements professional care and does not replace it. I offer this kind of support online; see {1}how it works{/1}."
  ],
  [
   "Časté otázky o léčbě OCD",

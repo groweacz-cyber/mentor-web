@@ -1,8 +1,8 @@
 // Slovník: odborný konzultant.
 export default [
  [
-  "Odborný konzultant pro peer mentoring: {1}doc. MUDr. Bohuslav Hanuš{/1}, psychiatr. {2}Více o konzultantovi{/2}",
-  "Odborný konzultant pre peer mentoring: {1}doc. MUDr. Bohuslav Hanuš{/1}, psychiater. {2}Viac o konzultantovi{/2}"
+  "Odborný konzultant pro peer podporu: {1}doc. MUDr. Bohuslav Hanuš{/1}, psychiatr. {2}Více o konzultantovi{/2}",
+  "Odborný konzultant pre peer podporu: {1}doc. MUDr. Bohuslav Hanuš{/1}, psychiater. {2}Viac o konzultantovi{/2}"
  ],
  [
   "Odborný konzultant",
@@ -17,11 +17,11 @@ export default [
   "{1}doc. MUDr. Bohuslav Hanuš{/1}"
  ],
  [
-  "Psychiatr · odborný konzultant pro peer mentoring",
-  "Psychiater · odborný konzultant pre peer mentoring"
+  "Psychiatr · odborný konzultant pro peer podporu",
+  "Psychiater · odborný konzultant pre peer podporu"
  ],
  [
-  "Při své práci peer mentora se obracím na odborného konzultanta.",
-  "Pri svojej práci peer mentora sa obraciam na odborného konzultanta."
+  "Při poskytování peer podpory se obracím na odborného konzultanta.",
+  "Pri poskytovaní peer podpory sa obraciam na odborného konzultanta."
  ]
 ];

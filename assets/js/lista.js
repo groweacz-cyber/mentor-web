@@ -1,4 +1,4 @@
-// Plovoucí lišta „Konzultace zdarma“ na mobilu. Jde zavřít, nezakrývá obsah (stránka dostane odsazení)
+// Plovoucí lišta „Úvodní setkání zdarma“ na mobilu. Jde zavřít, nezakrývá obsah (stránka dostane odsazení)
 // a skrývá se při rezervaci. Zavření se pamatuje jen po dobu návštěvy (sessionStorage, nic citlivého).
 (function () {
   'use strict';

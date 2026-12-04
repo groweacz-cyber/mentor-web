@@ -1,23 +1,23 @@
 // Slovník: zvláštní tlačítko bezplatné konzultace.
 export default [
  [
-  "Domluvit si konzultaci zdarma",
-  "Book a free consultation"
+  "Domluvit si setkání zdarma",
+  "Book a free introductory meeting"
  ],
  [
-  "Rezervací bezplatné konzultace berete na vědomí {1}obchodní podmínky{/1} a {2}zásady ochrany osobních údajů{/2}.",
-  "By booking the free consultation you acknowledge the {1}terms and conditions{/1} and the {2}privacy policy{/2}."
+  "Rezervací bezplatného setkání berete na vědomí {1}obchodní podmínky{/1} a {2}zásady ochrany osobních údajů{/2}.",
+  "By booking the free introductory meeting you acknowledge the {1}terms and conditions{/1} and the {2}privacy policy{/2}."
  ],
  [
-  "{1}Úvodní 15minutová konzultace je zdarma, nic neplatíte.{/1}",
-  "{1}The initial 15-minute consultation is free; you pay nothing.{/1}"
+  "{1}Úvodní 15minutové setkání je zdarma, nic neplatíte.{/1}",
+  "{1}The initial 15-minute meeting is free; you pay nothing.{/1}"
  ],
  [
-  "Objednat sezení",
-  "Book a session"
+  "Objednat setkání",
+  "Book a meeting"
  ],
  [
-  "Objednat placené sezení",
-  "Book a paid session"
+  "Objednat placené setkání",
+  "Book a paid meeting"
  ]
 ];

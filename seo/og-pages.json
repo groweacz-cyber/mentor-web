@@ -1,42 +1,42 @@
 [
   {
     "slug": "index",
-    "text": "Peer mentoring při OCD",
+    "text": "Peer podpora při OCD",
     "sub": "Jednat i ve chvíli, kdy se bojíte.",
     "art": "/assets/img/uvod-poster.webp",
     "portrait": false
   },
   {
     "slug": "en",
-    "text": "Peer mentoring for OCD",
+    "text": "Peer support for OCD",
     "sub": "Act even when you are afraid.",
     "art": "/assets/img/uvod-poster.webp",
     "portrait": false
   },
   {
     "slug": "sk",
-    "text": "Peer mentoring pri OCD",
+    "text": "Peer podpora pri OCD",
     "sub": "Konať aj vtedy, keď sa bojíte.",
     "art": "/assets/img/uvod-poster.webp",
     "portrait": false
   },
   {
     "slug": "pro-koho",
-    "text": "Pro koho je peer mentoring při OCD",
+    "text": "Pro koho je peer podpora při OCD",
     "sub": "",
     "art": "",
     "portrait": false
   },
   {
     "slug": "en-who-its-for",
-    "text": "Who peer mentoring for OCD is for",
+    "text": "Who peer support for OCD is for",
     "sub": "",
     "art": "",
     "portrait": false
   },
   {
     "slug": "sk-pre-koho",
-    "text": "Pre koho je peer mentoring pri OCD",
+    "text": "Pre koho je peer podpora pri OCD",
     "sub": "",
     "art": "",
     "portrait": false
@@ -169,42 +169,42 @@
   },
   {
     "slug": "jak-to-probiha",
-    "text": "Jak probíhá peer mentoring",
+    "text": "Jak probíhá peer podpora",
     "sub": "Setkání, ceník a časté dotazy",
     "art": "",
     "portrait": false
   },
   {
     "slug": "en-how-it-works",
-    "text": "How peer mentoring works",
+    "text": "How peer support works",
     "sub": "Meetings, prices and frequently asked questions",
     "art": "",
     "portrait": false
   },
   {
     "slug": "sk-ako-to-prebieha",
-    "text": "Ako prebieha peer mentoring",
+    "text": "Ako prebieha peer podpora",
     "sub": "Stretnutia, cenník a časté otázky",
     "art": "",
     "portrait": false
   },
   {
     "slug": "o-mne",
-    "text": "O mně: peer mentor s vlastní zkušeností s OCD",
+    "text": "O mně: člověk s vlastní zkušeností s OCD",
     "sub": "",
     "art": "/assets/img/o-mne-vaclav.webp",
     "portrait": false
   },
   {
     "slug": "en-about",
-    "text": "About me: a peer mentor with personal experience of OCD",
+    "text": "About me: a person with personal experience of OCD",
     "sub": "",
     "art": "/assets/img/o-mne-vaclav.webp",
     "portrait": false
   },
   {
     "slug": "sk-o-mne",
-    "text": "O mne: peer mentor s vlastnou skúsenosťou s OCD",
+    "text": "O mne: človek s vlastnou skúsenosťou s OCD",
     "sub": "",
     "art": "/assets/img/o-mne-vaclav.webp",
     "portrait": false
@@ -400,21 +400,21 @@
   },
   {
     "slug": "kontakt",
-    "text": "Kontakt a rezervace konzultace",
+    "text": "Kontakt a rezervace setkání",
     "sub": "",
     "art": "",
     "portrait": false
   },
   {
     "slug": "en-contact",
-    "text": "Contact and booking a consultation",
+    "text": "Contact and booking a meeting",
     "sub": "",
     "art": "",
     "portrait": false
   },
   {
     "slug": "sk-kontakt",
-    "text": "Kontakt a rezervácia konzultácie",
+    "text": "Kontakt a rezervácia stretnutia",
     "sub": "",
     "art": "",
     "portrait": false
@@ -968,21 +968,21 @@
   {
     "slug": "pro-terapeuty",
     "text": "Pro terapeuty a odborníky",
-    "sub": "Peer mentoring jako doplněk odborné péče",
+    "sub": "Peer podpora jako doplněk odborné péče",
     "art": "",
     "portrait": false
   },
   {
     "slug": "en-for-professionals",
     "text": "For therapists and professionals",
-    "sub": "Peer mentoring as a complement to professional care",
+    "sub": "Peer support as a complement to professional care",
     "art": "",
     "portrait": false
   },
   {
     "slug": "sk-pre-terapeutov",
     "text": "Pre terapeutov a odborníkov",
-    "sub": "Peer mentoring ako doplnok odbornej starostlivosti",
+    "sub": "Peer podpora ako doplnok odbornej starostlivosti",
     "art": "",
     "portrait": false
   },

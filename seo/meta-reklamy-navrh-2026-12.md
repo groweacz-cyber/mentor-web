@@ -38,7 +38,7 @@ Texty z Knihovny reklam: „Trápí vás OCD (obsedantně-kompulzivní porucha)?
 
 **A. Měření rezervace (největší páka, rozhodnutí majitele a právníka).** Událost typu Lead při kliknutí na Rezervovat (bez údajů o zdraví, jen se souhlasem v liště cookies). Pak lze vést kampaň s cílem „Konverze“ a Meta se naučí hledat lidi, co se k rezervaci opravdu dostanou. Riziko: celý web je o OCD, pravidla Mety pro zdravotní údaje v Pixelu jsou přísná. Do rozhodnutí zůstává jen PageView.
 
-**B. Bez nových materiálů (do dne):** v Messengeru nastavit uvítací zprávu a 3 rychlé otázky („Jak probíhá úvodní konzultace?“, „Kolik to stojí?“, „Jsem to já?“), automatickou odpověď mimo pracovní dobu. Zlepší využití Messenger kampaně, nic na reklamách se nemění. (Nastavení stránky, potřebuji tvoje svolení.)
+**B. Bez nových materiálů (do dne):** v Messengeru nastavit uvítací zprávu a 3 rychlé otázky („Jak probíhá úvodní setkání?“, „Kolik to stojí?“, „Jsem to já?“), automatickou odpověď mimo pracovní dobu. Zlepší využití Messenger kampaně, nic na reklamách se nemění. (Nastavení stránky, potřebuji tvoje svolení.)
 
 **C. Kampaň „Zprávy – varianty“ (nová, 50–95 Kč/den):** stejný cíl jako Messenger, ale 3–4 nové kreativy od tebe (videa 9:16, obrázky 4:5). Testuje se, který úvod láká nejlíp. Samostatná kampaň = nezasahuje do současné. Při stejném (širokém) publiku se kampaně potkávají ve stejné aukci a dosah se mezi ně rozdělí, proto výsledky číst zvlášť a zapínat až po domluvě.
 
@@ -46,21 +46,21 @@ Texty z Knihovny reklam: „Trápí vás OCD (obsedantně-kompulzivní porucha)?
 
 **E. Reference jako karusel (nové publikum teplých lidí):** 3 karty se skutečnými doslovnými úryvky ze stránky (Pavel K., František Ch., anonymní klientka, jen se souhlasem autorů), čtvrtá karta „Jak to probíhá“. Odkaz /#reference a /jak-to-probiha#cenik. Žádné hvězdičky ani slib výsledku.
 
-**F. Pro blízké (nová skupina):** reklama pro partnery a rodiče lidí s OCD → /pro-blizke (nebo konzultace zdarma). Odlišné publikum než současné, nepřekrývá se. Znění bez oslovení „máte blízkého s OCD?“ (osobní vlastnosti), spíš „Jak podpořit blízkého, aniž byste nechtěně přiživili OCD“.
+**F. Pro blízké (nová skupina):** reklama pro partnery a rodiče lidí s OCD → /pro-blizke (nebo úvodní setkání zdarma). Odlišné publikum než současné, nepřekrývá se. Znění bez oslovení „máte blízkého s OCD?“ (osobní vlastnosti), spíš „Jak podpořit blízkého, aniž byste nechtěně přiživili OCD“.
 
 **G. Anglická kampaň (UK/IE):** zrcadlo Google EN: video s anglickými titulky a anglický text → /en, cíl Návštěvnost nebo Messenger, 65 Kč/den, volné termíny v anglické službě v Reservantu (viz seo/google-ads-en-eu-navrh.md).
 
-**H. Znovu oslovit zájemce (až po rozhodnutí A):** lidé, co zhlédli ≥50 % videa nebo se zapojili na stránce, 30 dní, 30–50 Kč/den, jediný text „Volné termíny tento týden, úvodní konzultace zdarma“. Meta u zdravotního tématu omezuje publika; ověřit před spuštěním.
+**H. Znovu oslovit zájemce (až po rozhodnutí A):** lidé, co zhlédli ≥50 % videa nebo se zapojili na stránce, 30 dní, 30–50 Kč/den, jediný text „Volné termíny tento týden, úvodní setkání zdarma“. Meta u zdravotního tématu omezuje publika; ověřit před spuštěním.
 
 ## 4. Neutrální vzorové texty (k odsouhlasení, neodeslat)
 
-- „Vtíravé myšlenky, rituály, ujišťování. Promluvte si s mentorem, který OCD zná z vlastní zkušenosti. Úvodní 15minutová konzultace je zdarma a k ničemu vás nezavazuje. Není to terapie ani zdravotní služba.“
+- „Vtíravé myšlenky, rituály, ujišťování. Promluvte si s člověkem, který OCD zná z vlastní zkušenosti. Úvodní 15minutové setkání je zdarma a k ničemu vás nezavazuje. Není to terapie ani zdravotní služba.“
 - „Nemusíte v tom zůstat sami. 1:1 online rozhovor, kameru zapínat nemusíte a obsah myšlenek sdílet nemusíte.“
 - „Kolik času vám dnes OCD bere? Spočítejte si to za minutu, nic se neukládá. Není to test ani diagnóza.“
 
 ## 5. Co od tebe potřebuji (materiály)
 
-- 3–4 videa 9:16, 15–30 s, s titulky (téma: „jak probíhá úvodní konzultace“, „mýty: vtíravá myšlenka nejsi ty“, příběh mentora jen pokud chceš a je to tvoje rozhodnutí, krátká ukázka rozhovoru zezadu).
+- 3–4 videa 9:16, 15–30 s, s titulky (téma: „jak probíhá úvodní setkání“, „mýty: vtíravá myšlenka nejsi ty“, příběh autora jen pokud chceš a je to tvoje rozhodnutí, krátká ukázka rozhovoru zezadu).
 - 4–6 obrázků 4:5 a 1:1 (klidné, bez textu přes obrázek; text dodám já) + totéž 9:16.
 - Pro karusel 4 karty čtvercové.
 - Pro angličtinu stejná videa s anglickými titulky nebo čisté video (titulky doplním).
@@ -69,3 +69,5 @@ Texty z Knihovny reklam: „Trápí vás OCD (obsedantně-kompulzivní porucha)?
 ## 6. Pravidla pro všechny nové reklamy
 
 Žádné „terapie/léčba/diagnostika“ jako nabídka, žádné sliby úlevy ani výsledku, jen dospělí 18+, žádné vymyšlené reference, vypnutá AI vylepšení obrázku a textu. Nové reklamy vždy v nové kampani, před spuštěním odsouhlasené s majitelem. Spuštění a rozpočet rozhoduje majitel.
+
+**Poznámka k terminologii (2026-12-04):** web i nové reklamy používají místo „mentor“, „konzultace“ a „sezení“ slova „peer podpora“ a „setkání“ (Úvodní setkání zdarma). Již běžící reklamy a názvy služeb v Reservantu mají staré znění, dokud je majitel nepřepíše.

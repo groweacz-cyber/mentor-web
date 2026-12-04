@@ -37,12 +37,12 @@ export default [
   "Chcete sa o tom porozprávať?"
  ],
  [
-  "OCD znám z vlastní zkušenosti. Úvodní 15minutová konzultace je online, zdarma a k ničemu nezavazuje. Peer podpora doplňuje odbornou péči a nenahrazuje ji.",
-  "OCD poznám z vlastnej skúsenosti. Úvodná 15-minútová konzultácia je online, zadarmo a k ničomu nezaväzuje. Peer podpora dopĺňa odbornú starostlivosť a nenahrádza ju."
+  "OCD znám z vlastní zkušenosti. Úvodní 15minutové setkání je online, zdarma a k ničemu nezavazuje. Peer podpora doplňuje odbornou péči a nenahrazuje ji.",
+  "OCD poznám z vlastnej skúsenosti. Úvodné 15-minútové stretnutie je online, zadarmo a k ničomu nezaväzuje. Peer podpora dopĺňa odbornú starostlivosť a nenahrádza ju."
  ],
  [
-  "{1}Rezervovat úvodní konzultaci zdarma{/1} {2}Napsat zprávu{/2}",
-  "{1}Rezervovať úvodnú konzultáciu zadarmo{/1} {2}Napísať správu{/2}"
+  "{1}Rezervovat úvodní setkání zdarma{/1} {2}Napsat zprávu{/2}",
+  "{1}Rezervovať úvodné stretnutie zadarmo{/1} {2}Napísať správu{/2}"
  ],
  [
   "Články o OCD: příznaky, pomoc, nutkání",
@@ -189,8 +189,8 @@ export default [
   "Peer podpora od človeka so skúsenosťou"
  ],
  [
-  "Peer mentor neposkytuje terapii, nestanovuje diagnózu a neradí s léky. Můžeš s ním ale mluvit o tom, jaké to je, a nebýt na to sám. Nabízím ji online a úvodní 15minutová konzultace je zdarma. Podívej se, {1}jak to probíhá{/1} a {2}pro koho se hodí{/2}.",
-  "Peer mentor neposkytuje terapiu, nestanovuje diagnózu a neradí s liekmi. Môžeš sa s ním však porozprávať o tom, aké to je, a nebyť na to sám. Ponúkam ju online a úvodná 15-minútová konzultácia je zadarmo. Pozri sa, {1}ako to prebieha{/1} a {2}pre koho sa hodí{/2}."
+  "Peer podpora neposkytuje terapii, nestanovuje diagnózu a neradí s léky. Můžeš v ní ale mluvit o tom, jaké to je, a nebýt na to sám. Nabízím ji online a úvodní 15minutové setkání je zdarma. Podívej se, {1}jak to probíhá{/1} a {2}pro koho se hodí{/2}.",
+  "Peer podpora neposkytuje terapiu, nestanovuje diagnózu a neradí s liekmi. Môžeš sa v nej však porozprávať o tom, aké to je, a nebyť na to sám. Ponúkam ju online a úvodné 15-minútové stretnutie je zadarmo. Pozri sa, {1}ako to prebieha{/1} a {2}pre koho sa hodí{/2}."
  ],
  [
   "Když pomoc hledáš pro blízkého",
@@ -337,8 +337,8 @@ export default [
   "Akú úlohu má peer podpora"
  ],
  [
-  "Peer mentor není lékař ani terapeut a neléčí. Může ale být oporou: mluvíš s někým, kdo ví, jaké to je, a nemusíš všechno vysvětlovat od začátku. Doplňuje odbornou péči, nenahrazuje ji. Takovou podporu nabízím online, podívej se, {1}jak probíhá{/1}.",
-  "Peer mentor nie je lekár ani terapeut a nelieči. Môže však byť oporou: hovoríš s niekým, kto vie, aké to je, a nemusíš všetko vysvetľovať od začiatku. Dopĺňa odbornú starostlivosť, nenahrádza ju. Takú podporu ponúkam online, pozri sa, {1}ako prebieha{/1}."
+  "Peer podpora není lékařská ani terapeutická služba a neléčí. Může ale být oporou: mluvíš s někým, kdo ví, jaké to je, a nemusíš všechno vysvětlovat od začátku. Doplňuje odbornou péči, nenahrazuje ji. Takovou podporu nabízím online, podívej se, {1}jak probíhá{/1}.",
+  "Peer podpora nie je lekárska ani terapeutická služba a nelieči. Môže však byť oporou: hovoríš s niekým, kto vie, aké to je, a nemusíš všetko vysvetľovať od začiatku. Dopĺňa odbornú starostlivosť, nenahrádza ju. Takú podporu ponúkam online, pozri sa, {1}ako prebieha{/1}."
  ],
  [
   "Časté otázky o léčbě OCD",

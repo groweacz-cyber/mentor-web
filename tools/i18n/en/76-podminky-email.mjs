@@ -5,8 +5,8 @@ export default [
   "{1}E-mail and WhatsApp are not suitable for sensitive data.{/1} E-mail is not an encrypted message. Leave health details for the arranged conversation."
  ],
  [
-  "{1}Upozornění:{/1} e-mail ani WhatsApp nejsou vhodné pro přenos citlivých údajů o zdraví. Uvádějte v nich jen to, co jste ochotni sdílet, a podrobnosti si nechte na sezení.",
-  "{1}Please note:{/1} e-mail and WhatsApp are not suitable for transmitting sensitive health data. Include only what you are willing to share, and leave the details for the session."
+  "{1}Upozornění:{/1} e-mail ani WhatsApp nejsou vhodné pro přenos citlivých údajů o zdraví. Uvádějte v nich jen to, co jste ochotni sdílet, a podrobnosti si nechte na setkání.",
+  "{1}Please note:{/1} e-mail and WhatsApp are not suitable for transmitting sensitive health data. Include only what you are willing to share, and leave the details for the meeting."
  ],
  [
   "Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem. Cena se hradí bankovním převodem s uvedeným variabilním symbolem do 3 dnů od rezervace. Po marném uplynutí lhůty rezervace zaniká. Po připsání platby zašle prodejce odkaz na videohovor, nejpozději 24 hodin před prvním setkáním.",

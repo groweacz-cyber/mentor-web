@@ -10,7 +10,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const nacti = (p) => readFileSync(join(ROOT, p), 'utf8');
 const plain = (p) => nacti(p).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<\/?span[^>]*>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
-const STORNO = 'Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny sezení. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy.';
+const STORNO = 'Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy.';
 
 test('souhlasy před rezervací: dvě samostatná nepředzaškrtnutá políčka, tlačítko neaktivní, skript vyžaduje obě a nic neukládá', () => {
   for (const p of ['index.html', 'jak-to-probiha/index.html', 'en/index.html', 'sk/index.html']) {
@@ -41,7 +41,7 @@ test('storno: jednotné znění v FAQ, semináři a v obchodních podmínkách A
 
 test('obchodní podmínky: mlčenlivost, krize, 18+, IČO, telefon, účinnost 23. 11. 2026, historie; bez zástupných textů', () => {
   const t = plain('obchodni-podminky/index.html');
-  for (const x of ['Poskytovatel zachovává mlčenlivost o všem, co se klient během spolupráce svěří.', 'Pokud klient během sezení uvede akutní krizi nebo myšlenky na sebepoškození', 'Služba je určena osobám starším 18 let.', 'IČ 87690772', 'telefon +420 720 385 282', 'Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem.', 'Historie verzí', 'v mezích uvedených v bodě 2 těchto podmínek']) assert.ok(t.includes(x), x);
+  for (const x of ['Poskytovatel zachovává mlčenlivost o všem, co se klient během spolupráce svěří.', 'Pokud klient během setkání uvede akutní krizi nebo myšlenky na sebepoškození', 'Služba je určena osobám starším 18 let.', 'IČ 87690772', 'telefon +420 720 385 282', 'Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem.', 'Historie verzí', 'v mezích uvedených v bodě 2 těchto podmínek']) assert.ok(t.includes(x), x);
   assert.ok(!t.includes('v mezích popsaných na stránce'));
   assert.ok(nacti('obchodni-podminky/index.html').includes('/assets/vop/obchodni-podminky-2026-11-09.html'));
   assert.ok(existsSync(join(ROOT, 'assets/vop/obchodni-podminky-2026-11-09.html')));
@@ -110,14 +110,14 @@ test('upozornění, že e-mail a WhatsApp nejsou vhodné pro citlivé údaje, je
   assert.match(nacti('ochrana-osobnich-udaju/index.html'), /class="callout-inline"><strong>Upozornění:<\/strong> e-mail, WhatsApp ani Messenger nejsou vhodné/);
 });
 
-test('bezplatná konzultace má vlastní tlačítko omezené jen na ni a bez okna se souhlasy; placená sezení souhlasy mají', () => {
+test('bezplatná setkání má vlastní tlačítko omezené jen na ni a bez okna se souhlasy; placená setkání souhlasy mají', () => {
   const widgety = (p) => [...readFileSync(join(ROOT, p), 'utf8').matchAll(/<div class="reservanto-widget[^"]*"[^>]*>/g)].map((m) => m[0]);
   for (const p of ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'pro-blizke/index.html', 'seminare/index.html', 'en/index.html', 'sk/index.html']) {
     for (const w of widgety(p)) {
-      // zdarma ⇔ omezení na bezplatnou službu: bez omezení by šlo bez souhlasů objednat i placené sezení
+      // zdarma ⇔ omezení na bezplatnou službu: bez omezení by šlo bez souhlasů objednat i placené setkání
       assert.equal(w.includes('rsv-zdarma'), w.includes(`data-allowedserviceids="${p.startsWith('en/') ? '123148' : '121756'}"`), `${p}: ${w.slice(0, 80)}`);
     }
-    assert.ok(widgety(p).some((w) => w.includes('rsv-zdarma')), `${p}: tlačítko bezplatné konzultace`);
+    assert.ok(widgety(p).some((w) => w.includes('rsv-zdarma')), `${p}: tlačítko bezplatné setkání`);
     assert.ok(readFileSync(join(ROOT, p), 'utf8').includes('rsv-note'), `${p}: odkaz na podmínky u tlačítka`);
   }
   assert.equal(widgety('jak-to-probiha/index.html').filter((w) => !w.includes('rsv-zdarma')).length, 2, 'dvě placené položky ceníku se souhlasy');

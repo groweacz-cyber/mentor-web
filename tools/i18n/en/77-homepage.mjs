@@ -5,8 +5,8 @@ export default [
   "Good to know"
  ],
  [
-  "{1/}Úvodní konzultace zdarma",
-  "{1/}Free introductory consultation"
+  "{1/}Úvodní setkání zdarma",
+  "{1/}Free introductory meeting"
  ],
  [
   "{1/}15 minut online",
@@ -45,24 +45,24 @@ export default [
   "A feeling that nobody understands and that you are on your own."
  ],
  [
-  "{1}Rezervovat úvodní konzultaci zdarma{/1} {2}Pro koho je peer podpora{/2}",
-  "{1}Book a free introductory consultation{/1} {2}Who peer support is for{/2}"
+  "{1}Rezervovat úvodní setkání zdarma{/1} {2}Pro koho je peer podpora{/2}",
+  "{1}Book a free introductory meeting{/1} {2}Who peer support is for{/2}"
  ],
  [
-  "{1}Úvodní konzultace{/1}{2}15 min{/2}{3}zdarma{/3}",
-  "{1}Introductory consultation{/1}{2}15 min{/2}{3}free{/3}"
+  "{1}Úvodní setkání{/1}{2}15 min{/2}{3}zdarma{/3}",
+  "{1}Introductory meeting{/1}{2}15 min{/2}{3}free{/3}"
  ],
  [
-  "{1}Sezení{/1}{2}50 min{/2}{3}890 Kč{/3}",
-  "{1}Session{/1}{2}50 min{/2}{3}890 CZK{/3}"
+  "{1}Setkání{/1}{2}50 min{/2}{3}890 Kč{/3}",
+  "{1}Meeting{/1}{2}50 min{/2}{3}890 CZK{/3}"
  ],
  [
-  "{1}Balíček 2 sezení{/1}{2}2× 50 min{/2}{3}1 600 Kč{/3}{4}místo 1 780 Kč, sleva cca 10 %{/4}",
-  "{1}Package of 2 sessions{/1}{2}2× 50 min{/2}{3}1,600 CZK{/3}{4}instead of 1,780 CZK, a discount of approx. 10%{/4}"
+  "{1}Balíček 2 setkání{/1}{2}2× 50 min{/2}{3}1 600 Kč{/3}{4}místo 1 780 Kč, sleva cca 10 %{/4}",
+  "{1}Package of 2 meetings{/1}{2}2× 50 min{/2}{3}1,600 CZK{/3}{4}instead of 1,780 CZK, a discount of approx. 10%{/4}"
  ],
  [
-  "{1}Rezervovat úvodní konzultaci zdarma{/1} {2}Ceník a časté dotazy{/2}",
-  "{1}Book a free introductory consultation{/1} {2}Prices and frequently asked questions{/2}"
+  "{1}Rezervovat úvodní setkání zdarma{/1} {2}Ceník a časté dotazy{/2}",
+  "{1}Book a free introductory meeting{/1} {2}Prices and frequently asked questions{/2}"
  ],
  [
   "Kdo za tím stojí",
@@ -133,8 +133,8 @@ export default [
   "Start with a conversation"
  ],
  [
-  "Úvodní konzultace trvá 15 minut, je zdarma a k ničemu nezavazuje. Tempo i témata určujete vy.",
-  "The introductory consultation lasts 15 minutes, is free and commits you to nothing. You set the pace and the topics."
+  "Úvodní setkání trvá 15 minut, je zdarma a k ničemu nezavazuje. Tempo i témata určujete vy.",
+  "The introductory meeting lasts 15 minutes, is free and commits you to nothing. You set the pace and the topics."
  ],
  [
   "Peer podpora, ne terapie ani krizová pomoc. V akutní krizi volejte 112, 155 nebo Linku první psychické pomoci 116 123.",

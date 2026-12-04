@@ -54,7 +54,7 @@
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('.reservanto-button') : null;
     if (!btn) return;
-    // Bezplatná konzultace (tlačítko omezené jen na ni): nic se neplatí, souhlasy k ceně a odstoupení tu nejsou potřeba.
+    // Bezplatné setkání (tlačítko omezené jen na ni): nic se neplatí, souhlasy k ceně a odstoupení tu nejsou potřeba.
     if (btn.closest('.rsv-zdarma')) {
       // Okno Reservanta otevřeme sami: tlačítko má záložní odkaz na /kontakt a bez preventDefault by tam stránka odešla.
       if (typeof btn.onclick !== 'function') { // záložní odkaz vede rovnou na rezervační stránku; adresu dorovnáme jako u Reservanta

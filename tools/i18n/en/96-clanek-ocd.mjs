@@ -193,12 +193,12 @@ export default [
   "Calm interest helps, without mockery and without pressure to simply stop. Repeated reassurance or taking over rituals brings only short relief. How to be supportive is described on the page {1}for loved ones{/1}."
  ],
  [
-  "Peer mentoring: podpora od člověka se zkušeností",
-  "Peer mentoring: support from someone with experience"
+  "Peer podpora: rozhovor s člověkem se zkušeností",
+  "Peer support: support from someone with experience"
  ],
  [
-  "Jako peer mentor nabízím rozhovor s někým, kdo OCD zná z vlastního života. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, {1}jak setkání probíhá{/1}, nebo si {2}přečti něco o mně{/2}.",
-  "As a peer mentor I offer a conversation with someone who knows OCD from their own life. It is not therapy or a substitute for professional care, but it can complement it. See {1}how a session works{/1}, or {2}read something about me{/2}."
+  "V rámci peer podpory nabízím rozhovor s někým, kdo OCD zná z vlastního života. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, {1}jak setkání probíhá{/1}, nebo si {2}přečti něco o mně{/2}.",
+  "As part of peer support I offer a conversation with someone who knows OCD from their own life. It is not therapy or a substitute for professional care, but it can complement it. See {1}how a meeting works{/1}, or {2}read something about me{/2}."
  ],
  [
   "Časté otázky o OCD",

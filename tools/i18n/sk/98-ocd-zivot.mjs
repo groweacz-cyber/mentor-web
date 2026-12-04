@@ -153,8 +153,8 @@ export default [
   "Peer podpora: niekto, kto to pozná"
  ],
  [
-  "Jako peer mentor nabízím rozhovor lidem, kteří žijí s OCD, a opírám se o vlastní zkušenost. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, {1}jak setkání probíhá{/1}.",
-  "Ako peer mentor ponúkam rozhovor ľuďom, ktorí žijú s OCD, a opieram sa o vlastnú skúsenosť. Nie je to terapia ani náhrada odbornej starostlivosti, môže ju však doplniť. Pozri sa, {1}ako stretnutie prebieha{/1}."
+  "V rámci peer podpory nabízím rozhovor lidem, kteří žijí s OCD, a opírám se o vlastní zkušenost. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, {1}jak setkání probíhá{/1}.",
+  "V rámci peer podpory ponúkam rozhovor ľuďom, ktorí žijú s OCD, a opieram sa o vlastnú skúsenosť. Nie je to terapia ani náhrada odbornej starostlivosti, môže ju však doplniť. Pozri sa, {1}ako stretnutie prebieha{/1}."
  ],
  [
   "Časté otázky",

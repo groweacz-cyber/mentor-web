@@ -5,7 +5,7 @@ export default [
   "{1}Zadarmo{/1}"
  ],
  [
-  "{1}Úvodní 15minutová konzultace je zdarma.{/1} Nemusíte nic připravovat ani se k ničemu zavazovat. Stačí se ozvat.",
-  "{1}Úvodná 15-minútová konzultácia je zadarmo.{/1} Nemusíte nič pripravovať ani sa k ničomu zaväzovať. Stačí sa ozvať."
+  "{1}Úvodní 15minutové setkání je zdarma.{/1} Nemusíte nic připravovat ani se k ničemu zavazovat. Stačí se ozvat.",
+  "{1}Úvodné 15-minútové stretnutie je zadarmo.{/1} Nemusíte nič pripravovať ani sa k ničomu zaväzovať. Stačí sa ozvať."
  ]
 ];

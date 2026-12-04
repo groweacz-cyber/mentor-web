@@ -198,7 +198,7 @@ export default [["Vnitřní formulky nebo „dobré“ myšlenky, které mají t
 ["Ruscio A. M. a kol. (2010): {1}The epidemiology of obsessive-compulsive disorder in the National Comorbidity Survey Replication{/1}. Molecular Psychiatry, 15, 53–63.","Ruscio A. M. et al. (2010): {1}The epidemiology of obsessive-compulsive disorder in the National Comorbidity Survey Replication{/1}. Molecular Psychiatry, 15, 53–63."],
 ["Co je mýtus a co realita","What is myth and what is reality"],
 ["Slovníček pojmů kolem OCD","Glossary of OCD terms"],
-["Slovníček pojmů kolem OCD: obsese, kompulze, ujišťování, ERP, I-CBT, expozice, neutralizace, peer mentor a další, jednoduše vysvětlené.","A glossary of OCD terms: obsession, compulsion, reassurance, ERP, I-CBT, exposure, neutralisation, peer mentor and more, simply explained."],
+["Slovníček pojmů kolem OCD: obsese, kompulze, ujišťování, ERP, I-CBT, expozice, neutralizace, peer mentor a další, jednoduše vysvětlené.","A glossary of OCD terms: obsession, compulsion, reassurance, ERP, I-CBT, exposure, neutralisation, peer support and more, simply explained."],
 ["Slovníček pojmů","Glossary"],
 ["Krátké vysvětlení pojmů, které se na webu opakují. Jsou to obecná vysvětlení, ne diagnostika ani návod k léčbě.","Short explanations of terms that recur on the website. They are general explanations, not a diagnosis or a treatment guide."],
 ["ERP","ERP"],

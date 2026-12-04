@@ -19,7 +19,7 @@ export default [
   ["Kontrolování a čistota · 3 měsíce spolupráce","Kontrolovanie a čistota · 3 mesiace spolupráce"],
   ["Obavy z nemocí a ujišťování","Obavy z chorôb a uisťovanie"],
   ["Strach z kontaminace","Strach z kontaminácie"],
-  ["Jsou to individuální zkušenosti zveřejněné se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Podpora od peer mentora není terapie ani zdravotní služba a nenahrazuje odbornou péči.","Sú to individuálne skúsenosti zverejnené so súhlasom autorov. Nejde o sľub výsledku a každý to prežíva inak. Podpora od peer mentora nie je terapia ani zdravotná služba a nenahrádza odbornú starostlivosť."],
+  ["Jsou to individuální zkušenosti zveřejněné se souhlasem autorů. Nejde o slib výsledku a každý to prožívá jinak. Peer podpora není terapie ani zdravotní služba a nenahrazuje odbornou péči.","Sú to individuálne skúsenosti zverejnené so súhlasom autorov. Nejde o sľub výsledku a každý to prežíva inak. Peer podpora nie je terapia ani zdravotná služba a nenahrádza odbornú starostlivosť."],
   ["{1}Pavel K.{/1}{2}Kontrolování a čistota · 3 měsíce spolupráce{/2}","{1}Pavel K.{/1}{2}Kontrolovanie a čistota · 3 mesiace spolupráce{/2}"],
   ["{1}František Ch.{/1}{2}Obavy z nemocí a ujišťování{/2}","{1}František Ch.{/1}{2}Obavy z chorôb a uisťovanie{/2}"],
   ["{1}Anonymní klientka{/1}{2}Strach z kontaminace{/2}","{1}Anonymná klientka{/1}{2}Strach z kontaminácie{/2}"],

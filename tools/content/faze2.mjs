@@ -63,7 +63,7 @@ export const PILIR_VTIRAVE = {
   <li><a href="/pro-blizke">Pro blízké</a>: jak pomáhat a nekrmit OCD.</li>
   <li><a href="/myty-o-ocd">Mýty o OCD</a> a <a href="/slovnicek">slovníček pojmů</a>.</li>
   <li>Články: <a href="/clanky/proc-nutkani-prichazi-ve-vlnach">nutkání přichází ve vlnách</a> a <a href="/clanky/kompulze-a-prijeti">kompulze a přijetí</a>.</li>
-  <li><a href="/jak-to-probiha">Jak probíhá peer mentoring</a>.</li>
+  <li><a href="/jak-to-probiha">Jak probíhá peer podpora</a>.</li>
 </ul>`,
     },
   ],
@@ -75,7 +75,7 @@ export const ODBORNIK = `<p>Odborníci (psychiatr, klinický psycholog, psychote
 <p>Jak odbornou pomoc najít, shrnuje stránka <a href="/pomoc">Pomoc hned</a> a část <a href="/pro-koho#odborna-pece">Kam dál: odborná péče</a>.</p>`;
 
 export const peer = (zkusenost) => `<p>${zkusenost}</p>
-<p>Mohu být oporou vedle odborné péče: sdílím, co mně pomáhalo zůstat u svého života. Nediagnostikuji, neslibuji vyléčení, neradím s léky a nenahrazuji odborníka. Nevíte, kde začít? Podívejte se, <a href="/jak-to-probiha">jak peer mentoring probíhá</a>. Úvodní konzultace je zdarma.</p>`;
+<p>Mohu být oporou vedle odborné péče: sdílím, co mně pomáhalo zůstat u svého života. Nediagnostikuji, neslibuji vyléčení, neradím s léky a nenahrazuji odborníka. Nevíte, kde začít? Podívejte se, <a href="/jak-to-probiha">jak peer podpora probíhá</a>. Úvodní setkání je zdarma.</p>`;
 
 export const TYPY_PLNY = {
   'zdravotni-ocd': {
@@ -247,7 +247,7 @@ export const PRIBEHY = {
 
 // ---------- /pro-terapeuty ----------
 export const PRO_TERAPEUTY = {
-  lead: 'Peer mentoring je doplněk odborné péče, ne její náhrada. Tady najdete, co dělám, co ne a jak spolu můžeme spolupracovat.',
+  lead: 'Peer podpora je doplněk odborné péče, ne její náhrada. Tady najdete, co dělám, co ne a jak spolu můžeme spolupracovat.',
   sections: [
     {
       h: 'Jak spolupráce vypadá',
@@ -264,7 +264,7 @@ export const PRO_TERAPEUTY = {
     },
     {
       h: 'S kým pracuji',
-      html: `<p>Pracuji s lidmi, kteří jsou v péči odborníka, nebo se do ní aktivně chystají. Na úvodní konzultaci diagnóza ani terapeut potřeba nejsou, pro pravidelnou spolupráci je ale důležité, aby klient odbornou péči měl nebo ji vyhledával.</p>`,
+      html: `<p>Pracuji s lidmi, kteří jsou v péči odborníka, nebo se do ní aktivně chystají. Na úvodním setkání diagnóza ani terapeut potřeba nejsou, pro pravidelnou spolupráci je ale důležité, aby klient odbornou péči měl nebo ji vyhledával.</p>`,
     },
     {
       h: 'Kontakt pro spolupráci',
@@ -286,7 +286,7 @@ export const POMOC = {
   <li><a href="tel:155"><strong>155</strong><span>zdravotnická záchranná služba</span></a></li>
   <li><a href="tel:116123"><strong>116 123</strong><span>Linka první psychické pomoci</span></a></li>
 </ul>
-<p>Pokud můžete, nezůstávejte sami a řekněte to někomu blízkému. Peer mentor ani tento web krizovou pomoc neposkytují.</p>`,
+<p>Pokud můžete, nezůstávejte sami a řekněte to někomu blízkému. Peer podpora ani tento web krizovou pomoc neposkytují.</p>`,
     },
     {
       h: 'Kde hledat odbornou pomoc',
@@ -300,7 +300,7 @@ export const POMOC = {
     },
     {
       h: 'Peer podpora je doplněk, ne náhrada',
-      html: `<p>Pokud odbornou péči máte, nebo se do ní chystáte, a hledáte oporu navíc, podívejte se, <a href="/jak-to-probiha">jak peer mentoring probíhá</a>. Pokud odbornou péči nemáte a vaše obavy vás hodně omezují, začněte u lékaře. Peer podpora ji nenahrazuje.</p>`,
+      html: `<p>Pokud odbornou péči máte, nebo se do ní chystáte, a hledáte oporu navíc, podívejte se, <a href="/jak-to-probiha">jak peer podpora probíhá</a>. Pokud odbornou péči nemáte a vaše obavy vás hodně omezují, začněte u lékaře. Peer podpora ji nenahrazuje.</p>`,
     },
   ],
 };

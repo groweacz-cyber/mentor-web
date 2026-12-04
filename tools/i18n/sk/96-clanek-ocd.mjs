@@ -193,12 +193,12 @@ export default [
   "Pomáha pokojný záujem bez posmechu a bez nátlaku, aby s tým dotyčný jednoducho prestal. Opakované uisťovanie alebo preberanie rituálov prináša úľavu len na chvíľu. Ako byť oporou, opisuje stránka {1}pre blízkych{/1}."
  ],
  [
-  "Peer mentoring: podpora od člověka se zkušeností",
-  "Peer mentoring: podpora od človeka so skúsenosťou"
+  "Peer podpora: rozhovor s člověkem se zkušeností",
+  "Peer podpora: podpora od človeka so skúsenosťou"
  ],
  [
-  "Jako peer mentor nabízím rozhovor s někým, kdo OCD zná z vlastního života. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, {1}jak setkání probíhá{/1}, nebo si {2}přečti něco o mně{/2}.",
-  "Ako peer mentor ponúkam rozhovor s niekým, kto OCD pozná z vlastného života. Nie je to terapia ani náhrada odbornej starostlivosti, môže ju však doplniť. Pozri sa, {1}ako stretnutie prebieha{/1}, alebo si {2}prečítaj niečo o mne{/2}."
+  "V rámci peer podpory nabízím rozhovor s někým, kdo OCD zná z vlastního života. Není to terapie ani náhrada odborné péče, může ji ale doplnit. Podívej se, {1}jak setkání probíhá{/1}, nebo si {2}přečti něco o mně{/2}.",
+  "V rámci peer podpory ponúkam rozhovor s niekým, kto OCD pozná z vlastného života. Nie je to terapia ani náhrada odbornej starostlivosti, môže ju však doplniť. Pozri sa, {1}ako stretnutie prebieha{/1}, alebo si {2}prečítaj niečo o mne{/2}."
  ],
  [
   "Časté otázky o OCD",

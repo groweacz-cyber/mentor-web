@@ -5,8 +5,8 @@ export default [
   "Dobré vedieť"
  ],
  [
-  "{1/}Úvodní konzultace zdarma",
-  "{1/}Úvodná konzultácia zadarmo"
+  "{1/}Úvodní setkání zdarma",
+  "{1/}Úvodné stretnutie zadarmo"
  ],
  [
   "{1/}15 minut online",
@@ -45,24 +45,24 @@ export default [
   "Pocit, že to nikto nechápe a že v tom ste sami."
  ],
  [
-  "{1}Rezervovat úvodní konzultaci zdarma{/1} {2}Pro koho je peer podpora{/2}",
-  "{1}Rezervovať úvodnú konzultáciu zadarmo{/1} {2}Pre koho je peer podpora{/2}"
+  "{1}Rezervovat úvodní setkání zdarma{/1} {2}Pro koho je peer podpora{/2}",
+  "{1}Rezervovať úvodné stretnutie zadarmo{/1} {2}Pre koho je peer podpora{/2}"
  ],
  [
-  "{1}Úvodní konzultace{/1}{2}15 min{/2}{3}zdarma{/3}",
-  "{1}Úvodná konzultácia{/1}{2}15 min{/2}{3}zadarmo{/3}"
+  "{1}Úvodní setkání{/1}{2}15 min{/2}{3}zdarma{/3}",
+  "{1}Úvodné stretnutie{/1}{2}15 min{/2}{3}zadarmo{/3}"
  ],
  [
-  "{1}Sezení{/1}{2}50 min{/2}{3}890 Kč{/3}",
+  "{1}Setkání{/1}{2}50 min{/2}{3}890 Kč{/3}",
   "{1}Stretnutie{/1}{2}50 min{/2}{3}890 Kč{/3}"
  ],
  [
-  "{1}Balíček 2 sezení{/1}{2}2× 50 min{/2}{3}1 600 Kč{/3}{4}místo 1 780 Kč, sleva cca 10 %{/4}",
+  "{1}Balíček 2 setkání{/1}{2}2× 50 min{/2}{3}1 600 Kč{/3}{4}místo 1 780 Kč, sleva cca 10 %{/4}",
   "{1}Balíček 2 stretnutí{/1}{2}2× 50 min{/2}{3}1 600 Kč{/3}{4}namiesto 1 780 Kč, zľava cca 10 %{/4}"
  ],
  [
-  "{1}Rezervovat úvodní konzultaci zdarma{/1} {2}Ceník a časté dotazy{/2}",
-  "{1}Rezervovať úvodnú konzultáciu zadarmo{/1} {2}Cenník a časté otázky{/2}"
+  "{1}Rezervovat úvodní setkání zdarma{/1} {2}Ceník a časté dotazy{/2}",
+  "{1}Rezervovať úvodné stretnutie zadarmo{/1} {2}Cenník a časté otázky{/2}"
  ],
  [
   "Kdo za tím stojí",
@@ -85,8 +85,8 @@ export default [
   "Začnite rozhovorom"
  ],
  [
-  "Úvodní konzultace trvá 15 minut, je zdarma a k ničemu nezavazuje. Tempo i témata určujete vy.",
-  "Úvodná konzultácia trvá 15 minút, je zadarmo a k ničomu nezaväzuje. Tempo aj témy určujete vy."
+  "Úvodní setkání trvá 15 minut, je zdarma a k ničemu nezavazuje. Tempo i témata určujete vy.",
+  "Úvodné stretnutie trvá 15 minút, je zadarmo a k ničomu nezaväzuje. Tempo aj témy určujete vy."
  ],
  [
   "Peer podpora, ne terapie ani krizová pomoc. V akutní krizi volejte 112, 155 nebo Linku první psychické pomoci 116 123.",

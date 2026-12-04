@@ -23,4 +23,4 @@ Rizika:
 
 Soubory `video1-zamkli-jste-reklama.png` a `video2-0307-reklama.png` jsou stejné obrázky s titulkem a logem jako samostatná statická reklama, do Flow nepatří. Generuje je `node tools/flow-keyframes.mjs`.
 
-Text reklamy k videím (neutrální, k odsouhlasení): „Vtíravé myšlenky, rituály, ujišťování. Promluvte si s mentorem, který OCD zná z vlastní zkušenosti. Úvodní 15minutová konzultace je zdarma a k ničemu vás nezavazuje. Není to terapie ani zdravotní služba.“ Nadpis: „Online sezení s mentorem. Úvodní konzultace zdarma.“
+Text reklamy k videím (neutrální, k odsouhlasení): „Vtíravé myšlenky, rituály, ujišťování. Promluvte si s člověkem, který OCD zná z vlastní zkušenosti. Úvodní 15minutové setkání je zdarma a k ničemu vás nezavazuje. Není to terapie ani zdravotní služba.“ Nadpis: „Online setkání s peer podporou. Úvodní setkání zdarma.“

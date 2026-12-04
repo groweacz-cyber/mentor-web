@@ -5,7 +5,7 @@ export default [
   "{1}E-mail ani WhatsApp nie sú vhodné pre citlivé údaje.{/1} E-mail nie je šifrovaná správa. Zdravotné podrobnosti si nechajte na dohodnutý rozhovor."
  ],
  [
-  "{1}Upozornění:{/1} e-mail ani WhatsApp nejsou vhodné pro přenos citlivých údajů o zdraví. Uvádějte v nich jen to, co jste ochotni sdílet, a podrobnosti si nechte na sezení.",
+  "{1}Upozornění:{/1} e-mail ani WhatsApp nejsou vhodné pro přenos citlivých údajů o zdraví. Uvádějte v nich jen to, co jste ochotni sdílet, a podrobnosti si nechte na setkání.",
   "{1}Upozornenie:{/1} e-mail ani WhatsApp nie sú vhodné na prenos citlivých údajov o zdraví. Uvádzajte v nich len to, čo ste ochotní zdieľať, a podrobnosti si nechajte na stretnutie."
  ],
  [

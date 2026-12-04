@@ -1251,6 +1251,8 @@ a.soc:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* Úvod: věta pro lidi, kteří čekají na odborníka. */
 .hero-cekani { margin: .7rem 0 0; padding-left: .7rem; border-left: 4px solid var(--sun); font-size: 1.05rem; line-height: 1.35; color: var(--ink); text-wrap: balance; }
 @media (max-width: 40rem) and (max-height: 46rem) { .hero-cekani { margin-top: .4rem; font-size: .88rem; line-height: 1.3; border-left-width: 3px; } }
+.hero-vysvetleni { margin: .7rem 0 0; max-width: 42rem; padding-left: .7rem; border-left: 4px solid var(--sun); font-size: 1rem; line-height: 1.5; color: var(--ink); }
+@media (max-width: 40rem) { .hero-vysvetleni { font-size: .9rem; line-height: 1.4; border-left-width: 3px; margin-top: .5rem; } }
 
 /* Lišta cookies na telefonu: zkrácený text (2 řádky) s tlačítkem pro celý text, bez nadpisu */
 .cookie-more { display: none; }

@@ -30,7 +30,7 @@ const bookDiv = `<div class="reservanto-widget" data-text="Domluvit si setkání
 const bookScript = `<script defer id="reservanto-widget-script" type="text/javascript" src="https://booking.reservanto.cz/Script/reservanto-script.js?id=25616"></script>`;
 // Bezplatné úvodní setkání: Reservanto ukáže jen tuto službu (číslo 121756 v Reservantu), takže se přes tohle tlačítko
 // nedá objednat nic placeného. Proto před ním není okno se souhlasy k ceně a odstoupení (třída rsv-zdarma, viz rezervace-souhlas.js).
-const TEXT_ZDARMA = 'Domluvit si úvodní 15\u00a0min online setkání zdarma';
+const TEXT_ZDARMA = 'Domluvit úvodní setkání';
 const bookDivFree = bookDiv
   .replace('class="reservanto-widget"', 'class="reservanto-widget rsv-zdarma"')
   .replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121756"')
@@ -388,9 +388,9 @@ const priceNum = (c) => (/zdarma/i.test(c) ? 0 : Number(String(c).replace(/[^\d]
 const serviceNode = () => ({
   '@type': 'Service',
   '@id': `${SITE}/jak-to-probiha#sluzba`,
-  name: 'Peer podpora při OCD (online)',
+  name: 'Individuální peer podpora při OCD (online)',
   serviceType: 'Peer podpora',
-  description: 'Online podpora lidí s OCD od člověka s vlastní zkušeností. Doplněk k odborné péči, ne zdravotní služba.',
+  description: 'Individuální online peer podpora při OCD založená na sdílení vlastní zkušenosti. Doplněk k odborné péči, ne zdravotní služba.',
   url: `${SITE}/jak-to-probiha`,
   provider: { '@id': PERSON_ID },
   areaServed: { '@type': 'Country', name: 'Česko' },
@@ -474,7 +474,7 @@ function glossify(html) {
 const LABELS = {
   '/': 'Úvod',
   '/pro-koho': 'Pro koho je peer podpora',
-  '/jak-to-probiha': 'Jak probíhá peer podpora',
+  '/jak-to-probiha': 'Jak peer podpora funguje',
   '/o-mne': 'O mně',
   '/kontakt': 'Kontakt',
   '/clanky': 'Články o OCD',
@@ -973,8 +973,8 @@ const DOMACI_FAQ = [
   ['Pro koho tato podpora není?', 'Služba je určena osobám starším 18 let. Při psychóze, sebevražedných myšlenkách, závažné depresi nebo akutní krizi patří péče do rukou odborníka. V akutní krizi volejte 112, 155 nebo Linku první psychické pomoci 116 123.'],
 ];
 add('/', {
-  title: "OCD a vtíravé myšlenky: podpora online | ocdmentor.cz",
-  desc: "Vtíravé myšlenky, nutkání, kontrolování? Online podpora při OCD od člověka s vlastní zkušeností. Úvodní setkání 15 minut je zdarma.",
+  title: "Individuální peer podpora při OCD online | ocdmentor.cz",
+  desc: "Vtíravé myšlenky, nutkání, kontrolování? Individuální online peer podpora při OCD založená na sdílení vlastní zkušenosti. Úvodní setkání 15 minut je zdarma. Není to terapie.",
   jsonld: { '@graph': [organizaceNode(), videoNode(), serviceNode(), { '@type': 'FAQPage', mainEntity: DOMACI_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
   ogTitle: 'Peer podpora při OCD',
   ogSub: 'Jednat i ve chvíli, kdy se bojíte.',
@@ -985,9 +985,9 @@ add('/', {
   <div class="wrap hero-grid">
     <div class="hero-text">
       <p class="eyebrow rise" style="--d:.1s">Peer podpora · OCD (obsedantně-kompulzivní porucha)</p>
-      <h1 class="rise" style="--d:.2s">Myšlenky, které se vracejí. Rituály, které berou <span class="hl">čas</span>. <svg class="heart" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.6L12 21.2z" fill="#e0314b"/></svg></h1>
-      <p class="lead rise" style="--d:.35s">Pomáhám online lidem s OCD (obsedantně-kompulzivní poruchou) formou peer podpory: sdílím, co pomohlo mně. Nic neslibuji, jdu vedle vás.</p>
-      <p class="hero-cekani rise" style="--d:.38s"><strong>Čekáte na psychologa nebo psychiatra? Nemusíte čekat sami.</strong></p>
+      <h1 class="rise" style="--d:.2s">Nemusíte na to být <span class="hl">sami</span>. <svg class="heart" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.6L12 21.2z" fill="#e0314b"/></svg></h1>
+      <p class="lead rise" style="--d:.35s">Individuální online peer podpora při OCD založená na sdílení vlastní zkušenosti.</p>
+      <p class="hero-vysvetleni rise" style="--d:.38s">Jsem člověk s vlastní zkušeností s OCD. Nabízím prostor pro otevřený rozhovor, naslouchání a sdílení toho, co jsem sám prožil. Nejde o terapii ani psychologické poradenství. Jde o lidskou podporu člověka, který ví, jaké to je žít s OCD.</p>
     </div>
     <div class="hero-actions">
       <div class="hero-offer rise" style="--d:.4s">
@@ -1011,7 +1011,7 @@ add('/', {
     </div>
     <div class="hero-small rise" style="--d:.55s">
       <p class="hero-links hero-ref"><a href="#reference">Co říkají lidé, kteří to zkusili →</a></p>
-      <p class="hero-links">Netroufáte si hned rezervovat? Stačí napsat „mám zájem“, zdravotní podrobnosti do e-mailu nepište. <a href="/jak-to-probiha">Jak to probíhá</a></p>
+      <p class="hero-links">Netroufáte si hned rezervovat? Stačí napsat „mám zájem“, zdravotní podrobnosti do e-mailu nepište. <a href="/jak-to-probiha">Jak peer podpora funguje</a></p>
       ${poznZdarma}
       <p class="small note">Peer podpora, ne terapie ani krizová pomoc. V akutní krizi ${CRISIS}. <a href="/o-mne#hranice">Moje hranice</a></p>
     </div>
@@ -1474,11 +1474,11 @@ add('/kurz', {
 // ---------- Jak to probíhá ----------
 const faqVisible = JAK.faq.filter((f) => !hasPlaceholder(f.a));
 add('/jak-to-probiha', {
-  title: "Jak probíhá peer podpora: setkání a ceník | ocdmentor.cz",
-  desc: "Jak probíhá peer podpora při OCD: úvodní setkání zdarma, další online setkání po 50 minutách za 890 Kč. Ceník a časté dotazy. Rezervujte online.",
+  title: "Jak peer podpora funguje: setkání a ceník | ocdmentor.cz",
+  desc: "Jak funguje peer podpora při OCD: úvodní setkání zdarma, další online setkání po 50 minutách za 890 Kč. Co můžete čekat a co ne. Ceník a časté dotazy.",
   gloss: true,
   related: ['/pro-koho'],
-  ogTitle: 'Jak probíhá peer podpora',
+  ogTitle: 'Jak peer podpora funguje',
   ogSub: 'Setkání, ceník a časté dotazy',
   // Do FAQPage se zatím nedávají odpovědi s nedoplněným [placeholderem]; až budou texty hotové, přibudou samy.
   jsonld: {
@@ -1489,12 +1489,17 @@ add('/jak-to-probiha', {
   },
   body: `
 <section class="wrap page-head">
-  <h1>Jak to probíhá</h1>
+  <h1>Jak peer podpora funguje</h1>
+</section>
+
+<section class="wrap block">
+  <h2>Co je peer podpora?</h2>
+  <p>Peer podpora je forma lidské podpory založená na sdílení vlastní zkušenosti. Člověk, který má osobní zkušenost s OCD, nabízí druhému člověku prostor pro rozhovor, pochopení a sdílení. Nejde o terapii, psychologické poradenství ani zdravotní službu.</p>
 </section>
 
 <section class="wrap block">
   <h2>Jak setkání probíhá</h2>
-  <p>Úvodní 15minutové setkání je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti: můžete mluvit o tom, co prožíváte, sdílím, co pomohlo mně, a pomáhám vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.</p>
+  <p>Úvodní 15minutové setkání je zdarma a k ničemu nezavazuje. Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. Další setkání trvají 50 minut a probíhají online. Je to rozhovor s člověkem, který OCD zná z vlastní zkušenosti. Témata i tempo určujete vy, já naslouchám a podle situace sdílím vlastní zkušenosti: to, co pomohlo mně, i to, jak jsem hledal odbornou pomoc. Rozhovor nevedu podle terapeutického ani diagnostického plánu a nikoho nehodnotím ani neposuzuji. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly.</p>
   <p>Služba je určena osobám starším 18 let.</p>
   <p><strong>Jak se spojíme:</strong> setkání probíhají jako videohovor 1:1 přes Google Meet nebo WhatsApp. Nemusíte se mi ozývat sami, po rezervaci se vám ozvu já a domluvíme spojení. Aplikace si můžete stáhnout předem, odkazy do obchodů a QR kódy najdete u každého semináře, například na stránce <a href="${SEM_ADRESA['pro-lidi-s-ocd']}#spojeni">${SEMINARE_PROGRAMY[0].kratkyNazev}</a>.</p>
 </section>
@@ -1512,6 +1517,27 @@ ${JAK.cenik.map((c) => `    <article class="card">
     </article>`).join('\n')}
   </div>
   ${bookScript}
+</section>
+
+<section class="wrap block">
+  <h2>Co můžete očekávat</h2>
+  <ul class="rules">
+    <li>Pochopení od člověka s vlastní zkušeností.</li>
+    <li>Prostor otevřeně mluvit o OCD.</li>
+    <li>Sdílení osobních zkušeností.</li>
+    <li>Lidskou podporu.</li>
+    <li>Možnost mluvit o každodenních situacích spojených s OCD.</li>
+  </ul>
+  <h2>Co očekávat nemůžete</h2>
+  <ul class="rules">
+    <li>Diagnózu.</li>
+    <li>Terapii.</li>
+    <li>Psychologické poradenství.</li>
+    <li>Léčebný plán.</li>
+    <li>Odborné posouzení zdravotního stavu.</li>
+    <li>Krizovou intervenci. V akutní krizi ${CRISIS}.</li>
+  </ul>
+  <p>Peer podpora nenahrazuje odbornou péči.</p>
 </section>
 
 <section class="wrap block faq">
@@ -1544,10 +1570,10 @@ add('/o-mne', {
   </div>
 </section>
 <section class="wrap block prose">
-  <p>Mám vlastní zkušenost s OCD. Zkušenost není kvalifikace, ale umím rozumět tomu, jak se ve smyčce člověk cítí a co mu na cestě ven pomáhá.</p>
+  <p>Mám vlastní zkušenost s OCD. Zkušenost není kvalifikace, ale umím rozumět tomu, jak se ve smyčce člověk cítí a co mu na cestě ven pomáhá. Nejsem odborník na léčbu OCD: moje podpora vychází z vlastní zkušenosti a z ochoty o ní otevřeně mluvit.</p>
   <p>Od dětství jsem prošel úzkostmi, panickými atakami, sociální fobií, depersonalizací a derealizací i zažívacími potížemi, které úzkost vyvolávala. Hlavně jsem ale prošel OCD v mnoha podobách: magickým, zdravotním, kontaminačním, kontrolovacím i Pure O. Vím, jaké to je, když vás vlastní mysl drží v šachu. Rozhodl jsem se předávat dál, co mi pomohlo.</p>
   <h2>Absolvované kurzy</h2>
-  <p class="disclaimer">Jde o absolvované kurzy, ne o oprávnění poskytovat zdravotní péči.</p>
+  <p class="disclaimer">Jde o absolvované kurzy, ne o odbornou kvalifikaci ani o oprávnění poskytovat zdravotní péči, psychologické poradenství nebo psychoterapii.</p>
   <a class="cert-thumb" href="/assets/img/certifikat-ocd-alison.webp" target="_blank" rel="noopener">
     <img src="/assets/img/certifikat-ocd-alison.webp" width="535" height="370" alt="Certifikát Alison.com – Understanding Obsessive-Compulsive Disorder (OCD), Bc. Václav Kodeš, 21. října 2026" loading="lazy">
   </a>
@@ -2691,33 +2717,33 @@ add('/obchodni-podminky', {
   ogTitle: 'Obchodní podmínky',
   body: `
 <section class="wrap page-head"><h1>Obchodní podmínky</h1>
-<p class="lead">Podmínky služeb, které poskytuje ${AUTHOR} pod značkou ${BRAND}. <a href="#cast-a">Část A</a> (individuální peer podpora, rezervace přes Reservanto) i <a href="#cast-b">Část B</a> (Online semináře) jsou účinné od 23. 11. 2026. Od 4. 12. 2026 platí znění s upravenou terminologií (bez změny práv a povinností). Starší znění je <a href="#historie">ke stažení níže</a>.</p></section>
+<p class="lead">Podmínky služeb, které poskytuje ${AUTHOR} pod značkou ${BRAND}. <a href="#cast-a">Část A</a> (individuální peer podpora, rezervace přes Reservanto) i <a href="#cast-b">Část B</a> (Online semináře) jsou účinné od 23. 11. 2026. Od 4. 12. 2026 platí znění s upřesněným vymezením služby (bez změny cen, storno podmínek a dalších práv a povinností). Starší znění je <a href="#historie">ke stažení níže</a>.</p></section>
 <section class="wrap block prose">
   <h2 id="cast-a">Část A: Individuální peer podpora a setkání (rezervace přes Reservanto)</h2>
   <p class="small">Část A se týká úvodního setkání, individuální peer podpory a balíčku setkání. Pro Online semináře platí Část B níže.</p>
 
   <h3>1. Úvodní ustanovení a poskytovatel</h3>
   <p>Tyto obchodní podmínky upravují vzájemná práva a povinnosti mezi poskytovatelem a klientem vzniklé v souvislosti se službami peer podpory nabízenými na webu ${SITE}, nebo na jeho základě uzavřené.</p>
-  <p><strong>Poskytovatel:</strong> ${AUTHOR}, IČ ${ICO}, se sídlem ${ADDRESS}, e-mail <a href="mailto:${EMAIL}">${EMAIL}</a>, telefon +420 720 385 282, web ${SITE} (dále jen „poskytovatel“). Živnostenské oprávnění: úřad příslušný podle § 71 odst. 2 živnostenského zákona je Magistrát města České Budějovice; obor činnosti mj. mimoškolní výchova a vzdělávání, pořádání kurzů, školení, včetně lektorské činnosti.</p>
+  <p><strong>Poskytovatel:</strong> ${AUTHOR}, IČ ${ICO}, se sídlem ${ADDRESS}, e-mail <a href="mailto:${EMAIL}">${EMAIL}</a>, telefon +420 720 385 282, web ${SITE} (dále jen „poskytovatel“). Živnostenské oprávnění: úřad příslušný podle § 71 odst. 2 živnostenského zákona je Magistrát města České Budějovice.</p>
   <p><strong>Klient:</strong> fyzická osoba, která si u poskytovatele objedná některou ze služeb popsaných níže (dále jen „klient“).</p>
   <p>Právní vztahy mezi poskytovatelem a klientem, které tyto podmínky výslovně neupravují, se řídí zejména zákonem č. 89/2012 Sb., občanský zákoník, a je-li klient spotřebitelem, také zákonem č. 634/1992 Sb., o ochraně spotřebitele.</p>
 
   <h3>2. Charakter služby</h3>
   <ul class="rules">
-    <li>${BRAND} nabízí peer podporu založenou na osobní zkušenosti poskytovatele s OCD.</li>
-    <li>Peer podpora není psychoterapie ani zdravotní služba.</li>
-    <li>Nenahrazuje odbornou diagnostiku, léčbu ani krizovou intervenci.</li>
+    <li>${BRAND} nabízí individuální online peer podporu založenou na sdílení vlastní zkušenosti poskytovatele se životem s OCD. Služba spočívá v naslouchání, otevřeném rozhovoru a sdílení osobních zkušeností poskytovatele.</li>
+    <li>Poskytovatel není psycholog, psychoterapeut ani zdravotnický pracovník. Neposkytuje psychologické poradenství, psychoterapii ani zdravotní služby.</li>
+    <li>Peer podpora nenahrazuje odbornou psychologickou, psychiatrickou ani zdravotní péči ani krizovou intervenci. Poskytovatel neprovádí diagnostiku, neposuzuje zdravotní stav klienta a neurčuje léčebné postupy.</li>
     <li>Poskytovatel neslibuje a nezaručuje vyléčení OCD ani konkrétní výsledek spolupráce.</li>
-    <li>Poskytovatel neposkytuje psychoterapii ani zdravotní služby, nestanovuje diagnózu a neradí s léky ani s ukončením odborné péče.</li>
+    <li>Poskytovatel neradí s léky ani s ukončením odborné péče.</li>
     <li>Služba je určena osobám starším 18 let.</li>
     <li>Pokud klient prožívá akutní krizi nebo má myšlenky na sebepoškození, má se obrátit na tísňovou linku 112, zdravotnickou záchrannou službu 155 nebo Linku první psychické pomoci 116 123, ne na poskytovatele.</li>
   </ul>
 
   <h3>3. Nabízené služby a ceny</h3>
   <ul class="rules">
-    <li><strong>Úvodní online setkání</strong> — 15 minut, zdarma. Setkání klienta k ničemu nezavazuje a samo o sobě není podmínkou objednání dalších služeb.</li>
-    <li><strong>Individuální online setkání</strong> — 50 minut, 890 Kč.</li>
-    <li><strong>Balíček dvou setkání</strong> — 2× 50 minut, 1 600 Kč.</li>
+    <li><strong>Úvodní peer setkání</strong> — 15 minut, zdarma, online. Setkání klienta k ničemu nezavazuje a samo o sobě není podmínkou objednání dalších služeb.</li>
+    <li><strong>Individuální peer podpora</strong> — 50 minut, online, 890 Kč.</li>
+    <li><strong>Dvě setkání peer podpory</strong> — 2× 50 minut, online, 1 600 Kč.</li>
   </ul>
   <p>Aktuální nabídka a ceny jsou vždy k dispozici i přímo v rezervačním systému Reservanto při objednávání. V případě rozporu mezi touto stránkou a rezervačním systémem se použije znění platné v okamžiku objednávky v Reservantu.</p>
   <p>Poskytovatel není plátcem DPH. Uvedené ceny jsou tedy konečné a nejsou navyšovány o DPH.</p>
@@ -2800,7 +2826,7 @@ add('/obchodni-podminky', {
   <p class="small">Část B je účinná od 23. 11. 2026 a týká se jen programů popsaných na stránce <a href="/seminare">Online semináře</a>.</p>
 
   <h3>B1. Prodejce</h3>
-  <p>${AUTHOR}, IČ ${ICO}, se sídlem ${ADDRESS}, e-mail <a href="mailto:${EMAIL}">${EMAIL}</a>, telefon +420 720 385 282. Prodejce není plátcem DPH. Živnostenské oprávnění: úřad příslušný podle § 71 odst. 2 živnostenského zákona je Magistrát města České Budějovice; obor činnosti mj. mimoškolní výchova a vzdělávání, pořádání kurzů, školení, včetně lektorské činnosti.</p>
+  <p>${AUTHOR}, IČ ${ICO}, se sídlem ${ADDRESS}, e-mail <a href="mailto:${EMAIL}">${EMAIL}</a>, telefon +420 720 385 282. Prodejce není plátcem DPH. Živnostenské oprávnění: úřad příslušný podle § 71 odst. 2 živnostenského zákona je Magistrát města České Budějovice.</p>
 
   <h3>B2. Předmět</h3>
   <p>Prodejce nabízí dva programy, vždy jen jeden klient:</p>
@@ -2846,7 +2872,7 @@ add('/obchodni-podminky', {
   <h2 id="historie">Historie verzí</h2>
   <p>Starší znění obchodních podmínek je k dispozici ke stažení:</p>
   <ul class="rules">
-    <li><a href="/assets/vop/obchodni-podminky-2026-12-04.html" download>Znění platné od 23. 11. 2026 do 4. 12. 2026</a> (před úpravou terminologie, bez změny práv a povinností).</li>
+    <li><a href="/assets/vop/obchodni-podminky-2026-12-04.html" download>Znění platné od 23. 11. 2026 do 4. 12. 2026</a> (před upřesněním vymezení služby, bez změny cen, storno podmínek a dalších práv a povinností).</li>
     <li><a href="/assets/vop/obchodni-podminky-2026-11-09.html" download>Znění zveřejněné do 9. 11. 2026</a> (Část A s účinností od 1. 12. 2026, Část B od 1. 11. 2026).</li>
   </ul>
 

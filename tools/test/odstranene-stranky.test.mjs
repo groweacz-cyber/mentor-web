@@ -67,7 +67,8 @@ test('navigace neobsahuje Metodu, Dotazník ani Kvíz a úvodní stránka nemá 
 test('/jak-to-probiha obsahuje předepsaný popis setkání a zachovává cenu, upozornění a krizová čísla', () => {
   const h = nacti('jak-to-probiha/index.html');
   assert.ok(h.includes('Úvodní 15minutové setkání je zdarma a k ničemu nezavazuje.'));
-  assert.ok(h.includes('Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly. Tempo i témata určujete vy.'));
+  assert.ok(h.includes('Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu, neradím s léky a nezadávám úkoly.'));
+  assert.ok(h.includes('<h2>Co je peer podpora?</h2>') && h.includes('Co očekávat nemůžete') && h.includes('Peer podpora nenahrazuje odbornou péči.'));
   assert.ok(h.includes('890 Kč'));
   assert.ok(/112/.test(h) && /155/.test(h) && /116 123/.test(h));
   assert.ok(!/Zmapujeme|Z toho postavíme|žebřík|dotazník/i.test(h));

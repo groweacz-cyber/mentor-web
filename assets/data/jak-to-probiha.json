@@ -1,7 +1,7 @@
 {
   "kroky": [
     {
-      "nazev": "Úvodní setkání zdarma",
+      "nazev": "Úvodní peer setkání zdarma",
       "meta": "15 min, online",
       "text": "Seznámíme se a řekneme si, jestli vám tento druh podpory dává smysl. K ničemu nezavazuje."
     },
@@ -18,19 +18,19 @@
   ],
   "cenik": [
     {
-      "nazev": "Úvodní setkání",
+      "nazev": "Úvodní peer setkání",
       "delka": "15 min",
       "cena": "zdarma",
       "poznamka": ""
     },
     {
-      "nazev": "Setkání",
+      "nazev": "Individuální peer podpora",
       "delka": "50 min",
       "cena": "890 Kč",
       "poznamka": ""
     },
     {
-      "nazev": "Balíček 2 setkání",
+      "nazev": "Dvě setkání peer podpory",
       "delka": "2× 50 min",
       "cena": "1 600 Kč",
       "poznamka": "místo 1 780 Kč, sleva cca 10 %"
@@ -39,11 +39,11 @@
   "faq": [
     {
       "q": "Jaký je rozdíl mezi peer podporou a terapií?",
-      "a": "Psycholog nebo psychoterapeut je odborník, který může poskytovat zdravotní péči. Při peer podpoře s vámi mluví člověk, který má s OCD vlastní zkušenost a je vám oporou vedle odborné péče: sdílí, co pomohlo jemu, a pomáhá vám zorientovat se, kde hledat odbornou péči. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu a neradím s léky."
+      "a": "Psycholog nebo psychoterapeut je odborník, který může poskytovat zdravotní péči. Při peer podpoře s vámi mluví člověk, který má s OCD vlastní zkušenost a je vám oporou vedle odborné péče: sdílí, co pomohlo jemu, a podělí se o své zkušenosti s hledáním odborné péče. Neposkytuji psychoterapii ani psychologické poradenství, nestanovuji diagnózu a neradím s léky."
     },
     {
       "q": "Potřebuji diagnózu nebo terapeuta?",
-      "a": "Na úvodním setkání ne. Pro pravidelnou spolupráci je ale důležité být v péči odborníka nebo se do ní aktivně objednávat. Pokud nevíte, kam se obrátit, pomohu vám zorientovat se."
+      "a": "Na úvodním setkání ne. Pro pravidelnou spolupráci je ale důležité být v péči odborníka nebo se do ní aktivně objednávat. Pokud nevíte, kam se obrátit, podělím se o své zkušenosti s hledáním odborné pomoci."
     },
     {
       "q": "Jak probíhá online setkání?",

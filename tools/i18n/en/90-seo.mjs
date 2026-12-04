@@ -1,8 +1,8 @@
 // Slovník: titulky, popis a časté otázky pro vyhledávače.
 export default [
  [
-  "OCD a vtíravé myšlenky: podpora online",
-  "OCD and intrusive thoughts: online support"
+  "Individuální peer podpora při OCD online",
+  "Individual peer support for OCD online"
  ],
  [
   "Vtíravé myšlenky, nutkání, kontrolování? Online podpora při OCD od člověka s vlastní zkušeností. Úvodní setkání 15 minut je zdarma.",

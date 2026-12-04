@@ -1,7 +1,7 @@
 // Úvodní políčka (key-frames) 1080×1920 pro videa v Google Flow ve stylu webu OCD mentor.
 // Spuštění: `node tools/flow-keyframes.mjs` → seo/flow-videa/*.png. Vykresluje se v Edge/Chrome, který na počítači už je (bez balíčků).
 // Každé video má dvě verze: „start“ (bez textu, vkládá se do Flow) a „reklama“ (stejný obrázek s titulkem a logem pro statickou reklamu).
-import { writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -277,5 +277,8 @@ for (const [name, s] of Object.entries(scenes)) {
   const out = join(OUT, `${name}.png`);
   spawnSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1080,1920', `--user-data-dir=${join(tmp, 'profile')}`, `--screenshot=${out}`, pathToFileURL(html).href], { timeout: 90000, stdio: 'ignore' });
   console.log(existsSync(out) ? `OK ${out}` : `Selhalo: ${name}`);
+  // Obrázek bez textu se kopíruje pod názvem, který odpovídá číslu promptu (VIDEO-N_prompt.txt).
+  const m = /^video(\d)-.*-start$/.exec(name);
+  if (m && existsSync(out)) copyFileSync(out, join(OUT, `VIDEO-${m[1]}_obrazek-do-Flow.png`));
 }
 rmSync(tmp, { recursive: true, force: true });

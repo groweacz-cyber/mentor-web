@@ -38,7 +38,20 @@ const bookDivFree = bookDiv
 const bookDivPaid = (text) => bookDiv.replace('data-text="Domluvit si konzultaci"', `data-text="${text}"`).replace('data-color-bg="#1f6b46"', 'data-color-bg="#1b2a41"').replace('data-color-bg-hover="#2a7f5b"', 'data-color-bg-hover="#25406b"');
 // Pro ty, kdo už úvodní konzultaci měli: jen placená sezení, předvybrané navazující. Souhlasy se před ním ukazují.
 const bookDivFollow = bookDivPaid('Rezervovat navazující konzultaci').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
-const poznZdarma = '<p class="small rsv-note">Rezervací bezplatné konzultace berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
+// Karty ceníku (JAK.cenik: [0] zdarma, [1] sezení 50 min, [2] balíček dvou): každá nabídne jen svou službu, ať se v českém
+// okně neukazují anglické služby (a naopak). Anglická verze (/en) dostává při generování anglické služby, viz RSV_EN.
+const SLUZBA_KARTY = ['121756', '121757', '121758'];
+// Anglické služby v Reservantu (založil majitel 2026-12-04): úvodní 15 min zdarma = 123148, navazující 50 min za 890 Kč = 123149.
+// Anglický balíček dvou sezení ani sezení pro blízké v Reservantu anglicky zatím nejsou, proto na /en zůstává u balíčku česká služba 121758.
+const RSV_EN = [
+  ['data-allowedserviceids="121756"', 'data-allowedserviceids="123148"'],
+  ['data-allowedserviceids="121757,121758,122206"', 'data-allowedserviceids="123149"'],
+  ['data-allowedserviceids="121757"', 'data-allowedserviceids="123149"'],
+  ['sIds=121756"', 'sIds=123148"'],
+  ['sIds=121757,121758,122206"', 'sIds=123149"'],
+  ['sIds=121757"', 'sIds=123149"'],
+];
+const poznZdarma ='<p class="small rsv-note">Rezervací bezplatné konzultace berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
 const bookBtn = () => `${bookDivFree}\n${bookScript}`;
 // Záložní tlačítko uvnitř každého widgetu: je na stránce od první chvíle (skript Reservanta se spouští až po načtení
 // celé stránky) a ten ho pak vymění za své. Když se nenačte vůbec, vede rovnou na rezervační stránku Reservanta.
@@ -781,6 +794,7 @@ ${module ? `<script type="module" src="${jsPro(module)}"></script>` : ''}
   if (L) {
     const i = html.indexOf('<body>');
     html = html.slice(0, i) + L.TR.translateFragment(html.slice(i), miss).replace(/<!--\/?EN:NATIVE-->/g, '');
+    if (L.kod === 'en') for (const [z, na] of RSV_EN) html = html.split(z).join(na);
     html = html.replace("o?'Zavřít':'Menu'", `o?'${L.zavrit}':'Menu'`);
     html = html.replace('<track kind="captions" srclang="cs" label="Česky" src="/assets/video/uvod.cs.vtt" default>', `<track kind="captions" srclang="${L.kod}" label="${L.kod === 'sk' ? 'Slovensky' : 'English'}" src="/assets/video/uvod.${L.kod}.vtt" default>`);
     // skripty vložené přímo do těla stránky (<script src="/assets/js/…">) taky přeložené kopie
@@ -1482,7 +1496,7 @@ ${JAK.cenik.map((c) => `    <article class="card">
       <p class="price">${esc(c.cena)}</p>
       ${priceNum(c.cena) ? '<p class="price-final">cena je konečná</p>' : ''}
       ${c.poznamka ? `<p class="price-note">${esc(c.poznamka)}</p>` : ''}
-      <div class="price-book">${priceNum(c.cena) ? bookDivPaid('Objednat sezení') : bookDivFree + '\n' + poznZdarma}</div>
+      <div class="price-book">${priceNum(c.cena) ? bookDivPaid('Objednat sezení').replace('data-id="25616"', `data-id="25616" data-allowedserviceids="${SLUZBA_KARTY[JAK.cenik.indexOf(c)]}"`) : bookDivFree + '\n' + poznZdarma}</div>
     </article>`).join('\n')}
   </div>
   ${bookScript}

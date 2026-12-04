@@ -2,7 +2,7 @@
 // Před spuštěním: npm run gen.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -115,7 +115,7 @@ test('bezplatná konzultace má vlastní tlačítko omezené jen na ni a bez okn
   for (const p of ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'pro-blizke/index.html', 'seminare/index.html', 'en/index.html', 'sk/index.html']) {
     for (const w of widgety(p)) {
       // zdarma ⇔ omezení na bezplatnou službu: bez omezení by šlo bez souhlasů objednat i placené sezení
-      assert.equal(w.includes('rsv-zdarma'), w.includes('data-allowedserviceids="121756"'), `${p}: ${w.slice(0, 80)}`);
+      assert.equal(w.includes('rsv-zdarma'), w.includes(`data-allowedserviceids="${p.startsWith('en/') ? '123148' : '121756'}"`), `${p}: ${w.slice(0, 80)}`);
     }
     assert.ok(widgety(p).some((w) => w.includes('rsv-zdarma')), `${p}: tlačítko bezplatné konzultace`);
     assert.ok(readFileSync(join(ROOT, p), 'utf8').includes('rsv-note'), `${p}: odkaz na podmínky u tlačítka`);
@@ -133,12 +133,30 @@ test('záložní tlačítko Reservanta: je v každém widgetu, zdarma vede na re
     assert.ok(widgety.length, p);
     for (const [, cls, uvnitr] of widgety) {
       assert.match(uvnitr, /^<a class="reservanto-button rsv-zaloha" [^>]+>[^<]+<\/a>$/, `${p}: záložní tlačítko`);
-      if (cls.includes('rsv-zdarma')) assert.match(uvnitr, /href="https:\/\/booking\.reservanto\.cz\/Modal\/\?id=25616&amp;sIds=121756"/, p);
+      if (cls.includes('rsv-zdarma')) assert.match(uvnitr, new RegExp(`href="https://booking\\.reservanto\\.cz/Modal/\\?id=25616&amp;sIds=${p.startsWith('en/') ? '123148' : '121756'}"`), p);
       else {
         assert.doesNotMatch(uvnitr, /href="https:/, `${p}: placené nesmí vést na Reservanto bez souhlasů`);
         assert.match(uvnitr, /data-rsv="https:\/\/booking\.reservanto\.cz\/Modal\/\?id=25616/, p);
       }
     }
     assert.match(html, /rezervace-souhlas\.js/, `${p}: skript se souhlasy`);
+  }
+});
+
+test('anglická verze nabízí v Reservantu jen anglické služby (123148 zdarma, 123149 navazující), česká a slovenská je nikdy', () => {
+  const projdi = (d) => readdirSync(join(ROOT, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? projdi(join(d, e.name)) : e.name === 'index.html' ? [join(d, e.name)] : []));
+  const en = projdi('en');
+  const ostatni = ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'pro-blizke/index.html', 'seminare/index.html', 'sk/index.html', 'sk/kontakt/index.html'];
+  let anglickych = 0;
+  for (const p of en) {
+    const h = readFileSync(join(ROOT, p), 'utf8');
+    assert.ok(!/allowedserviceids="[^"]*12175[678]/.test(h) || /allowedserviceids="121758"/.test(h), `${p}: česká služba mimo balíček dvou`);
+    assert.ok(!/sIds=121756|sIds=121757/.test(h), `${p}: česká služba v odkazu`);
+    anglickych += (h.match(/allowedserviceids="123148"|allowedserviceids="123149"/g) || []).length;
+  }
+  assert.ok(anglickych >= 6, `anglické služby na /en: ${anglickych}`);
+  for (const p of ostatni) {
+    const h = readFileSync(join(ROOT, p), 'utf8');
+    assert.ok(!/123148|123149/.test(h), `${p}: anglická služba v české/slovenské verzi`);
   }
 });

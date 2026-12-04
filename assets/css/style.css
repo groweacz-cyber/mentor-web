@@ -645,6 +645,7 @@ html:not(.js) .js-only { display: none; }
 .price-meta { color: var(--ink-soft); font-weight: 600; }
 .price { font-size: 2rem; font-weight: 800; color: var(--ink); line-height: 1.2; margin-top: .4rem !important; }
 .price-note { font-size: .92rem; color: #1f6b46; font-weight: 700; }
+.price-eur { display: block; margin: .1rem 0 0; font-size: .95rem; font-weight: 600; color: var(--ink-soft); }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 0 1.1rem; margin: .7rem 0; max-width: 46rem; }
 .faq summary { cursor: pointer; font-weight: 700; padding: .85rem 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .faq summary::-webkit-details-marker { display: none; }

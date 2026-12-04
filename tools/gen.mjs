@@ -51,7 +51,16 @@ const RSV_EN = [
   ['sIds=121757,121758,122206"', 'sIds=123149"'],
   ['sIds=121757"', 'sIds=123149"'],
 ];
-const poznZdarma ='<p class="small rsv-note">Rezervací bezplatné konzultace berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
+// Ceny na anglické verzi: za českou cenu v Kč se přidá orientační částka v eurech (kurz cca 24,7 Kč/€ podle majitele, 2026-12-04).
+// Mění se jen viditelný text; hlavičky (meta, title) a stránka obchodních podmínek zůstávají jen v Kč.
+const EUR_EN = { '890': '36', '1,600': '65' };
+const eurEn = (html) => html.split('\n').map((ln) => {
+  if (/^\s*<(meta|title|link)\b/.test(ln)) return ln;
+  ln = ln.replace(/<p class="price">(890|1,600) CZK<\/p>/g, (m, c) => `${m}<p class="price-eur">approx. €${EUR_EN[c]}</p>`);
+  ln = ln.replace(/<strong class="price-val">(890|1,600) CZK<\/strong>/g, (m, c) => `${m}<span class="price-eur">approx. €${EUR_EN[c]}</span>`);
+  return ln.replace(/(?<![\d,>])(890|1,600) CZK(?! \(approx)/g, (m, c) => `${m} (approx. €${EUR_EN[c]})`);
+}).join('\n');
+const poznZdarma = '<p class="small rsv-note">Rezervací bezplatné konzultace berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
 const bookBtn = () => `${bookDivFree}\n${bookScript}`;
 // Záložní tlačítko uvnitř každého widgetu: je na stránce od první chvíle (skript Reservanta se spouští až po načtení
 // celé stránky) a ten ho pak vymění za své. Když se nenačte vůbec, vede rovnou na rezervační stránku Reservanta.
@@ -794,7 +803,10 @@ ${module ? `<script type="module" src="${jsPro(module)}"></script>` : ''}
   if (L) {
     const i = html.indexOf('<body>');
     html = html.slice(0, i) + L.TR.translateFragment(html.slice(i), miss).replace(/<!--\/?EN:NATIVE-->/g, '');
-    if (L.kod === 'en') for (const [z, na] of RSV_EN) html = html.split(z).join(na);
+    if (L.kod === 'en') {
+      for (const [z, na] of RSV_EN) html = html.split(z).join(na);
+      if (pathArg !== '/en/terms') html = eurEn(html);
+    }
     html = html.replace("o?'Zavřít':'Menu'", `o?'${L.zavrit}':'Menu'`);
     html = html.replace('<track kind="captions" srclang="cs" label="Česky" src="/assets/video/uvod.cs.vtt" default>', `<track kind="captions" srclang="${L.kod}" label="${L.kod === 'sk' ? 'Slovensky' : 'English'}" src="/assets/video/uvod.${L.kod}.vtt" default>`);
     // skripty vložené přímo do těla stránky (<script src="/assets/js/…">) taky přeložené kopie

@@ -1,6 +1,6 @@
-# Google Ads: anglická kampaň (UK + EU) – KONCEPT V ÚČTU, NEPUBLIKOVÁNO
+# Google Ads: anglická kampaň (UK + EU) – PUBLIKOVANÁ, POZASTAVENÁ
 
-Stav: 2026-12-04. V účtu 157-774-2786 je rozpracovaný **koncept** (draft) kampaně „OCD mentor - EN - UK a EU - vyhledávání“ (campaignId 281499571800492, draftId 10225270382). Není publikovaný, nic neběží, nic se neúčtuje. Publikaci, spuštění a platbu dělá majitel.
+Stav: 2026-12-04. V účtu 157-774-2786 je kampaň „OCD mentor - EN - UK a EU - vyhledávání“ (campaignId 24595142624) **publikovaná na pokyn majitele a hned pozastavená** (0 zobrazení, 0 Kč). Zapnutí (a platbu) dělá majitel: Kampaně → řádek kampaně → stav → Aktivovat. České kampaně se nezměnily.
 Pozn.: texty jsou odvozené jen z toho, co je na anglické verzi webu (/en). Nic nevymýšlím, žádné výsledky ani hodnocení.
 
 ## 0. Rozhodnuto majitelem (2026-12-04)
@@ -36,7 +36,7 @@ Orientační nabídky (horní odhad pro první pozici stránky) ve Spojeném kr�
 | Typ / cíl | Vyhledávací síť, cíl „Návštěvy webu“, cílová stránka https://ocdmentor.cz/en |
 | Sítě | Jen Vyhledávání Google; partneři a Display vypnuté |
 | Lokality | Spojené království, Irsko, Nizozemsko, Dánsko, Švédsko, Finsko, Malta; **pouze lidé v oblasti** (ne „zájem o“) |
-| Jazyk | **Angličtina** – v průvodci nejde nastavit, doplnit v nastavení kampaně po publikaci |
+| Jazyk | **Angličtina přes texty reklam a klíčová slova.** Google od září 2026 zrušil jazykové cílení u vyhledávacích kampaní (sloupec „Jazyk“ v Nastavení je „—“ a nejde upravit); reklamy se párují podle jazyka dotazu a reklamy |
 | Nabídky | Maximalizovat prokliky, **horní limit CPC 40 Kč** |
 | Rozpočet | **65 Kč/den** |
 | Politické reklamy EU | Ne |
@@ -49,9 +49,9 @@ Orientační nabídky (horní odhad pro první pozici stránky) ve Spojeném kr�
 
 Záměrně NEDÁVAT (jiný záměr hledajícího, pokles CTR, riziko slibu léčby): ocd therapy, ocd treatment, ocd therapist, cbt/erp for ocd.
 
-## 4. Vylučující slova (obdoba českých) – DOSUD NEPŘIDÁNA
+## 4. Vylučující slova (obdoba českých) – PŘIDÁNA 2026-12-04 (67, frázová shoda, úroveň kampaně EN; v účtu je teď 109 = 42 českých + 67 anglických; „self test“ vynechán, pokrývá ho „test“)
 
-Průvodce na úrovni kampaně nemá pole pro vylučující slova, přidat po publikaci (Slova → Vylučující klíčová slova → úroveň kampaně), nejlépe jako frázovou shodu:
+Přidáno po publikaci přes Slova → Vylučující klíčová slova (průvodce pro ně nemá pole), vše jako frázová shoda:
 
 - děti: children, child, kids, teen, teenager
 - léky: medication, meds, medicine, drug, ssri, sertraline, fluoxetine, prozac, treatment, cure
@@ -92,7 +92,7 @@ Pozor: popisky a odkazy na úrovni **účtu** jsou české (Zkušenosti klientů
 
 ## 8. Co dál
 
-1. Publikovat koncept a **hned kampaň pozastavit**, pak v nastavení kampaně doplnit Jazyk = angličtina a přidat vylučující slova z kapitoly 4. (Publikace v konceptu čeká na pokyn majitele.)
+1. HOTOVO: publikováno, pozastaveno, vylučující slova přidána, AI Max a automatické podklady ověřeny jako vypnuté.
 2. Majitel: anglická rezervace v Reservantu, ověření inzerenta (Google nabízí), kontrola, zapnutí.
 3. Po 7 dnech: zobrazení, prokliky, vyhledávací dotazy → doplnit vylučující slova. Po 21 dnech: rozhodnout o pokračování a o dalších zemích.
 4. Sledovat v Analytics, kolik prokliků na tlačítko Rezervace přichází z /en.

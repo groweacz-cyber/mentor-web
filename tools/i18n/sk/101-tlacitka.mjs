@@ -5,7 +5,7 @@ export default [
   "Dohodnúť si úvodnú 15 min online stretnutie zadarmo"
  ],
  [
-  "Rezervovat další setkání",
-  "Rezervovať ďalšie stretnutie"
+  "Rezervovat další online setkání",
+  "Rezervovať ďalšie online stretnutie"
  ]
 ];

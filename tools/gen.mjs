@@ -30,14 +30,14 @@ const bookDiv = `<div class="reservanto-widget" data-text="Domluvit si setkání
 const bookScript = `<script defer id="reservanto-widget-script" type="text/javascript" src="https://booking.reservanto.cz/Script/reservanto-script.js?id=25616"></script>`;
 // Bezplatné úvodní setkání: Reservanto ukáže jen tuto službu (číslo 121756 v Reservantu), takže se přes tohle tlačítko
 // nedá objednat nic placeného. Proto před ním není okno se souhlasy k ceně a odstoupení (třída rsv-zdarma, viz rezervace-souhlas.js).
-const TEXT_ZDARMA = 'Domluvit úvodní setkání';
+const TEXT_ZDARMA = 'Domluvit úvodní online setkání';
 const bookDivFree = bookDiv
   .replace('class="reservanto-widget"', 'class="reservanto-widget rsv-zdarma"')
   .replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121756"')
   .replace('data-text="Domluvit si setkání"', `data-text="${TEXT_ZDARMA}"`);
 const bookDivPaid = (text) => bookDiv.replace('data-text="Domluvit si setkání"', `data-text="${text}"`).replace('data-color-bg="#1f6b46"', 'data-color-bg="#1b2a41"').replace('data-color-bg-hover="#2a7f5b"', 'data-color-bg-hover="#25406b"');
 // Pro ty, kdo už úvodní setkání měli: jen placená setkání, předvybrané navazující. Souhlasy se před ním ukazují.
-const bookDivFollow = bookDivPaid('Rezervovat další setkání').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
+const bookDivFollow = bookDivPaid('Rezervovat další online setkání').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
 // Karty ceníku (JAK.cenik: [0] zdarma, [1] setkání 50 min, [2] balíček dvou): každá nabídne jen svou službu, ať se v českém
 // okně neukazují anglické služby (a naopak). Anglická verze (/en) dostává při generování anglické služby, viz RSV_EN.
 const SLUZBA_KARTY = ['121756', '121757', '121758'];

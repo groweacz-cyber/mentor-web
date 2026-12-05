@@ -37,12 +37,12 @@ export default [
   "Som človek s vlastnou skúsenosťou s OCD. Ponúkam priestor na otvorený rozhovor, počúvanie a zdieľanie toho, čo som sám prežil. Nejde o terapiu ani psychologické poradenstvo. Ide o ľudskú podporu človeka, ktorý vie, aké je žiť s OCD."
  ],
  [
-  "Domluvit úvodní setkání",
-  "Dohodnúť úvodné stretnutie"
+  "Domluvit úvodní online setkání",
+  "Dohodnúť úvodné online stretnutie"
  ],
  [
-  "{1}Domluvit úvodní setkání{/1}",
-  "{1}Dohodnúť úvodné stretnutie{/1}"
+  "{1}Domluvit úvodní online setkání{/1}",
+  "{1}Dohodnúť úvodné online stretnutie{/1}"
  ],
  [
   "Netroufáte si hned rezervovat? Stačí napsat „mám zájem“, zdravotní podrobnosti do e-mailu nepište. {1}Jak peer podpora funguje{/1}",

@@ -5,7 +5,7 @@ export default [
   "Book a free 15 min online meeting"
  ],
  [
-  "Rezervovat navazující setkání",
-  "Book a follow-up meeting"
+  "Rezervovat další setkání",
+  "Book another meeting"
  ]
 ];

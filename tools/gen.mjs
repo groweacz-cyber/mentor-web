@@ -37,7 +37,7 @@ const bookDivFree = bookDiv
   .replace('data-text="Domluvit si setkání"', `data-text="${TEXT_ZDARMA}"`);
 const bookDivPaid = (text) => bookDiv.replace('data-text="Domluvit si setkání"', `data-text="${text}"`).replace('data-color-bg="#1f6b46"', 'data-color-bg="#1b2a41"').replace('data-color-bg-hover="#2a7f5b"', 'data-color-bg-hover="#25406b"');
 // Pro ty, kdo už úvodní setkání měli: jen placená setkání, předvybrané navazující. Souhlasy se před ním ukazují.
-const bookDivFollow = bookDivPaid('Rezervovat navazující setkání').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
+const bookDivFollow = bookDivPaid('Rezervovat další setkání').replace('data-id="25616"', 'data-id="25616" data-allowedserviceids="121757,121758,122206"');
 // Karty ceníku (JAK.cenik: [0] zdarma, [1] setkání 50 min, [2] balíček dvou): každá nabídne jen svou službu, ať se v českém
 // okně neukazují anglické služby (a naopak). Anglická verze (/en) dostává při generování anglické služby, viz RSV_EN.
 const SLUZBA_KARTY = ['121756', '121757', '121758'];

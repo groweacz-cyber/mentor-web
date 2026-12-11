@@ -49,6 +49,14 @@ test('zásady ochrany údajů: archivace dokladů s právním základem, odvolá
   }
 });
 
+test('souhlas u rezervace semináře: jméno správce a odvolání bez zpětného účinku (CS, EN, SK)', () => {
+  for (const [p, casti] of [
+    ['seminare/rezervace/index.html', ['aby Bc. Václav Kodeš zpracovával mé jméno', 'odvolat e-mailem na ocdmentor@gmail.com; odvolání nemá vliv na zpracování před odvoláním']],
+    ['en/seminars/booking/index.html', ['I consent to Bc. Václav Kodeš processing my name', 'by e-mail to ocdmentor@gmail.com; withdrawal does not affect processing carried out before it']],
+    ['sk/seminare/rezervacia/index.html', ['aby Bc. Václav Kodeš spracúval moje meno', 'odvolať e-mailom na ocdmentor@gmail.com; odvolanie nemá vplyv na spracúvanie pred odvolaním']],
+  ]) for (const x of casti) assert.equal(plain(p).split(x).length - 1, 2, `${p}: u obou programů „${x}“`);
+});
+
 test('informace o službě: doplnění podle právního posouzení, odkaz z obchodních podmínek a z patičky', () => {
   const d = plain('informace-o-sluzbe/index.html');
   for (const x of ['Cílem poskytované služby není diagnostika, léčba ani odborné ovlivňování', 'nepořizuji z nich písemné záznamy', 'poradenskou psychoterapii ani jiné psychoterapeutické postupy', 'nemá předem stanovený terapeutický nebo léčebný cíl', 'Nevyžaduji předložení lékařských zpráv', 'jednotné evropské číslo tísňového volání 112', `Verze ${VERZE} ze dne ${DATUM.cs}`]) assert.ok(d.includes(x), x);

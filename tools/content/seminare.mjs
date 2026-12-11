@@ -467,21 +467,21 @@ ${faqDetails(faqProgramu(p, data, jaz))}
 const chyba = (pole) => `<p class="field-err" id="err-${pole}" hidden></p>`;
 const SOUHLASY = {
   'pro-lidi-s-ocd': {
-    zpracovani: 'Souhlasím se zpracováním jména, e-mailu a telefonního čísla za účelem rezervace, organizace programu a spojení se mnou. Chápu, že už samotná účast na semináři o OCD může vypovídat o mém zdravotním stavu, a souhlasím se zpracováním i této informace. Souhlas mohu kdykoli odvolat e-mailem. <a href="/ochrana-osobnich-udaju">Zásady ochrany osobních údajů</a>.',
+    zpracovani: 'Souhlasím s tím, aby Bc. Václav Kodeš zpracovával mé jméno, e-mail a telefonní číslo za účelem rezervace, organizace programu a spojení se mnou. Chápu, že už samotná účast na semináři o OCD může vypovídat o mém zdravotním stavu, a souhlasím se zpracováním i této informace. Souhlas mohu kdykoli odvolat e-mailem na ocdmentor@gmail.com; odvolání nemá vliv na zpracování před odvoláním. <a href="/ochrana-osobnich-udaju">Zásady ochrany osobních údajů</a>.',
     povaha: 'Rozumím, že seminář vychází z osobní zkušenosti autora a nejde o odbornou ani lékařskou radu, terapii ani zdravotní službu.',
   },
   'pro-blizke': {
-    zpracovani: 'Souhlasím se zpracováním jména, e-mailu a telefonního čísla za účelem rezervace, organizace programu a spojení se mnou. Chápu, že už samotná účast na semináři o OCD může vypovídat o zdravotním stavu účastníka nebo jeho blízkého, a souhlasím se zpracováním i této informace o sobě. Souhlas mohu kdykoli odvolat e-mailem. <a href="/ochrana-osobnich-udaju">Zásady ochrany osobních údajů</a>.',
+    zpracovani: 'Souhlasím s tím, aby Bc. Václav Kodeš zpracovával mé jméno, e-mail a telefonní číslo za účelem rezervace, organizace programu a spojení se mnou. Chápu, že už samotná účast na semináři o OCD může vypovídat o zdravotním stavu účastníka nebo jeho blízkého, a souhlasím se zpracováním i této informace o sobě. Souhlas mohu kdykoli odvolat e-mailem na ocdmentor@gmail.com; odvolání nemá vliv na zpracování před odvoláním. <a href="/ochrana-osobnich-udaju">Zásady ochrany osobních údajů</a>.',
     povaha: 'Rozumím, že seminář vychází z osobní zkušenosti autora a nejde o odbornou ani lékařskou radu, terapii, rodinnou terapii ani zdravotní službu, a že na semináři nebudu sdílet identifikující údaje o svém blízkém (jména, diagnózy, podrobnosti).',
   },
 };
 const SOUHLASY_EN = {
   'pro-lidi-s-ocd': {
-    zpracovani: 'I consent to the processing of my name, e-mail address and phone number for the purpose of booking, organising the programme and contacting me. I understand that merely taking part in a seminar about OCD may say something about my health, and I consent to the processing of this information too. I can withdraw my consent at any time by e-mail. <a href="{PRIVACY}">Privacy policy</a>.',
+    zpracovani: 'I consent to Bc. Václav Kodeš processing my name, e-mail address and phone number for the purpose of booking, organising the programme and contacting me. I understand that merely taking part in a seminar about OCD may say something about my health, and I consent to the processing of this information too. I can withdraw my consent at any time by e-mail to ocdmentor@gmail.com; withdrawal does not affect processing carried out before it. <a href="{PRIVACY}">Privacy policy</a>.',
     povaha: 'I understand that the seminar is based on the author\'s personal experience and is not professional or medical advice, therapy or a health service.',
   },
   'pro-blizke': {
-    zpracovani: 'I consent to the processing of my name, e-mail address and phone number for the purpose of booking, organising the programme and contacting me. I understand that merely taking part in a seminar about OCD may say something about the health of the participant or their relative, and I consent to the processing of this information about myself too. I can withdraw my consent at any time by e-mail. <a href="{PRIVACY}">Privacy policy</a>.',
+    zpracovani: 'I consent to Bc. Václav Kodeš processing my name, e-mail address and phone number for the purpose of booking, organising the programme and contacting me. I understand that merely taking part in a seminar about OCD may say something about the health of the participant or their relative, and I consent to the processing of this information about myself too. I can withdraw my consent at any time by e-mail to ocdmentor@gmail.com; withdrawal does not affect processing carried out before it. <a href="{PRIVACY}">Privacy policy</a>.',
     povaha: 'I understand that the seminar is based on the author\'s personal experience and is not professional or medical advice, therapy, family therapy or a health service, and that I will not share identifying details about my relative at the seminar (names, diagnoses, specifics).',
   },
 };

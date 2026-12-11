@@ -1,9 +1,10 @@
 // Prohlášení klienta před rezervací. Jediný zdroj textů pro stránku /pred-rezervaci, e-maily i archivní záznam.
 // Body „18“ až „cena“ jsou doslova podle právního posouzení (Mgr. Radim Vaněk, část V.), „zahajeni“ podle části IV. bod 2.
-// Souhlas se zdravotními údaji (část IV. bod 1) je oddělený, jak posouzení doporučuje; jeho znění advokát nedodal.
+// Souhlas se zdravotními údaji (část IV. bod 1) je oddělený, jak posouzení doporučuje; jeho znění advokát nedodal,
+// znění verze 1.1 (jméno správce, odvolání nepůsobí zpětně, „například“ kvůli blízkým) schválil majitel 11. 12. 2026.
 // Při jakékoli změně textů zvyšte VERZE a DATUM a znovu vygenerujte PDF (npm run gen && npm run pdf).
 
-export const VERZE = '1.0';
+export const VERZE = '1.1';
 export const DATUM = { cs: '11. 12. 2026', en: '11 December 2026', sk: '11. 12. 2026' };
 
 // [kód, česky, anglicky, slovensky, jen u placené služby]
@@ -38,9 +39,9 @@ export const PROHLASENI = [
     'Výslovne žiadam a súhlasím s tým, aby poskytovateľ začal poskytovať objednanú službu pred uplynutím zákonnej štrnásťdňovej lehoty na odstúpenie od zmluvy. Beriem na vedomie, že úplným poskytnutím objednanej služby zaniká moje právo od zmluvy odstúpiť podľa § 1837 písm. a) českého občianskeho zákonníka. Ak od zmluvy odstúpim pred úplným poskytnutím služby, som povinný uhradiť pomernú časť dohodnutej ceny zodpovedajúcu už poskytnutému plneniu.',
     true],
   ['zdravi',
-    'Výslovně souhlasím s tím, aby poskytovatel zpracovával údaje o mém zdraví, které mu sám/sama sdělím (zejména že se potýkám s OCD, a to, co řeknu na setkání nebo napíšu ve zprávě), a to jen pro domluvení a poskytnutí peer podpory. Souhlas je dobrovolný a mohu ho kdykoli odvolat e-mailem na ocdmentor@gmail.com; bez něj ale nelze setkání uskutečnit, protože jeho obsahem je rozhovor o těchto věcech.',
-    'I give my explicit consent for the provider to process the health data that I share with them myself (in particular that I am dealing with OCD, and what I say at a meeting or write in a message), only for arranging and providing peer support. The consent is voluntary and I can withdraw it at any time by e-mail to ocdmentor@gmail.com; without it, however, the meeting cannot take place, because these things are what the conversation is about.',
-    'Výslovne súhlasím s tým, aby poskytovateľ spracúval údaje o mojom zdraví, ktoré mu sám/sama oznámim (najmä že sa potýkam s OCD, a to, čo poviem na stretnutí alebo napíšem v správe), a to len na dohodnutie a poskytnutie peer podpory. Súhlas je dobrovoľný a môžem ho kedykoľvek odvolať e-mailom na ocdmentor@gmail.com; bez neho však stretnutie nemožno uskutočniť, pretože jeho obsahom je rozhovor o týchto veciach.'],
+    'Výslovně souhlasím s tím, aby poskytovatel Bc. Václav Kodeš zpracovával údaje o mém zdraví, které mu sám/sama sdělím (například že se potýkám s OCD, nebo co řeknu na setkání či napíšu ve zprávě), a to jen pro domluvení a poskytnutí peer podpory. Souhlas je dobrovolný a mohu ho kdykoli odvolat e-mailem na ocdmentor@gmail.com; odvolání nemá vliv na zpracování před odvoláním. Bez souhlasu nelze setkání uskutečnit, protože jeho obsahem je rozhovor o těchto věcech.',
+    'I give my explicit consent for the provider, Bc. Václav Kodeš, to process the health data that I share with them myself (for example that I am dealing with OCD, or what I say at a meeting or write in a message), only for arranging and providing peer support. The consent is voluntary and I can withdraw it at any time by e-mail to ocdmentor@gmail.com; withdrawal does not affect processing carried out before it. Without the consent the meeting cannot take place, because these things are what the conversation is about.',
+    'Výslovne súhlasím s tým, aby poskytovateľ Bc. Václav Kodeš spracúval údaje o mojom zdraví, ktoré mu sám/sama oznámim (napríklad že sa potýkam s OCD, alebo čo poviem na stretnutí či napíšem v správe), a to len na dohodnutie a poskytnutie peer podpory. Súhlas je dobrovoľný a môžem ho kedykoľvek odvolať e-mailom na ocdmentor@gmail.com; odvolanie nemá vplyv na spracúvanie pred odvolaním. Bez súhlasu nemožno stretnutie uskutočniť, pretože jeho obsahom je rozhovor o týchto veciach.'],
 ];
 
 // Služby: kód z adresy stránky → názvy a čísla služeb v Reservantu (anglické služby mají vlastní čísla; balíček je jen český).

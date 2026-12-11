@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROHLASENI, adresaReservanta } from '../../api/_lib/prohlaseni.js';
+import { PROHLASENI, VERZE, DATUM, adresaReservanta } from '../../api/_lib/prohlaseni.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const nacti = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -28,9 +28,30 @@ test('potvrzení před rezervací: každé prohlášení má vlastní nepředza�
   assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(nacti('assets/js/pravni-formular.js')), 'formulář nic neukládá v prohlížeči');
 });
 
+test('souhlas se zdravotními údaji: jméno správce, právo odvolat bez zpětného účinku a „například“ (CS, EN, SK)', () => {
+  const [, cs, en, sk] = PROHLASENI.find((x) => x[0] === 'zdravi');
+  for (const [text, casti] of [
+    [cs, ['Výslovně souhlasím', 'poskytovatel Bc. Václav Kodeš', 'například že se potýkám s OCD', 'mohu ho kdykoli odvolat e-mailem na ocdmentor@gmail.com', 'odvolání nemá vliv na zpracování před odvoláním']],
+    [en, ['explicit consent', 'the provider, Bc. Václav Kodeš', 'for example that I am dealing with OCD', 'withdraw it at any time by e-mail to ocdmentor@gmail.com', 'withdrawal does not affect processing carried out before it']],
+    [sk, ['Výslovne súhlasím', 'poskytovateľ Bc. Václav Kodeš', 'napríklad že sa potýkam s OCD', 'môžem ho kedykoľvek odvolať e-mailom na ocdmentor@gmail.com', 'odvolanie nemá vplyv na spracúvanie pred odvolaním']],
+  ]) for (const x of casti) assert.ok(text.includes(x), x);
+});
+
+test('zásady ochrany údajů: archivace dokladů s právním základem, odvolání souhlasu a skutečné fungování rezervace (CS, EN, SK)', () => {
+  for (const [p, casti] of [
+    ['ochrana-osobnich-udaju/index.html', ['3 roky od posledního setkání', 'čl. 9 odst. 2 písm. f GDPR', 'a to i po odvolání souhlasu', 'odvolání nemá vliv na zákonnost zpracování před odvoláním', 'e-mailová schránka Gmail', 'výslovný souhlas se zpracováním údajů o zdraví; bez nich setkání nelze uskutečnit']],
+    ['en/privacy/index.html', ['3 years after the last meeting', 'Art. 9(2)(f) GDPR', 'even after consent has been withdrawn', 'does not affect the lawfulness of processing before it', 'Gmail mailbox']],
+    ['sk/ochrana-osobnych-udajov/index.html', ['3 roky od posledného stretnutia', 'čl. 9 ods. 2 písm. f GDPR', 'a to aj po odvolaní súhlasu', 'nemá vplyv na zákonnosť spracúvania pred odvolaním', 'e-mailová schránka Gmail']],
+  ]) {
+    const t = plain(p);
+    for (const x of casti) assert.ok(t.includes(x), `${p}: ${x}`);
+    assert.ok(!/widget/i.test(t), `${p}: widget Reservanta už web nenačítá`);
+  }
+});
+
 test('informace o službě: doplnění podle právního posouzení, odkaz z obchodních podmínek a z patičky', () => {
   const d = plain('informace-o-sluzbe/index.html');
-  for (const x of ['Cílem poskytované služby není diagnostika, léčba ani odborné ovlivňování', 'nepořizuji z nich písemné záznamy', 'poradenskou psychoterapii ani jiné psychoterapeutické postupy', 'nemá předem stanovený terapeutický nebo léčebný cíl', 'Nevyžaduji předložení lékařských zpráv', 'jednotné evropské číslo tísňového volání 112', 'Verze 1.0 ze dne 11. 12. 2026']) assert.ok(d.includes(x), x);
+  for (const x of ['Cílem poskytované služby není diagnostika, léčba ani odborné ovlivňování', 'nepořizuji z nich písemné záznamy', 'poradenskou psychoterapii ani jiné psychoterapeutické postupy', 'nemá předem stanovený terapeutický nebo léčebný cíl', 'Nevyžaduji předložení lékařských zpráv', 'jednotné evropské číslo tísňového volání 112', `Verze ${VERZE} ze dne ${DATUM.cs}`]) assert.ok(d.includes(x), x);
   assert.ok(plain('obchodni-podminky/index.html').includes('Nedílnou součástí těchto obchodních podmínek je dokument'));
   const h = nacti('index.html');
   assert.ok(h.includes('href="/informace-o-sluzbe"') && h.includes('href="/odstoupeni-od-smlouvy"'));

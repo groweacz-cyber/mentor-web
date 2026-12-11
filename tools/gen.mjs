@@ -755,7 +755,7 @@ ${crumbsHtml}${b}
       <li><a href="/pomoc">Pomoc hned</a></li>
       ${cookiesOn ? '<li><button type="button" class="linklike js-only" id="cookie-settings">Nastavení cookies</button></li>' : ''}
     </ul>
-    <p class="small">© 2026 OCDmentor.cz Všechna práva vyhrazena. Cookies pro měření reklamy (Meta Pixel, Google Ads) zapínáme jen s vaším souhlasem. Rezervační widget Reservanto může při otevření nastavit vlastní cookies – více v <a href="/ochrana-osobnich-udaju">zásadách ochrany osobních údajů</a>.</p>
+    <p class="small">© 2026 OCDmentor.cz Všechna práva vyhrazena. Cookies pro měření reklamy (Meta Pixel, Google Ads) zapínáme jen s vaším souhlasem. Rezervační systém Reservanto může po otevření nastavit vlastní cookies – více v <a href="/ochrana-osobnich-udaju">zásadách ochrany osobních údajů</a>.</p>
     <p class="small">Web vytvořila <a href="https://growea.eu" target="_blank" rel="noopener">GROWEA.eu</a></p>
   </div>
 </footer>
@@ -2647,7 +2647,7 @@ add('/ochrana-osobnich-udaju', {
     <li><strong>Telefon a WhatsApp:</strong> po rezervaci vás zpravidla kontaktuji telefonicky nebo přes WhatsApp, abychom domluvili podrobnosti setkání. Vaše telefonní číslo k tomu použiji jen za tímto účelem. Komunikace přes WhatsApp probíhá přes službu provozovanou společností WhatsApp Ireland Limited (Meta), která zprávy přenáší přes svou infrastrukturu; neslibuji, že tyto zprávy zůstávají jen na vašem nebo mém zařízení. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
     <li><strong>Messenger:</strong> pokud mi napíšete přes Facebook Messenger, zprávu zpracovává také Meta Platforms Ireland Limited, která ji přenáší a ukládá přes svou infrastrukturu; neslibuji, že zpráva zůstane jen na vašem nebo mém zařízení. Zdravotní údaje do zprávy raději nepište a podrobnosti si nechte na domluvený rozhovor. Zprávu uchovávám jen po dobu nutnou k vyřízení dotazu a poté nejdéle 1 rok po skončení spolupráce. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
     <li><strong>Rezervace online semináře (/seminare):</strong> zpracovávám jméno, příjmení, e-mail, telefonní číslo (ke spojení, například přes WhatsApp) a informace o rezervaci a platbě (zvolený běh a termíny, variabilní symbol, částka; číslo účtu odesílatele vidím v bance po připsání platby). Samotná účast na semináři o OCD může vypovídat o zdravotním stavu účastníka nebo jeho blízkého, což je zvláštní kategorie údajů. U programu pro blízké prodejce údaje o člověku s OCD neshromažďuje. Pokud je účastník přesto na setkání sdělí, použije je prodejce jen pro účel daného hovoru a nezaznamenává je. Formulář odesílá údaje na serverovou funkci webu hostovanou ve Vercelu (region EU), která z nich jen sestaví a odešle e-maily (účastníkovi s platebními údaji a mně s upozorněním na novou rezervaci) a nic neukládá. Účel a právní základ: rezervace a plnění smlouvy (čl. 6 odst. 1 písm. b GDPR), plnění účetních a daňových povinností (čl. 6 odst. 1 písm. c) a výslovný souhlas se zpracováním informace o zdravotním stavu plynoucí z účasti (čl. 9 odst. 2 písm. a).</li>
-    <li><strong>Technické údaje o připojení</strong> (např. IP adresa) zpracovává automaticky náš hostingový poskytovatel Vercel Inc. jen za účelem doručení stránky a zabezpečení provozu, po krátkou technicky nutnou dobu. K měření návštěvnosti veřejných stránek používáme Vercel Web Analytics od společnosti Vercel Inc.: nepoužívá cookies a ukazuje nám jen souhrnné údaje (navštívená stránka, odkud návštěva přišla, země, typ zařízení a prohlížeče). V aplikaci a na potvrzení rezervace se neměří. Právním základem je náš oprávněný zájem vědět, jak se web používá (čl. 6 odst. 1 písm. f GDPR). Cookies pro měření reklamy zapínáme jen s vaším souhlasem (viz část Cookies, Meta Pixel a Google Ads níže). Widget Reservanto (viz výše) je ale skript třetí strany a může při načtení nebo otevření rezervace nastavit vlastní cookies podle svých podmínek.</li>
+    <li><strong>Technické údaje o připojení</strong> (např. IP adresa) zpracovává automaticky náš hostingový poskytovatel Vercel Inc. jen za účelem doručení stránky a zabezpečení provozu, po krátkou technicky nutnou dobu. K měření návštěvnosti veřejných stránek používáme Vercel Web Analytics od společnosti Vercel Inc.: nepoužívá cookies a ukazuje nám jen souhrnné údaje (navštívená stránka, odkud návštěva přišla, země, typ zařízení a prohlížeče). V aplikaci a na potvrzení rezervace se neměří. Právním základem je náš oprávněný zájem vědět, jak se web používá (čl. 6 odst. 1 písm. f GDPR). Cookies pro měření reklamy zapínáme jen s vaším souhlasem (viz část Cookies, Meta Pixel a Google Ads níže). Rezervační systém Reservanto (viz výše) je samostatný web a po přechodu na něj může nastavit vlastní cookies podle svých podmínek.</li>
     <li><strong>Měření používání webu:</strong> stejným nástrojem (Vercel Web Analytics, bez cookies) počítáme také to, že někdo klikl na tlačítko rezervace nebo kontaktu, a u úvodní stránky, zda ji posunul do poloviny či na konec a zda na ní zůstal alespoň 10 nebo 30 sekund. Vidíme jen souhrnné počty, ne kdo to konkrétně byl.</li>
   </ol>
 
@@ -2656,6 +2656,7 @@ add('/ochrana-osobnich-udaju', {
     <li>Jméno, e-mailová adresa a telefonní číslo (komunikace, rezervace).</li>
     <li>Obsah zprávy nebo telefonátu, včetně údajů o zdravotním stavu, pokud se rozhodnete je sdílet.</li>
     <li>Zvolený termín a typ služby při rezervaci setkání.</li>
+    ${PRAVO.GDPR_KATEGORIE}
     <li>Při rezervaci semináře: zvolený běh a termíny, variabilní symbol a částka; samotná účast na semináři může vypovídat o zdravotním stavu.</li>
     <li>Technické údaje o připojení, např. IP adresa (hosting).</li>
   </ul>
@@ -2667,13 +2668,14 @@ add('/ochrana-osobnich-udaju', {
   <p>Souhlas je dobrovolný, jeho odmítnutí nemá na používání webu žádný vliv. Můžete jej kdykoli odvolat nebo znovu udělit přes odkaz „Nastavení cookies“ v patičce každé stránky; odvolání nemá vliv na zákonnost zpracování před odvoláním. Platnost vaší volby je 12 měsíců, poté se zeptáme znovu. Volba se ukládá jen ve vašem prohlížeči. Cookies Meta i Google můžete smazat také v nastavení prohlížeče.</p>
 
   <h2>Zdroj osobních údajů</h2>
-  <p>Veškeré osobní údaje získáváme přímo od vás: z vaší e-mailové zprávy, z údajů, které zadáte při rezervaci setkání přes Reservanto, nebo z údajů, které zadáte do rezervačního formuláře semináře.</p>
+  ${PRAVO.GDPR_ZDROJ}
 
   <h2>Doba uchování</h2>
   <p>U aplikace žádná: tato data u nás vůbec nejsou uložena. U e-mailové, telefonické a WhatsApp komunikace jen po dobu nutnou k vyřízení dotazu nebo k domluvené spolupráci a poté 1 rok po skončení spolupráce. Dobu uchování vašich údajů v systému Reservanto určuje Reservanto podle svých podmínek. U rezervace semináře uchovávám údaje o platbě po dobu stanovenou účetními a daňovými předpisy a e-mailovou komunikaci 1 rok po skončení programu. Zápisy ani nahrávky ze setkání nepořizuji, případné krátké poznámky mažu nejpozději 30 dnů po skončení programu.</p>
+  ${PRAVO.GDPR_DOBA}
 
   <h2>Příjemci údajů a předávání do zahraničí</h2>
-  <p>Hostingový poskytovatel Vercel Inc. jako technický zpracovatel provozu webu a serverové funkce rezervace. Resend, Inc. (odesílání e-mailů při rezervaci semináře). Google (videohovory Google Meet). Videohovory probíhají přes Google Meet nebo WhatsApp; nahrávání neprovádím. Meta Platforms Ireland Limited (Meta Pixel, jen s vaším souhlasem). Google Ireland Limited (značka Google Ads, jen s vaším souhlasem). Rezervační systém Reservanto s.r.o. (viz výše). Pokud s vámi komunikuji přes WhatsApp (zprávy nebo videohovor), zpracovává je WhatsApp Ireland Limited (Meta). Vercel, Resend, Google a Meta mohou údaje zpracovávat i mimo Evropský hospodářský prostor, a to na základě standardních smluvních doložek nebo rozhodnutí o odpovídající ochraně. Jinak údaje nepředáváme žádným dalším třetím stranám.</p>
+  ${PRAVO.GDPR_PRIJEMCI}
 
   <h2>Vaše práva</h2>
   <ul class="rules">
@@ -2685,13 +2687,13 @@ add('/ochrana-osobnich-udaju', {
     <li>Námitka proti zpracování (čl. 21).</li>
     <li>Podat stížnost u <a href="https://www.uoou.cz/" target="_blank" rel="noopener noreferrer">Úřadu pro ochranu osobních údajů</a>.</li>
   </ul>
-  <p>Souhlas se zpracováním u aplikace můžete kdykoli odvolat tak, že údaje jednoduše nepoužijete nebo je v aplikaci smažete. Protože se u nás vůbec neukládají, k jejich „výmazu na vyžádání“ u nás není co dělat; o jejich smazání ve vašem vlastním zařízení nebo e-mailu se staráte vy sami. Souhlas se zpracováním při rezervaci semináře můžete kdykoli odvolat e-mailem na <a href="mailto:${EMAIL}">${EMAIL}</a>; odvolání nemá vliv na zákonnost zpracování před jeho odvoláním.</p>
+  ${PRAVO.GDPR_PRAVA}
 
   <h2>Automatizované rozhodování</h2>
   <p>Neprovádíme žádné automatizované individuální rozhodování ani profilování ve smyslu čl. 22 GDPR.</p>
 
   <h2>Povinnost poskytnout údaje</h2>
-  <p>Používání aplikace není povinné a není podmínkou ničeho. Údaje poskytujete dobrovolně a v rozsahu, který sami zvolíte. U rezervace semináře je poskytnutí jména a e-mailu nezbytné, bez nich ji nelze dokončit.</p>
+  ${PRAVO.GDPR_POVINNOST}
 </section>
 `,
 });

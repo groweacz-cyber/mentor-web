@@ -44,10 +44,10 @@ test('storno: jednotné znění v FAQ, semináři a v obchodních podmínkách A
 
 test('obchodní podmínky: mlčenlivost, krize, 18+, IČO, telefon, účinnost, historie; bez zástupných textů', () => {
   const t = plain('obchodni-podminky/index.html');
-  for (const x of ['Obsah rozhovorů považuje poskytovatel za důvěrný.', 'Peer podpora není určena k řešení akutních krizových situací', 'Služba je určena osobám starším 18 let.', 'IČ 87690772', 'telefon +420 720 385 282', 'Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem.', 'Historie verzí', 'v mezích uvedených v bodě 2 těchto podmínek']) assert.ok(t.includes(x), x);
+  for (const x of ['Obsah rozhovorů považuje poskytovatel za důvěrný.', 'Peer podpora není určena k řešení akutních krizových situací', 'Služba je určena osobám starším 18 let.', 'IČ 87690772', 'telefon +420 720 385 282', 'Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem.', 'v mezích uvedených v bodě 2 těchto podmínek']) assert.ok(t.includes(x), x);
   assert.ok(!t.includes('v mezích popsaných na stránce'));
-  assert.ok(nacti('obchodni-podminky/index.html').includes('/assets/vop/obchodni-podminky-2026-11-09.html'));
-  assert.ok(existsSync(join(ROOT, 'assets/vop/obchodni-podminky-2026-11-09.html')));
+  // Majitel 11. 12. 2026: starší znění se na webu nenabízejí (zatím nebyl žádný zákazník). Soubory zůstávají v assets/vop.
+  for (const p of ['obchodni-podminky/index.html', 'en/terms/index.html', 'sk/obchodne-podmienky/index.html']) assert.ok(!/id="historie"|href="#historie"|\/assets\/vop\//.test(nacti(p)), `${p}: historie verzí`);
   assert.ok(t.includes('Znění platí od 11. 12. 2026') && t.includes('nabývá účinnosti dne 23. 11. 2026') && t.includes('Část B je účinná od 23. 11. 2026'));
   assert.ok(!/DOPLNIT/.test(nacti('obchodni-podminky/index.html') + nacti('ochrana-osobnich-udaju/index.html') + nacti('jak-to-probiha/index.html')), 'žádné zástupné texty');
   assert.ok(plain('obchodni-podminky/index.html').split('Magistrát města České Budějovice').length - 1 === 2, 'živnostenský úřad v části A i B');

@@ -2871,15 +2871,6 @@ ${PRAVO.VOP_LEAD}</section>
   <h3>B12. Závěrečná ustanovení</h3>
   <p>Vztahy se řídí právem České republiky.</p>
 
-  <h2 id="historie">Historie verzí</h2>
-  <p>Starší znění obchodních podmínek je k dispozici ke stažení:</p>
-  <ul class="rules">
-    ${PRAVO.VOP_HISTORIE}
-    <li><a href="/assets/vop/obchodni-podminky-2026-12-05.html" download>Znění platné od 4. 12. 2026 do 5. 12. 2026</a> (před sjednocením s rezervačním systémem Reservanto; ceny a storno podmínky beze změny).</li>
-    <li><a href="/assets/vop/obchodni-podminky-2026-12-04.html" download>Znění platné od 23. 11. 2026 do 4. 12. 2026</a> (před upřesněním vymezení služby, bez změny cen, storno podmínek a dalších práv a povinností).</li>
-    <li><a href="/assets/vop/obchodni-podminky-2026-11-09.html" download>Znění zveřejněné do 9. 11. 2026</a> (Část A s účinností od 1. 12. 2026, Část B od 1. 11. 2026).</li>
-  </ul>
-
   <p class="callout-inline disclaimer">${NOTICE}</p>
 </section>
 `,

@@ -8,9 +8,9 @@ const li = (...x) => `<li>${t(...x)}</li>`;
 
 // ---------- Obchodní podmínky ----------
 export const VOP_LEAD = p(
-  'Podmínky služeb, které poskytuje Bc. Václav Kodeš pod značkou OCD mentor: <a href="#cast-a">Část A</a> (individuální peer podpora, rezervace přes Reservanto) a <a href="#cast-b">Část B</a> (Online semináře). Znění platí od 11. 12. 2026; doplňuje informace o službě, potvrzení před rezervací, důvěrnost, postup v krizi a odstoupení online. Ceny a storno podmínky se nemění. Starší znění je <a href="#historie">ke stažení níže</a>.',
-  'Terms for the services provided by Bc. Václav Kodeš under the OCD mentor brand: <a href="#cast-a">Part A</a> (individual peer support, booking via Reservanto) and <a href="#cast-b">Part B</a> (Online seminars). This version applies from 11 December 2026; it adds the service information, the confirmation before booking, confidentiality, the procedure in a crisis and online withdrawal. Prices and cancellation terms are unchanged. Older versions can be <a href="#historie">downloaded below</a>.',
-  'Podmienky služieb, ktoré poskytuje Bc. Václav Kodeš pod značkou OCD mentor: <a href="#cast-a">Časť A</a> (individuálna peer podpora, rezervácia cez Reservanto) a <a href="#cast-b">Časť B</a> (Online semináre). Znenie platí od 11. 12. 2026; dopĺňa informácie o službe, potvrdenie pred rezerváciou, dôvernosť, postup v kríze a odstúpenie online. Ceny a storno podmienky sa nemenia. Staršie znenie je <a href="#historie">na stiahnutie nižšie</a>.', 'lead');
+  'Podmínky služeb, které poskytuje Bc. Václav Kodeš pod značkou OCD mentor: <a href="#cast-a">Část A</a> (individuální peer podpora, rezervace přes Reservanto) a <a href="#cast-b">Část B</a> (Online semináře). Znění platí od 11. 12. 2026; doplňuje informace o službě, potvrzení před rezervací, důvěrnost, postup v krizi a odstoupení online. Ceny a storno podmínky se nemění.',
+  'Terms for the services provided by Bc. Václav Kodeš under the OCD mentor brand: <a href="#cast-a">Part A</a> (individual peer support, booking via Reservanto) and <a href="#cast-b">Part B</a> (Online seminars). This version applies from 11 December 2026; it adds the service information, the confirmation before booking, confidentiality, the procedure in a crisis and online withdrawal. Prices and cancellation terms are unchanged.',
+  'Podmienky služieb, ktoré poskytuje Bc. Václav Kodeš pod značkou OCD mentor: <a href="#cast-a">Časť A</a> (individuálna peer podpora, rezervácia cez Reservanto) a <a href="#cast-b">Časť B</a> (Online semináre). Znenie platí od 11. 12. 2026; dopĺňa informácie o službe, potvrdenie pred rezerváciou, dôvernosť, postup v kríze a odstúpenie online. Ceny a storno podmienky sa nemenia.', 'lead');
 
 export const VOP_CIL = li(
   'Poskytovaná služba nemá předem stanovený terapeutický nebo léčebný cíl. Poskytovatel v průběhu setkání nestanovuje klientovi individuální postupy, úkoly ani doporučení směřující ke změně jeho zdravotního nebo psychického stavu. Veškeré sdílené zkušenosti mají výhradně osobní a subjektivní charakter.',
@@ -66,11 +66,6 @@ export const VOP_UCINNOST = li(
   'Část A těchto obchodních podmínek nabývá účinnosti dne 23. 11. 2026. Znění upravené dne 11. 12. 2026 (Část A i Část B) platí pro smlouvy uzavřené od tohoto dne.',
   'Part A of these terms takes effect on 23 November 2026. The wording amended on 11 December 2026 (Parts A and B) applies to contracts concluded from that date.',
   'Časť A týchto obchodných podmienok nadobúda účinnosť 23. 11. 2026. Znenie upravené 11. 12. 2026 (Časť A aj Časť B) platí pre zmluvy uzavreté od tohto dňa.');
-
-export const VOP_HISTORIE = li(
-  '<a href="/assets/vop/obchodni-podminky-2026-12-11.html">Znění platné od 5. 12. 2026 do 10. 12. 2026</a>.',
-  '<a href="/assets/vop/obchodni-podminky-2026-12-11.html">Version in force from 5 to 10 December 2026</a> (in Czech).',
-  '<a href="/assets/vop/obchodni-podminky-2026-12-11.html">Znenie platné od 5. 12. 2026 do 10. 12. 2026</a> (v češtine).');
 
 // ---------- Ochrana osobních údajů ----------
 export const GDPR_REZERVACE = li(

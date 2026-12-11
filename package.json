@@ -6,6 +6,7 @@
   "scripts": {
     "gen": "node tools/gen.mjs",
     "og": "node tools/og.mjs",
+    "pdf": "node tools/pdf.mjs",
     "audit": "node tools/audit.mjs",
     "test": "node --test tools/test/*.test.mjs",
     "dev": "node tools/dev-server.mjs",

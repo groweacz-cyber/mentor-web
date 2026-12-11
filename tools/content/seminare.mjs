@@ -1,6 +1,7 @@
 // Texty a HTML stránek Online semináře: přehled /seminare, stránky programů /seminare/<stranka>, /seminare/rezervace a /seminare/rezervace/potvrzeni.
 // Programy, termíny, ceny a stavy běhů se berou z data/seminare.json (přes api/_lib/seminare.js), nikdy se nepíšou ručně.
 // Každá funkce má parametr `jaz` ('cs' výchozí, 'en' = anglická verze psaná přímo, ne překladem podle slovníku, protože obsahuje data).
+import { PROHLASENI } from '../../api/_lib/prohlaseni.js';
 import { readFileSync } from 'node:fs';
 import { denSPredlozkou, denSPredlozkouEn, dlouhyDatumJ, formatDatumJ, mesiceEn, stavBehu } from '../../api/_lib/seminare.js';
 import { POVAHA_PREHLED, POVAHA_PREHLED_EN, textyProgramu, formatCastkaJ } from '../../api/_lib/texty.js';
@@ -485,8 +486,8 @@ const SOUHLASY_EN = {
   },
 };
 const PODMINKY_SOUHLAS = 'Seznámil/a jsem se s <a href="/obchodni-podminky">obchodními podmínkami</a> a <a href="/ochrana-osobnich-udaju">zásadami ochrany osobních údajů</a>.';
-const ZAHAJENI_SOUHLAS = 'Výslovně žádám, aby poskytovatel zahájil poskytování mnou rezervované služby před uplynutím 14denní lhůty pro odstoupení od smlouvy. Beru na vědomí, že pokud od smlouvy odstoupím, uhradím poměrnou část ceny za již poskytnuté plnění, a že po úplném poskytnutí služby právo na odstoupení zaniká.';
-const ZAHAJENI_SOUHLAS_EN = 'I expressly request that the provider start providing the service I have booked before the 14-day period for withdrawing from the contract has expired. I acknowledge that if I withdraw from the contract, I will pay a proportionate part of the price for the performance already provided, and that once the service has been fully provided, the right of withdrawal expires.';
+// Znění podle právního posouzení z prosince 2026 (stejné jako u rezervace setkání).
+const [, ZAHAJENI_SOUHLAS, ZAHAJENI_SOUHLAS_EN] = PROHLASENI.find((x) => x[0] === 'zahajeni');
 const PODMINKY_SOUHLAS_EN = 'I have read the <a href="{TERMS}">terms and conditions</a> and the <a href="{PRIVACY}">privacy policy</a>.';
 
 const blokProgramu = (p, data, now, jaz) => {
@@ -570,7 +571,7 @@ ${programy.map((p) => souhlasyProgramu(p, jaz)).join('\n\n')}
 
     <p class="callout-inline"><strong>${L(jaz, 'Zkontrolujte i spam.', 'Check your spam folder too.')}</strong> ${spam(jaz)} ${L(jaz, 'Platební údaje uvidíte i na stránce po odeslání rezervace.', 'You will also see the payment details on the page after you submit the booking.')}</p>
 
-    <div class="actions"><button type="submit" class="btn btn-cta" id="rez-odeslat">${L(jaz, 'Odeslat rezervaci', 'Submit booking')}</button></div>
+    <div class="actions"><button type="submit" class="btn btn-cta" id="rez-odeslat">${L(jaz, 'Objednávka zavazující k platbě', 'Order with obligation to pay')}</button></div>
     <p id="rez-stav" class="msg" role="status" aria-live="polite"></p>
     <p class="small">${L(jaz, 'Údaje se odesílají jen kvůli rezervaci. Neposílají se v adrese stránky a neukládají se do prohlížeče.', 'The details are sent only for the booking. They are not sent in the page address and are not stored in the browser.')} ${esc(krize(jaz))}</p>
   </form>

@@ -52,8 +52,8 @@ const server = http.createServer(async (req, res) => {
   for (const [k, v] of globalniHlavicky()) res.setHeader(k, v);
   try {
     if (url.pathname === '/__stop' && req.method === 'POST') { res.end('bye'); setTimeout(() => process.exit(0), 100); return; }
-    if (url.pathname === '/api/rezervace') {
-      const { default: handler } = await import(`${pathToFileURL(join(ROOT, 'api', 'rezervace.js')).href}?t=${Date.now()}`);
+    if (/^\/api\/(rezervace|potvrzeni|odstoupeni)$/.test(url.pathname)) {
+      const { default: handler } = await import(`${pathToFileURL(join(ROOT, 'api', `${url.pathname.slice(5)}.js`)).href}?t=${Date.now()}`);
       const surove = req.method === 'POST' ? await cteni(req) : '';
       req.body = /json/i.test(req.headers['content-type'] || '') && surove ? (() => { try { return JSON.parse(surove); } catch { return surove; } })() : surove || undefined;
       return await handler(req, res);

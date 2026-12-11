@@ -7,6 +7,7 @@ import { validujRezervaci } from './_lib/validace.js';
 import { limitPrekrocen, otisk } from './_lib/limit.js';
 import { emailMajitel, emailUcastnik, vytvorOdesilac } from './_lib/mail.js';
 import { nactiKonfiguraci } from './_lib/konfigurace.js';
+import { prilohyDokumentu } from './_lib/formular.js';
 
 const MAX_TELO = 4096;
 const mezipamet = new Map();
@@ -100,10 +101,13 @@ export function vytvorHandler({ env = () => process.env, odesilac = vytvorOdesil
     const spd = spdRetezec({ iban: rez.iban, castka: rez.castka, vs, prijemce: konf.majitel, zprava: ZPRAVA_PRO_PRIJEMCE });
     const odesli = await odesilac(konf);
     const spolecne = { od: konf.mailFrom, odJmeno: konf.majitel };
+    // Informace o službě a obchodní podmínky v PDF dostává účastník i poskytovatel (doklad k založení).
+    const dokumenty = prilohyDokumentu(jaz);
+    const sDokumenty = (z) => ({ ...z, prilohy: [...(z.prilohy || []), ...dokumenty] });
 
     if (konf.posilatUcastnikovi) {
       try {
-        await odesli({ ...spolecne, komu: v.hodnoty.email, komuJmeno: `${v.hodnoty.jmeno} ${v.hodnoty.prijmeni}`, replyTo: konf.notifyEmail, zprava: emailUcastnik({ rez, konf, odkazPodminky: `${konf.web}${jaz === 'en' ? '/en/terms' : jaz === 'sk' ? '/sk/obchodne-podmienky' : '/obchodni-podminky'}`, spd, jazyk: jaz }) });
+        await odesli({ ...spolecne, komu: v.hodnoty.email, komuJmeno: `${v.hodnoty.jmeno} ${v.hodnoty.prijmeni}`, replyTo: konf.notifyEmail, zprava: sDokumenty(emailUcastnik({ rez, konf, odkazPodminky: `${konf.web}${jaz === 'en' ? '/en/terms' : jaz === 'sk' ? '/sk/obchodne-podmienky' : '/obchodni-podminky'}`, spd, jazyk: jaz })) });
       } catch (e) {
         console.error('rezervace: e-mail účastníkovi se nepodařilo odeslat', { vs, kod: e.kod });
         return odpovez(res, 502, { ok: false, kod: 'email-selhal' });
@@ -111,7 +115,7 @@ export function vytvorHandler({ env = () => process.env, odesilac = vytvorOdesil
     }
     try {
       const objednano = new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', dateStyle: 'medium', timeStyle: 'short' }).format(ted0);
-      await odesli({ ...spolecne, komu: konf.notifyEmail, replyTo: v.hodnoty.email, zprava: emailMajitel({ rez, osoba: v.hodnoty, konf, objednano, ucastnikOdeslan: konf.posilatUcastnikovi, jazyk: jaz }) });
+      await odesli({ ...spolecne, komu: konf.notifyEmail, replyTo: v.hodnoty.email, zprava: sDokumenty(emailMajitel({ rez, osoba: v.hodnoty, konf, objednano, ucastnikOdeslan: konf.posilatUcastnikovi, jazyk: jaz })) });
     } catch (e) {
       // Účastník má platební údaje, rezervace platí. Majitel se o ní dozví z banky nebo z logu (VS).
       console.error('rezervace: upozornění majiteli se nepodařilo odeslat', { vs, kod: e.kod });

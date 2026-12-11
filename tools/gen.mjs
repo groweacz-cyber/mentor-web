@@ -10,6 +10,8 @@ import { TYPY_DALSI } from './content/typy2.mjs';
 import { nactiData as nactiDataSeminare, pripravProgramy } from '../api/_lib/seminare.js';
 import { POVAHA_SEMINARE, POVAHA_BLIZKE, formatCastka, formatCastkaEn } from '../api/_lib/texty.js';
 import * as SEM from './content/seminare.mjs';
+import { STRANKA_DOKUMENT, STRANKA_PRED, STRANKA_ODSTOUPENI } from './content/pravni.mjs';
+import * as PRAVO from './content/pravni-upravy.mjs';
 import { createTranslator, normText } from './i18n/translate.mjs';
 import { maAnglickouVerzi, anglickaAdresa, maVerzi, adresaVerze, PRELOZENE_JAZYKY } from './i18n/slugs.mjs';
 import dictPairs from './i18n/dict.mjs';
@@ -27,7 +29,8 @@ const AUTHOR = 'Bc. Václav Kodeš';
 const ADDRESS = 'Strážkovice 128, 374 01 Trhové Sviny';
 // Oficiální widget rezervačního systému Reservanto (id 25616). Barvy nastavené na odstín zeleně webu.
 const bookDiv = `<div class="reservanto-widget" data-text="Domluvit si setkání" data-id="25616" data-color-text="#ffffff" data-color-text-shadow="transparent" data-color-bg="#1f6b46" data-color-bg-hover="#2a7f5b" data-color-boxshadow="#163a41"></div>`;
-const bookScript = `<script defer id="reservanto-widget-script" type="text/javascript" src="https://booking.reservanto.cz/Script/reservanto-script.js?id=25616"></script>`;
+// Skript Reservanta se na web nenačítá: do rezervačního systému se jde až přes stránku /pred-rezervaci (potvrzení podle právního posouzení).
+const bookScript = '';
 // Bezplatné úvodní setkání: Reservanto ukáže jen tuto službu (číslo 121756 v Reservantu), takže se přes tohle tlačítko
 // nedá objednat nic placeného. Proto před ním není okno se souhlasy k ceně a odstoupení (třída rsv-zdarma, viz rezervace-souhlas.js).
 const TEXT_ZDARMA = 'Domluvit úvodní online setkání';
@@ -62,16 +65,15 @@ const eurEn = (html) => html.split('\n').map((ln) => {
 }).join('\n');
 const poznZdarma = '<p class="small rsv-note">Rezervací bezplatného setkání berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
 const bookBtn = () => `${bookDivFree}\n${bookScript}`;
-// Záložní tlačítko uvnitř každého widgetu: je na stránce od první chvíle (skript Reservanta se spouští až po načtení
-// celé stránky) a ten ho pak vymění za své. Když se nenačte vůbec, vede rovnou na rezervační stránku Reservanta.
-// U placených setkání vede bez skriptu jen na /kontakt; na Reservanto pošle až rezervace-souhlas.js po potvrzení souhlasů.
+// Každé rezervační tlačítko vede na potvrzení před rezervací. Přímý odkaz do Reservanta na webu nikde není,
+// adresu vrací až server po uložení potvrzení (api/potvrzeni.js).
+const KOD_SLUZBY = { 121756: 'uvodni', 123148: 'uvodni', 121757: 'setkani', 123149: 'setkani', 121758: 'balicek' };
 const sZalohou = (html) => html.replace(/<div class="(reservanto-widget[^"]*)"([^>]*)><\/div>/g, (m, cls, attrs) => {
   const text = /data-text="([^"]*)"/.exec(attrs)?.[1];
   if (!text) return m;
-  const sluzby = /data-allowedserviceids="([^"]*)"/.exec(attrs)?.[1];
-  const adresa = `https://booking.reservanto.cz/Modal/?id=25616${sluzby ? `&amp;sIds=${sluzby}` : ''}`;
-  const kam = cls.includes('rsv-zdarma') ? `href="${adresa}"` : `href="/kontakt" data-rsv="${adresa}"`;
-  return `<div class="${cls}"${attrs}><a class="reservanto-button rsv-zaloha" ${kam} rel="nofollow">${text}</a></div>`;
+  const sluzby = /data-allowedserviceids="([^"]*)"/.exec(attrs)?.[1] || '';
+  const kod = cls.includes('rsv-zdarma') ? 'uvodni' : KOD_SLUZBY[sluzby] || 'dalsi';
+  return `<div class="${cls}"${attrs}><a class="reservanto-button rsv-zaloha" href="/pred-rezervaci?sluzba=${kod}" rel="nofollow">${text}</a></div>`;
 });
 const SITE = 'https://ocdmentor.cz';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -575,7 +577,7 @@ function page({ path: pathArg, title, desc, body, jsonld, noindex, robots, scrip
   const jsPro = (src) => (L && L.skripty.has(src) ? src.replace('/assets/js/', `/assets/js/${L.kod}/`) : src);
   const isNoindex = !!noindex || /noindex/.test(robots || '');
   // lišta cookies a Meta Pixel: jen na veřejných stránkách; ne v aplikaci (citlivá data), ne na konceptech a offline stránce
-  const cookiesOn = !app && !draft && !isNoindex;
+  const cookiesOn = !app && !draft && !isNoindex && path !== '/odstoupeni-od-smlouvy';
   const robotsContent = robots || (noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large');
   const navHtml = nav
     .map(([h, t, sub, typ]) => {
@@ -641,7 +643,7 @@ function page({ path: pathArg, title, desc, body, jsonld, noindex, robots, scrip
     CFG.verification?.bing ? `<meta name="msvalidate.01" content="${attr(CFG.verification.bing)}">` : '',
   ].filter(Boolean).join('\n');
 
-  const FLOAT_OFF = new Set(['/pomoc', '/kontakt', '/jak-to-probiha', '/obchodni-podminky', '/ochrana-osobnich-udaju', '/koncepty', '/offline', '/404', '/seminare', ...SEM_STRANKY_PROGRAMU, '/seminare/rezervace', '/seminare/rezervace/potvrzeni']);
+  const FLOAT_OFF = new Set(['/informace-o-sluzbe', '/pred-rezervaci', '/odstoupeni-od-smlouvy', '/pomoc', '/kontakt', '/jak-to-probiha', '/obchodni-podminky', '/ochrana-osobnich-udaju', '/koncepty', '/offline', '/404', '/seminare', ...SEM_STRANKY_PROGRAMU, '/seminare/rezervace', '/seminare/rezervace/potvrzeni']);
   const showFloat = floatCta ?? (!isNoindex && !app && !draft && !FLOAT_OFF.has(path));
   const floatHtml = showFloat
     ? `<aside class="float-cta js-only" id="float-cta" aria-label="Úvodní setkání zdarma" hidden>\n  <a class="btn btn-cta btn-sm float-book" href="/kontakt">Úvodní setkání zdarma</a>\n  <button type="button" class="float-close" aria-label="Zavřít lištu">×</button>\n</aside>\n`
@@ -744,6 +746,8 @@ ${crumbsHtml}${b}
       <li><a href="/typy-ocd">Typy OCD</a></li>
       <li><a href="/clanky">Články</a></li>
       <li><a href="/obchodni-podminky">Obchodní podmínky</a></li>
+      <li><a href="/informace-o-sluzbe">Informace o službě a prohlášení klienta</a></li>
+      <li><a href="/odstoupeni-od-smlouvy">Odstoupit od smlouvy</a></li>
       <li><a href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a></li>
       <li><a href="/kontakt">Kontakt</a></li>
       <li><a href="/pro-blizke">Pro blízké</a></li>
@@ -756,29 +760,7 @@ ${crumbsHtml}${b}
   </div>
 </footer>
 ${app ? sosHtml : ''}
-${floatHtml}<dialog id="rsv-modal" aria-labelledby="rsv-modal-h" aria-modal="true">
-  <div class="rsv-inner">
-    <h2 id="rsv-modal-h">Než budete pokračovat k rezervaci</h2>
-    <div class="rsv-text">
-      <p><strong>Úvodní 15minutové setkání je zdarma, nic neplatíte.</strong></p>
-      <p>Jako spotřebitel můžete do 14 dnů od uzavření smlouvy od ní odstoupit bez udání důvodu. Pokud chcete, aby setkání proběhlo dříve, musíte o to výslovně požádat. Plné znění najdete v <a href="/obchodni-podminky#odstoupeni" target="_blank" rel="noopener">obchodních podmínkách</a>.</p>
-    </div>
-    <label class="rsv-check">
-      <input type="checkbox" id="rsv-consent-vop">
-      <span>Seznámil/a jsem se s <a href="/obchodni-podminky" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="/ochrana-osobnich-udaju" target="_blank" rel="noopener">zásadami ochrany osobních údajů</a>.</span>
-    </label>
-    <label class="rsv-check">
-      <input type="checkbox" id="rsv-consent-start">
-      <span>Výslovně žádám, aby poskytovatel zahájil poskytování mnou rezervované služby před uplynutím 14denní lhůty pro odstoupení od smlouvy. Beru na vědomí, že pokud od smlouvy odstoupím, uhradím poměrnou část ceny za již poskytnuté plnění, a že po úplném poskytnutí služby právo na odstoupení zaniká.</span>
-    </label>
-    <p class="rsv-hint" id="rsv-hint">Obě políčka jsou samostatná a nejsou předzaškrtnutá. Tlačítko se zpřístupní, až zaškrtnete obě.</p>
-    <div class="rsv-actions">
-      <button type="button" id="rsv-confirm" class="btn btn-cta" aria-describedby="rsv-hint" disabled>Pokračovat k rezervaci</button>
-      <button type="button" id="rsv-cancel" class="btn btn-ghost">Zpět</button>
-    </div>
-  </div>
-</dialog>
-${sMailem ? mailModal : ''}${cookiesOn ? `<section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-h" hidden>
+${floatHtml}${sMailem ? mailModal : ''}${cookiesOn ? `<section class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-h" hidden>
   <div class="cookie-inner">
     <h2 id="cookie-h">Cookies a měření reklamy</h2>
     <p id="cookie-text">Web funguje i bez cookies. Se svolením zapneme Meta Pixel (Facebook) a značku Google Ads, které nám pomáhají vyhodnotit, jak se k nám lidé dostanou z naší reklamy. Meta a Google se tím dozví, že jste na webu byli, Google také to, že jste klikli na tlačítko rezervace. Svolení můžete kdykoli změnit v patičce přes „Nastavení cookies“. <a href="/ochrana-osobnich-udaju#cookies">Více informací</a></p>
@@ -789,7 +771,6 @@ ${sMailem ? mailModal : ''}${cookiesOn ? `<section class="cookie-banner" id="coo
     </div>
   </div>
 </section>` : ''}
-<script defer src="${jsPro('/assets/js/rezervace-souhlas.js')}"></script>
 ${cookiesOn ? `<script src="/assets/js/cookie.js" defer></script>` : ''}
 ${b.includes('class="gl-wrap"') ? `<script src="${jsPro('/assets/js/slovnicek.js')}" defer></script>` : ''}
 ${b.includes('class="zk-track"') ? `<script src="${jsPro('/assets/js/zkusenosti.js')}" defer></script>` : ''}
@@ -1495,6 +1476,8 @@ add('/jak-to-probiha', {
 <section class="wrap block">
   <h2>Co je peer podpora?</h2>
   <p>Peer podpora je forma lidské podpory založená na sdílení vlastní zkušenosti. Člověk, který má osobní zkušenost s OCD, nabízí druhému člověku prostor pro rozhovor, pochopení a sdílení. Nejde o terapii, psychologické poradenství ani zdravotní službu.</p>
+  <p>${PRAVO.PREZENTACE}</p>
+  <p>${PRAVO.PREZENTACE_ODKAZ}</p>
 </section>
 
 <section class="wrap block">
@@ -1516,6 +1499,7 @@ ${JAK.cenik.map((c) => `    <article class="card">
       <div class="price-book">${priceNum(c.cena) ? bookDivPaid('Objednat setkání').replace('data-id="25616"', `data-id="25616" data-allowedserviceids="${SLUZBA_KARTY[JAK.cenik.indexOf(c)]}"`) : bookDivFree + '\n' + poznZdarma}</div>
     </article>`).join('\n')}
   </div>
+  ${PRAVO.POZNAMKA_REZERVACE}
   ${bookScript}
 </section>
 
@@ -2657,7 +2641,9 @@ add('/ochrana-osobnich-udaju', {
   <ol class="rules">
     <li><strong>Aplikace (/aplikace):</strong> vaše odpovědi se ukládají jen ve vašem zařízení, v úložišti prohlížeče (localStorage). Nikdy se neodesílají na žádný server ani nám. Smazat je můžete kdykoli v sekci <a href="/aplikace/nastaveni">Data a připomínky</a>. Právní základ: váš souhlas udělený při prvním spuštění aplikace.</li>
     <li><strong>E-mailová komunikace:</strong> pokud nám napíšete, zpracováváme váš e-mail a obsah zprávy jen za účelem odpovědi a vyřízení dotazu. Právní základ: jednání před uzavřením spolupráce nebo oprávněný zájem odpovědět na dotaz (čl. 6 odst. 1 písm. b, f GDPR). E-mail není šifrovaná zpráva.</li>
-    <li><strong>Rezervace setkání:</strong> tlačítko pro rezervaci setkání (na úvodní stránce a na stránkách Jak to probíhá, Online semináře a Pro blízké) načítá widget společnosti Reservanto s.r.o. (IČ 24298395, Liberec). Už samotným načtením stránky se vaše IP adresa dostane k Reservantu. Pokud si rezervaci dokončíte, zadáváte do Reservanta jméno, telefon a e-mail, které slouží k vyřízení rezervace a ke komunikaci s vámi. Zda Reservanto tyto údaje zpracovává jako samostatný správce, nebo jako náš zpracovatel, se řídí jeho aktuálními podmínkami — podrobnosti najdete ve <a href="https://reservanto.cz/ochrana-osobnich-udaju" target="_blank" rel="noopener noreferrer">vlastních zásadách ochrany osobních údajů Reservanta</a>. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
+    ${PRAVO.GDPR_REZERVACE}
+    ${PRAVO.GDPR_POTVRZENI}
+    ${PRAVO.GDPR_ZDRAVI}
     <li><strong>Telefon a WhatsApp:</strong> po rezervaci vás zpravidla kontaktuji telefonicky nebo přes WhatsApp, abychom domluvili podrobnosti setkání. Vaše telefonní číslo k tomu použiji jen za tímto účelem. Komunikace přes WhatsApp probíhá přes službu provozovanou společností WhatsApp Ireland Limited (Meta), která zprávy přenáší přes svou infrastrukturu; neslibuji, že tyto zprávy zůstávají jen na vašem nebo mém zařízení. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
     <li><strong>Messenger:</strong> pokud mi napíšete přes Facebook Messenger, zprávu zpracovává také Meta Platforms Ireland Limited, která ji přenáší a ukládá přes svou infrastrukturu; neslibuji, že zpráva zůstane jen na vašem nebo mém zařízení. Zdravotní údaje do zprávy raději nepište a podrobnosti si nechte na domluvený rozhovor. Zprávu uchovávám jen po dobu nutnou k vyřízení dotazu a poté nejdéle 1 rok po skončení spolupráce. Právní základ: jednání před uzavřením spolupráce (čl. 6 odst. 1 písm. b GDPR).</li>
     <li><strong>Rezervace online semináře (/seminare):</strong> zpracovávám jméno, příjmení, e-mail, telefonní číslo (ke spojení, například přes WhatsApp) a informace o rezervaci a platbě (zvolený běh a termíny, variabilní symbol, částka; číslo účtu odesílatele vidím v bance po připsání platby). Samotná účast na semináři o OCD může vypovídat o zdravotním stavu účastníka nebo jeho blízkého, což je zvláštní kategorie údajů. U programu pro blízké prodejce údaje o člověku s OCD neshromažďuje. Pokud je účastník přesto na setkání sdělí, použije je prodejce jen pro účel daného hovoru a nezaznamenává je. Formulář odesílá údaje na serverovou funkci webu hostovanou ve Vercelu (region EU), která z nich jen sestaví a odešle e-maily (účastníkovi s platebními údaji a mně s upozorněním na novou rezervaci) a nic neukládá. Účel a právní základ: rezervace a plnění smlouvy (čl. 6 odst. 1 písm. b GDPR), plnění účetních a daňových povinností (čl. 6 odst. 1 písm. c) a výslovný souhlas se zpracováním informace o zdravotním stavu plynoucí z účasti (čl. 9 odst. 2 písm. a).</li>
@@ -2710,6 +2696,28 @@ add('/ochrana-osobnich-udaju', {
 `,
 });
 
+// ---------- Informace o službě, potvrzení před rezervací, odstoupení (právní posouzení 12/2026) ----------
+add('/informace-o-sluzbe', {
+  title: 'Informace o službě a prohlášení klienta | ocdmentor.cz',
+  desc: 'Co peer podpora je a co není, jak probíhá, kolik stojí, důvěrnost, postup v krizi a prohlášení, které klient potvrzuje před rezervací setkání.',
+  ogTitle: 'Informace o službě',
+  body: STRANKA_DOKUMENT,
+});
+add('/pred-rezervaci', {
+  title: 'Než si rezervujete setkání | ocdmentor.cz',
+  desc: 'Potvrzení informací o službě před rezervací setkání peer podpory.',
+  noindex: true,
+  script: '/assets/js/pravni-formular.js',
+  body: STRANKA_PRED,
+});
+add('/odstoupeni-od-smlouvy', {
+  title: 'Odstoupit od smlouvy | ocdmentor.cz',
+  desc: 'Online odstoupení od smlouvy do 14 dnů: vyplňte formulář a potvrzení s datem a časem vám přijde e-mailem. Platí pro setkání peer podpory i semináře.',
+  ogTitle: 'Odstoupit od smlouvy',
+  script: '/assets/js/pravni-formular.js',
+  body: STRANKA_ODSTOUPENI,
+});
+
 // ---------- Obchodní podmínky ----------
 add('/obchodni-podminky', {
   title: "Obchodní podmínky | ocdmentor.cz",
@@ -2717,7 +2725,7 @@ add('/obchodni-podminky', {
   ogTitle: 'Obchodní podmínky',
   body: `
 <section class="wrap page-head"><h1>Obchodní podmínky</h1>
-<p class="lead">Podmínky služeb, které poskytuje ${AUTHOR} pod značkou ${BRAND}. <a href="#cast-a">Část A</a> (individuální peer podpora, rezervace přes Reservanto) i <a href="#cast-b">Část B</a> (Online semináře) jsou účinné od 23. 11. 2026. Od 5. 12. 2026 platí upravené znění Části A, shodné na webu i v rezervačním systému Reservanto (sjednocené názvy služeb, doplněná služba pro blízké a postup odstoupení; ceny a storno podmínky beze změny). Starší znění je <a href="#historie">ke stažení níže</a>.</p></section>
+${PRAVO.VOP_LEAD}</section>
 <section class="wrap block prose">
   <h2 id="cast-a">Část A: Individuální peer podpora a setkání (rezervace přes Reservanto)</h2>
   <p class="small">Část A se týká úvodního setkání, individuální peer podpory, peer podpory pro blízké a balíčku setkání. Pro Online semináře platí Část B níže.</p>
@@ -2736,8 +2744,10 @@ add('/obchodni-podminky', {
     <li>Poskytovatel neslibuje a nezaručuje vyléčení OCD ani konkrétní výsledek spolupráce.</li>
     <li>Poskytovatel neradí s léky ani s ukončením odborné péče.</li>
     <li>Služba je určena osobám starším 18 let.</li>
+    ${PRAVO.VOP_CIL}
     <li>Pokud klient prožívá akutní krizi nebo má myšlenky na sebepoškození, má se obrátit na tísňovou linku 112, zdravotnickou záchrannou službu 155 nebo Linku první psychické pomoci 116 123, ne na poskytovatele.</li>
   </ul>
+  ${PRAVO.VOP_DOKUMENT}
 
   <h3>3. Nabízené služby a ceny</h3>
   <ul class="rules">
@@ -2746,17 +2756,11 @@ add('/obchodni-podminky', {
     <li><strong>Individuální peer podpora pro blízké</strong> — 50 minut, online, 890 Kč. Je určena blízkým lidí s OCD (partnerům, rodičům, dětem a přátelům), ne přímo osobě s OCD. Poskytovatel neposuzuje konkrétního člověka ani nediagnostikuje.</li>
     <li><strong>Dvě setkání peer podpory</strong> — 2× 50 minut, online, 1 600 Kč.</li>
   </ul>
-  <p>Aktuální nabídka a ceny jsou vždy k dispozici i přímo v rezervačním systému Reservanto při objednávání. Stejné znění těchto obchodních podmínek (Část A) je zveřejněno i v rezervačním systému Reservanto. Klient při rezervaci souhlasí se zněním platným v okamžiku objednávky.</p>
+  ${PRAVO.VOP_ZNENI}
   <p>Poskytovatel není plátcem DPH. Uvedené ceny jsou tedy konečné a nejsou navyšovány o DPH.</p>
 
   <h3>4. Rezervace a platba</h3>
-  <ul class="rules">
-    <li>Rezervace probíhá online přes rezervační systém Reservanto, dostupný přes tlačítka „Domluvit úvodní online setkání“ a „Rezervovat další online setkání“ na webu poskytovatele.</li>
-    <li>Klient si může rezervovat i termín na tentýž den, pokud je v Reservantu volný.</li>
-    <li>Placená setkání klient hradí při rezervaci, způsobem nabízeným v Reservantu.</li>
-    <li>Smlouva mezi poskytovatelem a klientem je uzavřena okamžikem potvrzení rezervace v Reservantu.</li>
-    <li>Služby se poskytují online (např. formou videohovoru), způsob spojení poskytovatel klientovi upřesní před setkáním.</li>
-  </ul>
+  ${PRAVO.VOP_REZERVACE}
 
   <h3>5. Storno podmínky</h3>
   <ul class="rules">
@@ -2778,7 +2782,7 @@ add('/obchodni-podminky', {
   </ul>
   <p>Samotné zrušení nebo přeložení termínu podle storno podmínek v bodě 5 je něco jiného než zákonné odstoupení od smlouvy popsané v tomto bodě. Klient může využít kterékoli z těchto práv, na které má podle okolností nárok.</p>
   <p>Odstoupení od smlouvy může klient poskytovateli oznámit e-mailem na <a href="mailto:${EMAIL}">${EMAIL}</a>, případně jiným jednoznačným prohlášením. Stačí, aby klient oznámení o odstoupení odeslal před uplynutím 14denní lhůty; k jeho doručení poskytovateli může dojít i později.</p>
-  <p>Odstoupit od smlouvy lze také prostřednictvím odkazu „Odstoupit od smlouvy“ v potvrzovacím e-mailu rezervace nebo v klientském portálu Reservanta. Poskytovatel přijetí odstoupení potvrdí.</p>
+  ${PRAVO.VOP_ODSTOUPENI_ONLINE}
   <p>Pro odstoupení není povinné použít žádný konkrétní formulář. Pro usnadnění níže nabízíme vzorový formulář podle vzoru stanoveného právními předpisy — jeho vyplnění a odeslání je dobrovolné.</p>
   <div class="callout-inline">
     <p><strong>Vzorový formulář pro odstoupení od smlouvy</strong><br>(vyplňte tento formulář a odešlete jej poskytovateli pouze v případě, že chcete odstoupit od smlouvy)</p>
@@ -2791,24 +2795,20 @@ add('/obchodni-podminky', {
     <p>Datum: …</p>
     <p>Podpis klienta (pouze je-li formulář zasílán v listinné podobě): …</p>
   </div>
-  <!-- Interní poznámka (nezobrazuje se na webu): výslovná žádost o zahájení služby před
-       uplynutím lhůty pro odstoupení (§1834 obč. zák.) a poučení o zániku práva na odstoupení po
-       plném poskytnutí služby (§1837 písm. a) obč. zák.) řeší modál souhlasu (#rsv-modal) se dvěma samostatnými nepředzaškrtnutými políčky, který
-       se musí potvrdit před každým otevřením rezervace v Reservantu. Nespoléhá se tedy na to,
-       zda totéž zajišťuje i samotný Reservanto. -->
 
   <h3>7. Práva a povinnosti stran</h3>
   <ul class="rules">
-    <li>Poskytovatel se zavazuje poskytnout objednanou službu s odbornou péčí odpovídající peer podpoře, v mezích uvedených v bodě 2 těchto podmínek.</li>
+    ${PRAVO.VOP_PECE}
+    ${PRAVO.VOP_NAHRAVANI}
     <li>Klient se zavazuje uvádět při rezervaci pravdivé a aktuální kontaktní údaje a dostavit se na sjednané setkání.</li>
     <li>Pokud klientovy obtíže přesahují rámec peer podpory (viz <a href="/pro-koho">Pro koho</a>), poskytovatel ho odkáže na odbornou pomoc.</li>
   </ul>
 
   <h3>8. Mlčenlivost</h3>
-  <p>Poskytovatel zachovává mlčenlivost o všem, co se klient během spolupráce svěří. Výjimkou jsou případy, kdy mu zákon ukládá oznámení nebo kdy hrozí bezprostřední nebezpečí pro život nebo zdraví klienta či jiné osoby. V takovém případě je poskytovatel oprávněn kontaktovat tísňové služby.</p>
+  ${PRAVO.VOP_MLCENLIVOST}
 
   <h3>9. Krize během setkání</h3>
-  <p>Pokud klient během setkání uvede akutní krizi nebo myšlenky na sebepoškození, může poskytovatel setkání přerušit nebo ukončit a odkázat klienta na tísňovou linku 112, záchrannou službu 155 nebo Linku první psychické pomoci 116 123. Poskytovatel není krizovou službou ani nemůže zaručit okamžitou reakci.</p>
+  ${PRAVO.VOP_KRIZE}
 
   <h3>10. Reklamace a stížnosti</h3>
   <p>Pokud nejste se službou spokojeni, napište na <a href="mailto:${EMAIL}">${EMAIL}</a>. Stížnost vyřídíme bez zbytečného odkladu.</p>
@@ -2819,7 +2819,7 @@ add('/obchodni-podminky', {
 
   <h3>12. Závěrečná ustanovení</h3>
   <ul class="rules">
-    <li>Část A těchto obchodních podmínek nabývá účinnosti dne 23. 11. 2026. Znění Části A upravené dne 5. 12. 2026 platí pro rezervace uzavřené od tohoto dne.</li>
+    ${PRAVO.VOP_UCINNOST}
     <li>Poskytovatel může tyto podmínky v přiměřeném rozsahu měnit; aktuální znění je vždy dostupné na této stránce.</li>
     <li>Pokud by se některé ustanovení těchto podmínek ukázalo neplatným nebo neúčinným, nemá to vliv na platnost ostatních ustanovení.</li>
   </ul>
@@ -2874,6 +2874,7 @@ add('/obchodni-podminky', {
   <h2 id="historie">Historie verzí</h2>
   <p>Starší znění obchodních podmínek je k dispozici ke stažení:</p>
   <ul class="rules">
+    ${PRAVO.VOP_HISTORIE}
     <li><a href="/assets/vop/obchodni-podminky-2026-12-05.html" download>Znění platné od 4. 12. 2026 do 5. 12. 2026</a> (před sjednocením s rezervačním systémem Reservanto; ceny a storno podmínky beze změny).</li>
     <li><a href="/assets/vop/obchodni-podminky-2026-12-04.html" download>Znění platné od 23. 11. 2026 do 4. 12. 2026</a> (před upřesněním vymezení služby, bez změny cen, storno podmínek a dalších práv a povinností).</li>
     <li><a href="/assets/vop/obchodni-podminky-2026-11-09.html" download>Znění zveřejněné do 9. 11. 2026</a> (Část A s účinností od 1. 12. 2026, Část B od 1. 11. 2026).</li>
@@ -3508,7 +3509,7 @@ writeFileSync(
     2
   ) + '\n'
 );
-const SW_VERSION = createHash('sha1').update(JSON.stringify(lastmod) + hashAsset('/assets/css/style.css') + hashAsset('/assets/js/rezervace-souhlas.js')).digest('hex').slice(0, 8);
+const SW_VERSION = createHash('sha1').update(JSON.stringify(lastmod) + hashAsset('/assets/css/style.css') + hashAsset('/assets/js/pravni-formular.js')).digest('hex').slice(0, 8);
 writeFileSync(join(OUT, 'sw.js'), readFileSync(join(OUT, 'tools/sw.template.js'), 'utf8').replace('__VERSION__', SW_VERSION));
 
 // ---------- Content-Security-Policy ----------

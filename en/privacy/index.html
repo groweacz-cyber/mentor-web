@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=3e9662b1">
+<link rel="stylesheet" href="/assets/css/style.css?v=05239202">
 
 <script type="application/ld+json">
 {
@@ -196,7 +196,9 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
   <ol class="rules">
     <li><strong>App (/aplikace):</strong> your answers are stored only on your device, in the browser storage (localStorage). They are never sent to any server or to us. You can delete them at any time in the <a href="/en/app/settings">Data and reminders</a> section. Legal basis: your consent given when you first start the app.</li>
     <li><strong>E-mail communication:</strong> if you write to us, we process your e-mail address and the content of the message only to reply and deal with your enquiry. Legal basis: steps taken prior to entering into cooperation or a legitimate interest in answering an enquiry (Art. 6(1)(b), (f) GDPR). E-mail is not an encrypted message.</li>
-    <li><strong>Booking a meeting:</strong> the meeting booking button (on the home page and on the pages How it works, Online seminars and For loved ones) loads a widget from Reservanto s.r.o. (company ID 24298395, Liberec). Merely loading the page makes your IP address reach Reservanto. If you complete a booking, you enter your name, phone number and e-mail into Reservanto, which are used to process the booking and to communicate with you. Whether Reservanto processes this data as an independent controller or as our processor depends on its current terms — you will find the details in <a href="https://reservanto.cz/ochrana-osobnich-udaju" target="_blank" rel="noopener noreferrer">Reservanto's own privacy policy</a>. Legal basis: steps taken prior to entering into cooperation (Art. 6(1)(b) GDPR).</li>
+    <li><strong>Booking a meeting:</strong> after you confirm the declaration on this website you continue to the booking system of Reservanto s.r.o. (Company ID 24298395, Liberec), where you enter your name, phone number and e-mail. They are used to handle the booking and to communicate with you. Do not write anything about your health in the booking note; I do not ask for a diagnosis or medical reports. How Reservanto processes data is described in <a href="https://reservanto.cz/ochrana-osobnich-udaju" target="_blank" rel="noopener noreferrer">its own policy</a>. Legal basis: steps before concluding a contract and its performance (Art. 6(1)(b) GDPR).</li>
+    <li><strong>Confirmation before booking and withdrawal from the contract:</strong> I process your name, e-mail, the chosen service, date and time, the wording of the confirmed statements and the document version, and for a withdrawal also details of the contract and possibly an account number. The website’s server function (Vercel, EU region) only assembles e-mails from them and sends them via Resend to you and to me; it stores nothing itself. They serve as proof that you were informed about the service. I keep them for the duration of the contract and 3 years after the last meeting, or until the end of any dispute. Legal basis: compliance with a legal obligation and the legitimate interest in defending legal claims (Art. 6(1)(c) and (f) GDPR).</li>
+    <li><strong>Health data:</strong> the very fact that you use a service focused on OCD may say something about your health, as may what you tell me in a meeting. I process such data only on the basis of your separate explicit consent (Art. 9(2)(a) GDPR), which you give before booking and can withdraw at any time. I do not record meetings, keep notes or a file about your difficulties, or use automatic transcripts or AI summaries. In invoices, e-mail subjects and calendars I describe the service neutrally.</li>
     <li><strong>Phone and WhatsApp:</strong> after you book, I usually contact you by phone or via WhatsApp to arrange the details of the meeting. I use your phone number only for this purpose. Communication via WhatsApp runs through a service operated by WhatsApp Ireland Limited (Meta), which carries messages through its own infrastructure; I do not promise that these messages stay only on your or my device. Legal basis: steps taken prior to entering into cooperation (Art. 6(1)(b) GDPR).</li>
     <li><strong>Messenger:</strong> if you write to me via Facebook Messenger, the message is also processed by Meta Platforms Ireland Limited, which carries and stores it through its own infrastructure; I do not promise that the message stays only on your or my device. Please rather do not put health data in the message and keep the details for the agreed conversation. I keep the message only for as long as needed to handle the enquiry and then for at most 1 year after the cooperation ends. Legal basis: steps taken prior to entering into cooperation (Art. 6(1)(b) GDPR).</li>
     <li><strong>Booking an online seminar (/seminare):</strong> I process your first name, surname, e-mail address, phone number (for contact, for example via WhatsApp) and information about the booking and payment (the chosen run and dates, variable symbol, amount; I can see the sender's account number in the bank once the payment arrives). Taking part in a seminar on OCD may in itself say something about the health of the participant or of their loved one, which is a special category of data. In the programme for loved ones the seller does not collect data about the person with OCD. If the participant nevertheless shares them at a meeting, the seller uses them only for the purpose of that conversation and does not record them. The form sends the data to the site's server function hosted on Vercel (EU region), which only assembles and sends e-mails from them (to the participant with payment details and to me with a notice of the new booking) and stores nothing. Purpose and legal basis: booking and performance of the contract (Art. 6(1)(b) GDPR), compliance with accounting and tax obligations (Art. 6(1)(c)) and explicit consent to the processing of information about health arising from participation (Art. 9(2)(a)).</li>
@@ -258,6 +260,8 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
       <li><a href="/en/types-of-ocd">Types of OCD</a></li>
       <li><a href="/en/articles">Articles</a></li>
       <li><a href="/en/terms">Terms and conditions</a></li>
+      <li><a href="/en/service-information">Service information and client declaration</a></li>
+      <li><a href="/en/withdraw">Withdraw from the contract</a></li>
       <li><a href="/en/privacy">Privacy policy</a></li>
       <li><a href="/en/contact">Contact</a></li>
       <li><a href="/en/for-relatives">For relatives</a></li>
@@ -270,26 +274,6 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
   </div>
 </footer>
 
-<dialog id="rsv-modal" aria-labelledby="rsv-modal-h" aria-modal="true">
-  <div class="rsv-inner">
-    <h2 id="rsv-modal-h">Before you continue to booking</h2>
-    <div class="rsv-text">
-      <p><strong>The initial 15-minute meeting is free; you pay nothing.</strong></p>
-      <p>As a consumer you can withdraw from the contract within 14 days of concluding it, without giving a reason. If you want the meeting to take place earlier, you must expressly request it. The full wording is in the <a href="/en/terms#odstoupeni" target="_blank" rel="noopener">terms and conditions</a>.</p>
-    </div>
-    <label class="rsv-check">
-      <input type="checkbox" id="rsv-consent-vop"> <span>I have read the <a href="/en/terms" target="_blank" rel="noopener">terms and conditions</a> and the <a href="/en/privacy" target="_blank" rel="noopener">privacy policy</a>.</span>
-    </label>
-    <label class="rsv-check">
-      <input type="checkbox" id="rsv-consent-start"> <span>I expressly request that the provider start providing the service I have booked before the 14-day period for withdrawing from the contract has expired. I acknowledge that if I withdraw from the contract, I will pay a proportionate part of the price for the performance already provided, and that once the service has been fully provided, the right of withdrawal expires.</span>
-    </label>
-    <p class="rsv-hint" id="rsv-hint">Both boxes are separate and are not pre-ticked. The button becomes available once you tick both.</p>
-    <div class="rsv-actions">
-      <button type="button" id="rsv-confirm" class="btn btn-cta" aria-describedby="rsv-hint" disabled>Continue to booking</button>
-      <button type="button" id="rsv-cancel" class="btn btn-ghost">Back</button>
-    </div>
-  </div>
-</dialog>
 <dialog id="mail-modal" aria-labelledby="mail-modal-h">
   <div class="rsv-inner">
     <h2 id="mail-modal-h">Send a message</h2>
@@ -314,7 +298,6 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
     </div>
   </div>
 </section>
-<script defer src="/assets/js/rezervace-souhlas.js?v=e2a48245"></script>
 <script src="/assets/js/cookie.js?v=4198cfd7" defer></script>
 
 

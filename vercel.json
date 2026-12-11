@@ -3,7 +3,9 @@
   "trailingSlash": false,
   "regions": ["fra1"],
   "functions": {
-    "api/rezervace.js": { "maxDuration": 15, "includeFiles": "data/**" }
+    "api/rezervace.js": { "maxDuration": 15, "includeFiles": "{data,assets/dokumenty}/**" },
+    "api/potvrzeni.js": { "maxDuration": 15, "includeFiles": "assets/dokumenty/**" },
+    "api/odstoupeni.js": { "maxDuration": 15 }
   },
   "redirects": [
     {

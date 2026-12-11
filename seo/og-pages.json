@@ -441,6 +441,48 @@
     "portrait": false
   },
   {
+    "slug": "informace-o-sluzbe",
+    "text": "Informace o službě",
+    "sub": "",
+    "art": "",
+    "portrait": false
+  },
+  {
+    "slug": "en-service-information",
+    "text": "Service information",
+    "sub": "",
+    "art": "",
+    "portrait": false
+  },
+  {
+    "slug": "sk-informacie-o-sluzbe",
+    "text": "Informácie o službe",
+    "sub": "",
+    "art": "",
+    "portrait": false
+  },
+  {
+    "slug": "odstoupeni-od-smlouvy",
+    "text": "Odstoupit od smlouvy",
+    "sub": "",
+    "art": "",
+    "portrait": false
+  },
+  {
+    "slug": "en-withdraw",
+    "text": "Withdraw from the contract",
+    "sub": "",
+    "art": "",
+    "portrait": false
+  },
+  {
+    "slug": "sk-odstupenie-od-zmluvy",
+    "text": "Odstúpiť od zmluvy",
+    "sub": "",
+    "art": "",
+    "portrait": false
+  },
+  {
     "slug": "obchodni-podminky",
     "text": "Obchodní podmínky",
     "sub": "",

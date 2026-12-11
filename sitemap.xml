@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://ocdmentor.cz/</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/en</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/sk</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk"/>
@@ -45,17 +45,17 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/ebook"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/ebook"/>
   </url>
-  <url><loc>https://ocdmentor.cz/seminare</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/seminare</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/seminare"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/seminars"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/seminare"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en/seminars</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://ocdmentor.cz/en/seminars</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/seminare"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/seminars"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/seminare"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/seminare</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/seminare</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/seminare"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/seminars"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/seminare"/>
@@ -90,32 +90,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/seminars/for-relatives"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/seminare/pre-blizkych"/>
   </url>
-  <url><loc>https://ocdmentor.cz/seminare/rezervace</loc><lastmod>2026-11-28</lastmod>
+  <url><loc>https://ocdmentor.cz/seminare/rezervace</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/seminare/rezervace"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/seminars/booking"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/seminare/rezervacia"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en/seminars/booking</loc><lastmod>2026-11-28</lastmod>
+  <url><loc>https://ocdmentor.cz/en/seminars/booking</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/seminare/rezervace"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/seminars/booking"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/seminare/rezervacia"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/seminare/rezervacia</loc><lastmod>2026-11-28</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/seminare/rezervacia</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/seminare/rezervace"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/seminars/booking"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/seminare/rezervacia"/>
   </url>
-  <url><loc>https://ocdmentor.cz/jak-to-probiha</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/jak-to-probiha</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/jak-to-probiha"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/how-it-works"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/ako-to-prebieha"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en/how-it-works</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/en/how-it-works</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/jak-to-probiha"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/how-it-works"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/ako-to-prebieha"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/ako-to-prebieha</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/ako-to-prebieha</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/jak-to-probiha"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/how-it-works"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/ako-to-prebieha"/>
@@ -294,47 +294,77 @@
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/clanky/obsedantno-kompulzivna-porucha-v-beznom-zivote"/>
     <image:image><image:loc>https://ocdmentor.cz/assets/img/clanky/ocd-v-beznem-zivote.webp</image:loc></image:image>
   </url>
-  <url><loc>https://ocdmentor.cz/kontakt</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/kontakt</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/kontakt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/contact"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/kontakt"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en/contact</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/en/contact</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/kontakt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/contact"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/kontakt"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/kontakt</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/kontakt</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/kontakt"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/contact"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/kontakt"/>
   </url>
-  <url><loc>https://ocdmentor.cz/ochrana-osobnich-udaju</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://ocdmentor.cz/ochrana-osobnich-udaju</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/ochrana-osobnich-udaju"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/ochrana-osobnych-udajov"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en/privacy</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://ocdmentor.cz/en/privacy</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/ochrana-osobnich-udaju"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/ochrana-osobnych-udajov"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/ochrana-osobnych-udajov</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/ochrana-osobnych-udajov</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/ochrana-osobnich-udaju"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/ochrana-osobnych-udajov"/>
   </url>
-  <url><loc>https://ocdmentor.cz/obchodni-podminky</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/informace-o-sluzbe</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/informace-o-sluzbe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/service-information"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/informacie-o-sluzbe"/>
+  </url>
+  <url><loc>https://ocdmentor.cz/en/service-information</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/informace-o-sluzbe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/service-information"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/informacie-o-sluzbe"/>
+  </url>
+  <url><loc>https://ocdmentor.cz/sk/informacie-o-sluzbe</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/informace-o-sluzbe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/service-information"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/informacie-o-sluzbe"/>
+  </url>
+  <url><loc>https://ocdmentor.cz/odstoupeni-od-smlouvy</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/odstoupeni-od-smlouvy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/withdraw"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/odstupenie-od-zmluvy"/>
+  </url>
+  <url><loc>https://ocdmentor.cz/en/withdraw</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/odstoupeni-od-smlouvy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/withdraw"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/odstupenie-od-zmluvy"/>
+  </url>
+  <url><loc>https://ocdmentor.cz/sk/odstupenie-od-zmluvy</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/odstoupeni-od-smlouvy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/withdraw"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/odstupenie-od-zmluvy"/>
+  </url>
+  <url><loc>https://ocdmentor.cz/obchodni-podminky</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/obchodni-podminky"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/terms"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/obchodne-podmienky"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en/terms</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/en/terms</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/obchodni-podminky"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/terms"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/obchodne-podmienky"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/obchodne-podmienky</loc><lastmod>2026-12-05</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/obchodne-podmienky</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/obchodni-podminky"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/terms"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/obchodne-podmienky"/>
@@ -639,17 +669,17 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/types-of-ocd/fear-of-going-mad"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/typy-ocd/strach-zo-sialenstva"/>
   </url>
-  <url><loc>https://ocdmentor.cz/pro-blizke</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://ocdmentor.cz/pro-blizke</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/pro-blizke"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/for-relatives"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/pre-blizkych"/>
   </url>
-  <url><loc>https://ocdmentor.cz/en/for-relatives</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://ocdmentor.cz/en/for-relatives</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/pro-blizke"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/for-relatives"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/pre-blizkych"/>
   </url>
-  <url><loc>https://ocdmentor.cz/sk/pre-blizkych</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://ocdmentor.cz/sk/pre-blizkych</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ocdmentor.cz/pro-blizke"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ocdmentor.cz/en/for-relatives"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://ocdmentor.cz/sk/pre-blizkych"/>

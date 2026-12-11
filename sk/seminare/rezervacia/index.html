@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=3e9662b1">
+<link rel="stylesheet" href="/assets/css/style.css?v=05239202">
 
 <script type="application/ld+json">
 {
@@ -280,7 +280,7 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
         <p class="field-err" id="err-souhlasPodminky-pro-lidi-s-ocd" hidden></p>
       </div>
       <div class="field-check">
-        <label class="check"><input type="checkbox" id="rez-souhlas-zahajeni-pro-lidi-s-ocd" name="souhlasZahajeni" aria-describedby="err-souhlasZahajeni-pro-lidi-s-ocd"> <span>Výslovne žiadam, aby poskytovateľ začal poskytovať mnou rezervovanú službu pred uplynutím 14-dňovej lehoty na odstúpenie od zmluvy. Beriem na vedomie, že ak od zmluvy odstúpim, uhradím pomernú časť ceny za už poskytnuté plnenie, a že po úplnom poskytnutí služby právo na odstúpenie zaniká.</span></label>
+        <label class="check"><input type="checkbox" id="rez-souhlas-zahajeni-pro-lidi-s-ocd" name="souhlasZahajeni" aria-describedby="err-souhlasZahajeni-pro-lidi-s-ocd"><span>Výslovne žiadam a súhlasím s tým, aby poskytovateľ začal poskytovať objednanú službu pred uplynutím zákonnej štrnásťdňovej lehoty na odstúpenie od zmluvy. Beriem na vedomie, že úplným poskytnutím objednanej služby zaniká moje právo od zmluvy odstúpiť podľa § 1837 písm. a) českého občianskeho zákonníka. Ak od zmluvy odstúpim pred úplným poskytnutím služby, som povinný uhradiť pomernú časť dohodnutej ceny zodpovedajúcu už poskytnutému plneniu.</span></label>
         <p class="field-err" id="err-souhlasZahajeni-pro-lidi-s-ocd" hidden></p>
       </div>
     </fieldset>
@@ -300,14 +300,14 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
         <p class="field-err" id="err-souhlasPodminky-pro-blizke" hidden></p>
       </div>
       <div class="field-check">
-        <label class="check"><input type="checkbox" id="rez-souhlas-zahajeni-pro-blizke" name="souhlasZahajeni" aria-describedby="err-souhlasZahajeni-pro-blizke"> <span>Výslovne žiadam, aby poskytovateľ začal poskytovať mnou rezervovanú službu pred uplynutím 14-dňovej lehoty na odstúpenie od zmluvy. Beriem na vedomie, že ak od zmluvy odstúpim, uhradím pomernú časť ceny za už poskytnuté plnenie, a že po úplnom poskytnutí služby právo na odstúpenie zaniká.</span></label>
+        <label class="check"><input type="checkbox" id="rez-souhlas-zahajeni-pro-blizke" name="souhlasZahajeni" aria-describedby="err-souhlasZahajeni-pro-blizke"><span>Výslovne žiadam a súhlasím s tým, aby poskytovateľ začal poskytovať objednanú službu pred uplynutím zákonnej štrnásťdňovej lehoty na odstúpenie od zmluvy. Beriem na vedomie, že úplným poskytnutím objednanej služby zaniká moje právo od zmluvy odstúpiť podľa § 1837 písm. a) českého občianskeho zákonníka. Ak od zmluvy odstúpim pred úplným poskytnutím služby, som povinný uhradiť pomernú časť dohodnutej ceny zodpovedajúcu už poskytnutému plneniu.</span></label>
         <p class="field-err" id="err-souhlasZahajeni-pro-blizke" hidden></p>
       </div>
     </fieldset>
 
     <p class="callout-inline"><strong>Skontrolujte aj spam.</strong> Platobné údaje a termíny vám pošlem e-mailom z adresy info@ocdmentor.cz. Správa môže skončiť v spame alebo v záložke Hromadné či Reklamy. Ak ju v doručenej pošte nenájdete, pozrite sa tam a označte ju ako „Nie je spam“. Platobné údaje uvidíte aj na stránke po odoslaní rezervácie.</p>
 
-    <div class="actions"><button type="submit" class="btn btn-cta" id="rez-odeslat">Odoslať rezerváciu</button></div>
+    <div class="actions"><button type="submit" class="btn btn-cta" id="rez-odeslat">Objednávka s povinnosťou platby</button></div>
     <p id="rez-stav" class="msg" role="status" aria-live="polite"></p>
     <p class="small">Údaje sa odosielajú len kvôli rezervácii. Neposielajú sa v adrese stránky a neukladajú sa do prehliadača. V akútnej kríze volajte 112 alebo Linku dôvery Nezábudka 0800 800 566.</p>
   </form>
@@ -324,6 +324,8 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
       <li><a href="/sk/typy-ocd">Typy OCD</a></li>
       <li><a href="/sk/clanky">Články</a></li>
       <li><a href="/sk/obchodne-podmienky">Obchodné podmienky</a></li>
+      <li><a href="/sk/informacie-o-sluzbe">Informácie o službe a vyhlásenie klienta</a></li>
+      <li><a href="/sk/odstupenie-od-zmluvy">Odstúpiť od zmluvy</a></li>
       <li><a href="/sk/ochrana-osobnych-udajov">Ochrana osobných údajov</a></li>
       <li><a href="/sk/kontakt">Kontakt</a></li>
       <li><a href="/sk/pre-blizkych">Pre blízkych</a></li>
@@ -336,26 +338,6 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
   </div>
 </footer>
 
-<dialog id="rsv-modal" aria-labelledby="rsv-modal-h" aria-modal="true">
-  <div class="rsv-inner">
-    <h2 id="rsv-modal-h">Skôr než budete pokračovať k rezervácii</h2>
-    <div class="rsv-text">
-      <p><strong>Úvodné 15-minútové stretnutie je zadarmo, nič neplatíte.</strong></p>
-      <p>Ako spotrebiteľ môžete do 14 dní od uzavretia zmluvy od nej odstúpiť bez udania dôvodu. Ak chcete, aby stretnutie prebehlo skôr, musíte o to výslovne požiadať. Úplné znenie nájdete v <a href="/sk/obchodne-podmienky#odstoupeni" target="_blank" rel="noopener">obchodných podmienkach</a>.</p>
-    </div>
-    <label class="rsv-check">
-      <input type="checkbox" id="rsv-consent-vop"> <span>Oboznámil/a som sa s <a href="/sk/obchodne-podmienky" target="_blank" rel="noopener">obchodnými podmienkami</a> a <a href="/sk/ochrana-osobnych-udajov" target="_blank" rel="noopener">zásadami ochrany osobných údajov</a>.</span>
-    </label>
-    <label class="rsv-check">
-      <input type="checkbox" id="rsv-consent-start"> <span>Výslovne žiadam, aby poskytovateľ začal poskytovať mnou rezervovanú službu pred uplynutím 14-dňovej lehoty na odstúpenie od zmluvy. Beriem na vedomie, že ak od zmluvy odstúpim, uhradím pomernú časť ceny za už poskytnuté plnenie, a že po úplnom poskytnutí služby právo na odstúpenie zaniká.</span>
-    </label>
-    <p class="rsv-hint" id="rsv-hint">Obe políčka sú samostatné a nie sú predzaškrtnuté. Tlačidlo sa sprístupní, až keď zaškrtnete obe.</p>
-    <div class="rsv-actions">
-      <button type="button" id="rsv-confirm" class="btn btn-cta" aria-describedby="rsv-hint" disabled>Pokračovať k rezervácii</button>
-      <button type="button" id="rsv-cancel" class="btn btn-ghost">Späť</button>
-    </div>
-  </div>
-</dialog>
 <dialog id="mail-modal" aria-labelledby="mail-modal-h">
   <div class="rsv-inner">
     <h2 id="mail-modal-h">Napísať správu</h2>
@@ -380,7 +362,6 @@ if(wideMq.addEventListener)wideMq.addEventListener('change',wideChange);else if(
     </div>
   </div>
 </section>
-<script defer src="/assets/js/rezervace-souhlas.js?v=e2a48245"></script>
 <script src="/assets/js/cookie.js?v=4198cfd7" defer></script>
 
 

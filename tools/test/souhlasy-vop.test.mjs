@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PROHLASENI, adresaReservanta } from '../../api/_lib/prohlaseni.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const nacti = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -12,23 +13,25 @@ const plain = (p) => nacti(p).replace(/<script[\s\S]*?<\/script>/g, '').replace(
 
 const STORNO = 'Zrušení nebo přesun nejpozději 24 hodin předem je bezplatný. Při pozdějším zrušení nebo nedostavení se bez omluvy má poskytovatel nárok na přiměřenou kompenzaci za rezervovaný čas ve výši 50 % ceny setkání. Zbytek ceny se vrátí do 14 dnů. Při nemoci nebo z vážných důvodů (včetně akutního zhoršení zdravotního stavu) lze setkání přesunout bez poplatku i po lhůtě. Tím není dotčeno právo spotřebitele na odstoupení od smlouvy.';
 
-test('souhlasy před rezervací: dvě samostatná nepředzaškrtnutá políčka, tlačítko neaktivní, skript vyžaduje obě a nic neukládá', () => {
-  for (const p of ['index.html', 'jak-to-probiha/index.html', 'en/index.html', 'sk/index.html']) {
+test('potvrzení před rezervací: každé prohlášení má vlastní nepředzaškrtnuté povinné políčko (CS, EN, SK)', () => {
+  for (const [p, jazyk] of [['pred-rezervaci/index.html', 1], ['en/before-booking/index.html', 2], ['sk/pred-rezervaciou/index.html', 3]]) {
     const h = nacti(p);
-    const a = h.match(/<input type="checkbox" id="rsv-consent-vop"[^>]*>/);
-    const b = h.match(/<input type="checkbox" id="rsv-consent-start"[^>]*>/);
-    assert.ok(a && b, `${p}: obě políčka`);
-    for (const x of [a[0], b[0]]) assert.ok(!/\schecked\b/.test(x), `${p}: nesmí být předzaškrtnuté`);
-    assert.ok(/id="rsv-confirm"[^>]*disabled/.test(h), `${p}: tlačítko je neaktivní`);
-    assert.ok(!h.includes('id="rsv-consent"'), `${p}: původní jediné políčko je pryč`);
+    const policka = [...h.matchAll(/<input type="checkbox" name="s-([a-z]+)"[^>]*>/g)];
+    assert.deepEqual(policka.map((m) => m[1]), PROHLASENI.map((x) => x[0]), p);
+    for (const m of policka) assert.ok(!/\schecked\b/.test(m[0]), `${p}: nesmí být předzaškrtnuté`);
+    for (const x of PROHLASENI) assert.ok(plain(p).includes(x[jazyk]), `${p}: znění ${x[0]}`);
   }
+  assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(nacti('assets/js/pravni-formular.js')), 'formulář nic neukládá v prohlížeči');
+});
+
+test('informace o službě: doplnění podle právního posouzení, odkaz z obchodních podmínek a z patičky', () => {
+  const d = plain('informace-o-sluzbe/index.html');
+  for (const x of ['Cílem poskytované služby není diagnostika, léčba ani odborné ovlivňování', 'nepořizuji z nich písemné záznamy', 'poradenskou psychoterapii ani jiné psychoterapeutické postupy', 'nemá předem stanovený terapeutický nebo léčebný cíl', 'Nevyžaduji předložení lékařských zpráv', 'jednotné evropské číslo tísňového volání 112', 'Verze 1.0 ze dne 11. 12. 2026']) assert.ok(d.includes(x), x);
+  assert.ok(plain('obchodni-podminky/index.html').includes('Nedílnou součástí těchto obchodních podmínek je dokument'));
   const h = nacti('index.html');
-  assert.ok(h.includes('Seznámil/a jsem se s'));
-  assert.ok(h.includes('Výslovně žádám, aby poskytovatel zahájil poskytování mnou rezervované služby před uplynutím 14denní lhůty pro odstoupení od smlouvy. Beru na vědomí, že pokud od smlouvy odstoupím, uhradím poměrnou část ceny za již poskytnuté plnění, a že po úplném poskytnutí služby právo na odstoupení zaniká.'));
-  assert.ok(h.includes('>Pokračovat k rezervaci<') && !h.includes('Souhlasím a pokračovat'));
-  const js = nacti('assets/js/rezervace-souhlas.js');
-  assert.match(js, /confirm\.disabled = !\(consentVop\.checked && consentStart\.checked\)/);
-  assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(js), 'souhlas se neukládá');
+  assert.ok(h.includes('href="/informace-o-sluzbe"') && h.includes('href="/odstoupeni-od-smlouvy"'));
+  assert.ok(nacti('odstoupeni-od-smlouvy/index.html').includes('Potvrdit odstoupení od smlouvy'));
+  for (const j of ['cs', 'en', 'sk']) for (const druh of ['informace', 'podminky']) assert.ok(existsSync(join(ROOT, `assets/dokumenty/${druh}-${j}.pdf`)), `${druh}-${j}.pdf`);
 });
 
 test('storno: jednotné znění v FAQ, semináři a v obchodních podmínkách A i B; staré formulace jsou pryč', () => {
@@ -39,13 +42,13 @@ test('storno: jednotné znění v FAQ, semináři a v obchodních podmínkách A
   }
 });
 
-test('obchodní podmínky: mlčenlivost, krize, 18+, IČO, telefon, účinnost 23. 11. 2026, historie; bez zástupných textů', () => {
+test('obchodní podmínky: mlčenlivost, krize, 18+, IČO, telefon, účinnost, historie; bez zástupných textů', () => {
   const t = plain('obchodni-podminky/index.html');
-  for (const x of ['Poskytovatel zachovává mlčenlivost o všem, co se klient během spolupráce svěří.', 'Pokud klient během setkání uvede akutní krizi nebo myšlenky na sebepoškození', 'Služba je určena osobám starším 18 let.', 'IČ 87690772', 'telefon +420 720 385 282', 'Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem.', 'Historie verzí', 'v mezích uvedených v bodě 2 těchto podmínek']) assert.ok(t.includes(x), x);
+  for (const x of ['Obsah rozhovorů považuje poskytovatel za důvěrný.', 'Peer podpora není určena k řešení akutních krizových situací', 'Služba je určena osobám starším 18 let.', 'IČ 87690772', 'telefon +420 720 385 282', 'Smlouva vzniká okamžikem potvrzení rezervace poskytovatelem.', 'Historie verzí', 'v mezích uvedených v bodě 2 těchto podmínek']) assert.ok(t.includes(x), x);
   assert.ok(!t.includes('v mezích popsaných na stránce'));
   assert.ok(nacti('obchodni-podminky/index.html').includes('/assets/vop/obchodni-podminky-2026-11-09.html'));
   assert.ok(existsSync(join(ROOT, 'assets/vop/obchodni-podminky-2026-11-09.html')));
-  assert.ok(t.includes('jsou účinné od 23. 11. 2026') && t.includes('nabývá účinnosti dne 23. 11. 2026') && t.includes('Část B je účinná od 23. 11. 2026'));
+  assert.ok(t.includes('Znění platí od 11. 12. 2026') && t.includes('nabývá účinnosti dne 23. 11. 2026') && t.includes('Část B je účinná od 23. 11. 2026'));
   assert.ok(!/DOPLNIT/.test(nacti('obchodni-podminky/index.html') + nacti('ochrana-osobnich-udaju/index.html') + nacti('jak-to-probiha/index.html')), 'žádné zástupné texty');
   assert.ok(plain('obchodni-podminky/index.html').split('Magistrát města České Budějovice').length - 1 === 2, 'živnostenský úřad v části A i B');
   assert.ok(!/účinná od 1\. 12\. 2026|naposledy upraveno 3\. 11\. 2026/.test(t), 'dvě různá data účinnosti');
@@ -54,7 +57,8 @@ test('obchodní podmínky: mlčenlivost, krize, 18+, IČO, telefon, účinnost 2
 test('rezervační formulář semináře: čtyři souhlasy včetně výslovné žádosti o zahájení služby; server je vyžaduje', () => {
   const h = nacti('seminare/rezervace/index.html');
   assert.equal((h.match(/name="souhlasZahajeni"/g) || []).length, 2, 'u každého programu');
-  assert.ok(h.includes('Výslovně žádám, aby poskytovatel zahájil poskytování'));
+  assert.ok(h.includes('Výslovně žádám a souhlasím s tím, aby poskytovatel zahájil poskytování objednané služby'));
+  assert.ok(h.includes('Objednávka zavazující k platbě'));
   assert.match(nacti('api/_lib/validace.js'), /'souhlasZahajeni'/);
   assert.match(nacti('assets/js/rezervace.js'), /souhlasZahajeni/);
 });
@@ -110,53 +114,26 @@ test('upozornění, že e-mail a WhatsApp nejsou vhodné pro citlivé údaje, je
   assert.match(nacti('ochrana-osobnich-udaju/index.html'), /class="callout-inline"><strong>Upozornění:<\/strong> e-mail, WhatsApp ani Messenger nejsou vhodné/);
 });
 
-test('bezplatná setkání má vlastní tlačítko omezené jen na ni a bez okna se souhlasy; placená setkání souhlasy mají', () => {
-  const widgety = (p) => [...readFileSync(join(ROOT, p), 'utf8').matchAll(/<div class="reservanto-widget[^"]*"[^>]*>/g)].map((m) => m[0]);
-  for (const p of ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'pro-blizke/index.html', 'seminare/index.html', 'en/index.html', 'sk/index.html']) {
-    for (const w of widgety(p)) {
-      // zdarma ⇔ omezení na bezplatnou službu: bez omezení by šlo bez souhlasů objednat i placené setkání
-      assert.equal(w.includes('rsv-zdarma'), w.includes(`data-allowedserviceids="${p.startsWith('en/') ? '123148' : '121756'}"`), `${p}: ${w.slice(0, 80)}`);
-    }
-    assert.ok(widgety(p).some((w) => w.includes('rsv-zdarma')), `${p}: tlačítko bezplatné setkání`);
-    assert.ok(readFileSync(join(ROOT, p), 'utf8').includes('rsv-note'), `${p}: odkaz na podmínky u tlačítka`);
+test('žádná stránka nevede do Reservanta přímo: každé rezervační tlačítko jde přes potvrzení', () => {
+  const projdi = (d) => readdirSync(join(ROOT, d), { withFileTypes: true }).flatMap((e) => (['node_modules', '.git', 'assets', 'tools', 'seo', '.vercel'].includes(e.name) ? [] : e.isDirectory() ? projdi(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []));
+  for (const p of projdi('.')) {
+    const h = nacti(p);
+    assert.ok(!/booking\.reservanto\.cz|reservanto\.cz\/Script|reservanto-widget\.js|data-rsv=/.test(h), `${p}: přímá cesta do Reservanta`);
   }
-  assert.equal(widgety('jak-to-probiha/index.html').filter((w) => !w.includes('rsv-zdarma')).length, 2, 'dvě placené položky ceníku se souhlasy');
-  const js = readFileSync(join(ROOT, 'assets/js/rezervace-souhlas.js'), 'utf8');
-  assert.ok(js.indexOf("btn.closest('.rsv-zdarma')") < js.indexOf('modal.showModal()'), 'výjimka je před otevřením okna');
-  assert.match(js.slice(js.indexOf("btn.closest('.rsv-zdarma')"), js.indexOf('modal.showModal()')), /preventDefault\(\);\s*btn\.onclick\.call\(btn\);/, 'otevře kalendář a neodejde na záložní odkaz');
-});
-
-test('záložní tlačítko Reservanta: je v každém widgetu, zdarma vede na rezervační stránku, placené až po souhlasech', () => {
-  for (const p of ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'en/index.html', 'sk/index.html', 'pro-blizke/index.html']) {
-    const html = readFileSync(join(ROOT, p), 'utf8');
-    const widgety = [...html.matchAll(/<div class="(reservanto-widget[^"]*)"[^>]*>([\s\S]*?)<\/div>/g)];
+  for (const p of ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'pro-blizke/index.html', 'en/index.html', 'sk/index.html']) {
+    const widgety = [...nacti(p).matchAll(/<div class="(reservanto-widget[^"]*)"[^>]*>([\s\S]*?)<\/div>/g)];
     assert.ok(widgety.length, p);
+    const cil = p.startsWith('en/') ? '/en/before-booking' : p.startsWith('sk/') ? '/sk/pred-rezervaciou' : '/pred-rezervaci';
     for (const [, cls, uvnitr] of widgety) {
-      assert.match(uvnitr, /^<a class="reservanto-button rsv-zaloha" [^>]+>[^<]+<\/a>$/, `${p}: záložní tlačítko`);
-      if (cls.includes('rsv-zdarma')) assert.match(uvnitr, new RegExp(`href="https://booking\\.reservanto\\.cz/Modal/\\?id=25616&amp;sIds=${p.startsWith('en/') ? '123148' : '121756'}"`), p);
-      else {
-        assert.doesNotMatch(uvnitr, /href="https:/, `${p}: placené nesmí vést na Reservanto bez souhlasů`);
-        assert.match(uvnitr, /data-rsv="https:\/\/booking\.reservanto\.cz\/Modal\/\?id=25616/, p);
-      }
+      assert.match(uvnitr, new RegExp(`^<a class="reservanto-button rsv-zaloha" href="${cil}\\?sluzba=(uvodni|setkani|balicek|dalsi)" rel="nofollow">[^<]+</a>$`), p);
+      assert.equal(uvnitr.includes('sluzba=uvodni'), cls.includes('rsv-zdarma'), `${p}: zdarma ⇔ úvodní setkání`);
     }
-    assert.match(html, /rezervace-souhlas\.js/, `${p}: skript se souhlasy`);
   }
 });
 
-test('anglická verze nabízí v Reservantu jen anglické služby (123148 zdarma, 123149 navazující), česká a slovenská je nikdy', () => {
-  const projdi = (d) => readdirSync(join(ROOT, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? projdi(join(d, e.name)) : e.name === 'index.html' ? [join(d, e.name)] : []));
-  const en = projdi('en');
-  const ostatni = ['index.html', 'kontakt/index.html', 'jak-to-probiha/index.html', 'pro-blizke/index.html', 'seminare/index.html', 'sk/index.html', 'sk/kontakt/index.html'];
-  let anglickych = 0;
-  for (const p of en) {
-    const h = readFileSync(join(ROOT, p), 'utf8');
-    assert.ok(!/allowedserviceids="[^"]*12175[678]/.test(h) || /allowedserviceids="121758"/.test(h), `${p}: česká služba mimo balíček dvou`);
-    assert.ok(!/sIds=121756|sIds=121757/.test(h), `${p}: česká služba v odkazu`);
-    anglickych += (h.match(/allowedserviceids="123148"|allowedserviceids="123149"/g) || []).length;
-  }
-  assert.ok(anglickych >= 6, `anglické služby na /en: ${anglickych}`);
-  for (const p of ostatni) {
-    const h = readFileSync(join(ROOT, p), 'utf8');
-    assert.ok(!/123148|123149/.test(h), `${p}: anglická služba v české/slovenské verzi`);
-  }
+test('adresa rezervace po potvrzení: anglická verze dostává jen anglické služby', () => {
+  assert.match(adresaReservanta('uvodni', 'en'), /sIds=123148$/);
+  assert.match(adresaReservanta('dalsi', 'en'), /sIds=123149$/);
+  assert.match(adresaReservanta('uvodni', 'cs'), /sIds=121756$/);
+  assert.match(adresaReservanta('uvodni', 'sk'), /sIds=121756$/);
 });

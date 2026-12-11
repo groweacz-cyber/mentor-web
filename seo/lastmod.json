@@ -1,15 +1,15 @@
 {
   "/": {
-    "hash": "f9f351f45d53",
-    "date": "2026-12-05"
+    "hash": "bbc07183d89a",
+    "date": "2026-12-11"
   },
   "/pro-koho": {
     "hash": "5ee2c7326056",
     "date": "2026-12-04"
   },
   "/jak-to-probiha": {
-    "hash": "ba5434c1ab6f",
-    "date": "2026-12-05"
+    "hash": "3e22d144a253",
+    "date": "2026-12-11"
   },
   "/o-mne": {
     "hash": "9c2442c3d9be",
@@ -36,16 +36,16 @@
     "date": "2026-12-04"
   },
   "/kontakt": {
-    "hash": "6755ba10b83f",
-    "date": "2026-12-05"
+    "hash": "aa96e8585660",
+    "date": "2026-12-11"
   },
   "/ochrana-osobnich-udaju": {
-    "hash": "58a317817cee",
-    "date": "2026-12-04"
+    "hash": "17da3ec5e42b",
+    "date": "2026-12-11"
   },
   "/obchodni-podminky": {
-    "hash": "6bf8dd4133e1",
-    "date": "2026-12-05"
+    "hash": "b37505d20170",
+    "date": "2026-12-11"
   },
   "/pomoc": {
     "hash": "ad9c4d92947f",
@@ -136,8 +136,8 @@
     "date": "2026-12-04"
   },
   "/pro-blizke": {
-    "hash": "cb88060e9f8b",
-    "date": "2026-12-04"
+    "hash": "53ac3136fed5",
+    "date": "2026-12-11"
   },
   "/myty-o-ocd": {
     "hash": "94d550a1e4c3",
@@ -160,12 +160,12 @@
     "date": "2026-12-04"
   },
   "/seminare": {
-    "hash": "55989ff66ab3",
-    "date": "2026-12-05"
+    "hash": "65ae9b666cca",
+    "date": "2026-12-11"
   },
   "/seminare/rezervace": {
-    "hash": "867d162d2d96",
-    "date": "2026-11-28"
+    "hash": "2470a023f4c7",
+    "date": "2026-12-11"
   },
   "/seminare/cesta-s-ocd": {
     "hash": "29d2f4e88205",
@@ -176,8 +176,8 @@
     "date": "2026-12-04"
   },
   "/en": {
-    "hash": "dc9a7981d477",
-    "date": "2026-12-05"
+    "hash": "3ce20f7858f6",
+    "date": "2026-12-11"
   },
   "/en/who-its-for": {
     "hash": "f1152d3f03a3",
@@ -188,8 +188,8 @@
     "date": "2026-12-04"
   },
   "/en/seminars": {
-    "hash": "8cdba53be83e",
-    "date": "2026-12-04"
+    "hash": "dd41e3b41e38",
+    "date": "2026-12-11"
   },
   "/en/seminars/the-path-with-ocd": {
     "hash": "a16e89218bbc",
@@ -200,12 +200,12 @@
     "date": "2026-12-04"
   },
   "/en/seminars/booking": {
-    "hash": "58901bf7dcfb",
-    "date": "2026-11-28"
+    "hash": "ca0332433acc",
+    "date": "2026-12-11"
   },
   "/en/how-it-works": {
-    "hash": "75a068c944e3",
-    "date": "2026-12-05"
+    "hash": "a1183991b3c8",
+    "date": "2026-12-11"
   },
   "/en/about": {
     "hash": "7aaa0af5dbd3",
@@ -232,16 +232,16 @@
     "date": "2026-12-04"
   },
   "/en/contact": {
-    "hash": "92b60e540e51",
-    "date": "2026-12-05"
+    "hash": "16b37cfcbcd2",
+    "date": "2026-12-11"
   },
   "/en/privacy": {
-    "hash": "64fc0955cc30",
-    "date": "2026-12-04"
+    "hash": "a485e5e58692",
+    "date": "2026-12-11"
   },
   "/en/terms": {
-    "hash": "09124c497156",
-    "date": "2026-12-05"
+    "hash": "adf69236391e",
+    "date": "2026-12-11"
   },
   "/en/intrusive-thoughts": {
     "hash": "2a4021c03cc8",
@@ -320,8 +320,8 @@
     "date": "2026-12-04"
   },
   "/en/for-relatives": {
-    "hash": "c4932ba6697f",
-    "date": "2026-12-04"
+    "hash": "64b8a2700ebe",
+    "date": "2026-12-11"
   },
   "/en/ocd-myths": {
     "hash": "c5ef9477a48c",
@@ -352,8 +352,8 @@
     "date": "2026-12-04"
   },
   "/sk": {
-    "hash": "977531f699ae",
-    "date": "2026-12-05"
+    "hash": "302f32b8e52d",
+    "date": "2026-12-11"
   },
   "/sk/pre-koho": {
     "hash": "816e00c81702",
@@ -364,8 +364,8 @@
     "date": "2026-12-04"
   },
   "/sk/seminare": {
-    "hash": "0eda46c12458",
-    "date": "2026-12-05"
+    "hash": "4008987ffff5",
+    "date": "2026-12-11"
   },
   "/sk/seminare/cesta-s-ocd": {
     "hash": "350d67bb3845",
@@ -376,12 +376,12 @@
     "date": "2026-11-28"
   },
   "/sk/seminare/rezervacia": {
-    "hash": "753085868831",
-    "date": "2026-11-28"
+    "hash": "8d99661c8fa2",
+    "date": "2026-12-11"
   },
   "/sk/ako-to-prebieha": {
-    "hash": "4c7fa1379350",
-    "date": "2026-12-05"
+    "hash": "09b54be6c27b",
+    "date": "2026-12-11"
   },
   "/sk/o-mne": {
     "hash": "a2e96dfd55c7",
@@ -408,16 +408,16 @@
     "date": "2026-12-04"
   },
   "/sk/kontakt": {
-    "hash": "c307fd1b4edf",
-    "date": "2026-12-05"
+    "hash": "a1584739b26e",
+    "date": "2026-12-11"
   },
   "/sk/ochrana-osobnych-udajov": {
-    "hash": "29e83be03e62",
-    "date": "2026-12-04"
+    "hash": "53c738b329f1",
+    "date": "2026-12-11"
   },
   "/sk/obchodne-podmienky": {
-    "hash": "cc5d2d85d0cf",
-    "date": "2026-12-05"
+    "hash": "b428dd00552b",
+    "date": "2026-12-11"
   },
   "/sk/vtierave-myslienky": {
     "hash": "312f1cb3678b",
@@ -500,8 +500,8 @@
     "date": "2026-12-04"
   },
   "/sk/pre-blizkych": {
-    "hash": "2085e19ecbfa",
-    "date": "2026-12-04"
+    "hash": "03fb935300a9",
+    "date": "2026-12-11"
   },
   "/sk/myty-o-ocd": {
     "hash": "0a54013ccee3",
@@ -574,5 +574,29 @@
   "/sk/clanky/obsedantno-kompulzivna-porucha-v-beznom-zivote": {
     "hash": "93d02b7cd31f",
     "date": "2026-12-04"
+  },
+  "/informace-o-sluzbe": {
+    "hash": "5245a334a5bc",
+    "date": "2026-12-11"
+  },
+  "/en/service-information": {
+    "hash": "458827a4348f",
+    "date": "2026-12-11"
+  },
+  "/sk/informacie-o-sluzbe": {
+    "hash": "74e97e40ee32",
+    "date": "2026-12-11"
+  },
+  "/odstoupeni-od-smlouvy": {
+    "hash": "c15f75552808",
+    "date": "2026-12-11"
+  },
+  "/en/withdraw": {
+    "hash": "3871c57140ec",
+    "date": "2026-12-11"
+  },
+  "/sk/odstupenie-od-zmluvy": {
+    "hash": "3c793f59a6be",
+    "date": "2026-12-11"
   }
 }

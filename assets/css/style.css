@@ -1268,3 +1268,17 @@ a.soc:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .cookie-actions { margin-top: .2rem; }
   .cookie-actions .btn { min-height: 2.4rem; padding-top: .2rem; padding-bottom: .2rem; font-size: .88rem; }
 }
+
+/* Právní formuláře (potvrzení před rezervací, odstoupení od smlouvy) */
+.pravni-form { max-width: 44rem; }
+.pravni-form[hidden], .pravni-form [hidden] { display: none !important; }
+.pravni-form .rsv-check { display: flex; gap: .7rem; align-items: flex-start; margin: .7rem 0; cursor: pointer; }
+.pravni-form .rsv-check input { flex: 0 0 auto; width: 1.2rem; height: 1.2rem; margin-top: .15rem; accent-color: #1f6b46; }
+.pravni-form .rsv-check span { font-size: .95rem; line-height: 1.55; }
+.form-sluzby { border: 0; padding: 0; margin: 1.25rem 0; }
+.form-sluzby legend { font-weight: 700; padding: 0; }
+.form-pole label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.form-pole input { width: 100%; max-width: 28rem; padding: .7rem .8rem; font: inherit; color: inherit; background: var(--surface); border: 1px solid #8a8f99; border-radius: 8px; }
+.form-past { position: absolute; left: -9999px; }
+.form-chyby { border: 2px solid #b3261e; border-radius: 8px; padding: .2rem 1rem; margin: 1rem 0; }
+.form-hotovo { margin-top: 1.5rem; }

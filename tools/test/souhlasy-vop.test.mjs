@@ -19,7 +19,11 @@ test('potvrzení před rezervací: každé prohlášení má vlastní nepředza�
     const policka = [...h.matchAll(/<input type="checkbox" name="s-([a-z]+)"[^>]*>/g)];
     assert.deepEqual(policka.map((m) => m[1]), PROHLASENI.map((x) => x[0]), p);
     for (const m of policka) assert.ok(!/\schecked\b/.test(m[0]), `${p}: nesmí být předzaškrtnuté`);
-    for (const x of PROHLASENI) assert.ok(plain(p).includes(x[jazyk]), `${p}: znění ${x[0]}`);
+    const text = h.replace(/<\/?(span|a)\b[^>]*>/g, '');
+    for (const x of PROHLASENI) assert.ok(text.includes(x[jazyk]), `${p}: znění ${x[0]}`);
+    // odkazy na dokumenty přímo u políček, otevírají se v novém okně (rozepsaný formulář se neztratí)
+    const odkazy = [...h.matchAll(/<label class="rsv-check"><input type="checkbox" name="s-([a-z]+)"[\s\S]*?<\/label>/g)].map((m) => [m[1], (m[0].match(/<a href="\/[^"]+" target="_blank" rel="noopener">/g) || []).length]);
+    assert.deepEqual(odkazy.filter(([, n]) => n), [['vek', 1], ['cena', 2], ['zahajeni', 1], ['zdravi', 1]], `${p}: odkazy u políček`);
   }
   assert.ok(!/localStorage|sessionStorage|document\.cookie/.test(nacti('assets/js/pravni-formular.js')), 'formulář nic neukládá v prohlížeči');
 });

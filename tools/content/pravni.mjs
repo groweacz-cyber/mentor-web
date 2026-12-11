@@ -106,6 +106,20 @@ ${PROHLASENI.slice(0, 6).map((x) => `    <li>${obal('☐ <span>', '</span>', x[1
 </section>
 `;
 
+// Odkazy na dokumenty přímo v textu políček (jen na stránce; e-maily a PDF mají tentýž text bez odkazů).
+// [kód prohlášení, adresa, česky, anglicky, slovensky] – odkazovaný úsek musí v textu doslova být.
+const ODKAZY = [
+  ['vek', '/informace-o-sluzbe', 'Informace o službě a prohlášení klienta', 'Service information and client declaration', 'Informácie o službe a vyhlásenie klienta'],
+  ['cena', '/jak-to-probiha#cenik', 'cenou, délkou a způsobem poskytování', 'price, length and manner of provision', 'cenou, dĺžkou a spôsobom poskytovania'],
+  ['cena', '/obchodni-podminky', 'obchodními podmínkami poskytovatele', 'provider’s terms and conditions', 'obchodnými podmienkami poskytovateľa'],
+  ['zahajeni', '/obchodni-podminky#odstoupeni', 'zákonné čtrnáctidenní lhůty pro odstoupení od smlouvy', 'statutory 14-day period for withdrawal from the contract', 'zákonnej štrnásťdňovej lehoty na odstúpenie od zmluvy'],
+  ['zdravi', '/ochrana-osobnich-udaju', 'údaje o mém zdraví', 'health data', 'údaje o mojom zdraví'],
+];
+const sOdkazy = (x) => [1, 2, 3].map((i) => ODKAZY.filter((o) => o[0] === x[0]).reduce((text, o) => {
+  if (!text.includes(o[i + 1])) throw new Error(`Prohlášení „${x[0]}“: chybí úsek pro odkaz „${o[i + 1]}“`);
+  return text.replace(o[i + 1], (u) => `<a href="${o[1]}" target="_blank" rel="noopener">${u}</a>`);
+}, x[i]));
+
 // ---------- Potvrzení před rezervací ----------
 const pole = (id, cs, en, sk, typ, extra) => `<p class="form-pole"><label for="${id}">${t(cs, en, sk)}</label>
       <input type="${typ}" id="${id}" name="${id.replace(/^f-/, '')}" ${extra}></p>`;
@@ -139,13 +153,13 @@ ${Object.entries(SLUZBY).map(([kod, s]) => `      <label class="rsv-check"><inpu
     ${pole('f-jmeno', 'Jméno a příjmení', 'First name and surname', 'Meno a priezvisko', 'text', 'autocomplete="name" maxlength="100" required')}
     ${pole('f-email', 'E-mail (stejný pak uveďte v rezervaci)', 'E-mail (use the same one in the booking)', 'E-mail (rovnaký potom uveďte v rezervácii)', 'email', 'autocomplete="email" maxlength="254" required')}
     <h2>${t('Prohlášení klienta', 'Client declaration', 'Vyhlásenie klienta')}</h2>
-${PROHLASENI.slice(0, 6).map((x) => `    <label class="rsv-check"><input type="checkbox" name="s-${x[0]}" required> <span>${x[1]}</span></label>`).join('\n')}
+${PROHLASENI.slice(0, 6).map((x) => `    <label class="rsv-check"><input type="checkbox" name="s-${x[0]}" required> <span>${sOdkazy(x)[0]}</span></label>`).join('\n')}
     <div data-jen-placene hidden>
       <h2>${t('Zahájení služby před uplynutím 14 dnů', 'Starting the service before 14 days have passed', 'Začatie služby pred uplynutím 14 dní')}</h2>
-      <label class="rsv-check"><input type="checkbox" name="s-zahajeni"> <span>${PROHLASENI[6][1]}</span></label>
+      <label class="rsv-check"><input type="checkbox" name="s-zahajeni"> <span>${sOdkazy(PROHLASENI[6])[0]}</span></label>
     </div>
     <h2>${t('Souhlas se zpracováním údajů o zdraví', 'Consent to processing health data', 'Súhlas so spracúvaním údajov o zdraví')}</h2>
-    <label class="rsv-check"><input type="checkbox" name="s-zdravi" required> <span>${PROHLASENI[7][1]}</span></label>
+    <label class="rsv-check"><input type="checkbox" name="s-zdravi" required> <span>${sOdkazy(PROHLASENI[7])[0]}</span></label>
     <p class="small">${t('Obchodní podmínky: <a href="/obchodni-podminky" target="_blank" rel="noopener">přečíst</a>. Jak nakládám s údaji: <a href="/ochrana-osobnich-udaju" target="_blank" rel="noopener">ochrana osobních údajů</a>.', 'Terms and conditions: <a href="/obchodni-podminky" target="_blank" rel="noopener">read</a>. How I handle data: <a href="/ochrana-osobnich-udaju" target="_blank" rel="noopener">privacy policy</a>.', 'Obchodné podmienky: <a href="/obchodni-podminky" target="_blank" rel="noopener">prečítať</a>. Ako nakladám s údajmi: <a href="/ochrana-osobnich-udaju" target="_blank" rel="noopener">ochrana osobných údajov</a>.')}</p>
     ${zpravy()}
     <p><button type="submit" id="rsv-confirm" class="btn btn-cta">${t('Potvrdit a pokračovat k rezervaci', 'Confirm and continue to booking', 'Potvrdiť a pokračovať k rezervácii')}</button></p>
@@ -184,7 +198,7 @@ ${p('Jako spotřebitel můžete do 14 dnů od uzavření smlouvy odstoupit bez u
 `;
 
 // Políčka formuláře mají texty prohlášení přímo ve <span>, takže potřebují vlastní dvojice do slovníku.
-for (const x of PROHLASENI) obal('<input/> <span>', '</span>', x[1], x[2], x[3]);
+for (const x of PROHLASENI) obal('<input/> <span>', '</span>', ...sOdkazy(x));
 
 export const STRANKA_DOKUMENT = dokument();
 export const STRANKA_PRED = pred();

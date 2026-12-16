@@ -3296,6 +3296,23 @@ files['404.html'] = page({
 `,
 });
 
+// ---------- Vstup do facebookové skupiny (cíl reklamy; Meta nepovoluje odkaz přímo na Facebook) ----------
+files['skupina/index.html'] = page({
+  path: '/skupina',
+  title: `OCD – skupina na Facebooku | ${DOMAIN}`,
+  desc: 'Soukromá česká skupina o OCD na Facebooku pro dospělé s vlastní zkušeností a jejich blízké. Sdílení zkušeností a vzájemná podpora.',
+  noindex: true,
+  art: false,
+  body: `
+<section class="wrap page-head">
+  <h1>Přidejte se do skupiny</h1>
+  <p class="lead">Soukromá česká skupina o OCD pro dospělé s vlastní zkušeností a jejich blízké. Sdílení zkušeností a vzájemná podpora.</p>
+  <p><a class="btn btn-cta" href="https://www.facebook.com/groups/1487535073522324" rel="noopener">Vstoupit do skupiny na Facebooku</a></p>
+  <p>Přispívat můžete i anonymně, příspěvky schvaluje správce. Členství je zdarma, skupina nenahrazuje odbornou péči.</p>
+</section>
+`,
+});
+
 // ---------- Šablona článku ----------
 files['sablony/clanek.html'] = page({
   path: '/clanky/nazev-clanku',

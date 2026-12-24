@@ -32,7 +32,7 @@
   if (parametr) {
     var hlaska = document.createElement('p');
     hlaska.setAttribute('role', 'status');
-    hlaska.style.cssText = 'position:fixed;z-index:80;left:50%;transform:translateX(-50%);top:40%;margin:0;padding:1rem 1.4rem;border-radius:14px;background:#1b2a41;color:#fff;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.35)';
+    hlaska.style.cssText = 'position:fixed;z-index:80;left:50%;transform:translateX(-50%);top:40%;margin:0;padding:1rem 1.4rem;border-radius:14px;background:#103c44;color:#fff;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.35)';
     hlaska.textContent = neMerit ? 'OCD mentor – analytics: OFF ✔' : 'OCD mentor – analytics: ON';
     document.body.appendChild(hlaska);
     window.setTimeout(function () { hlaska.remove(); }, 6000);

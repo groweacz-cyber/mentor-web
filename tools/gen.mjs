@@ -707,7 +707,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <meta name="twitter:title" content="${t}">
 <meta name="twitter:description" content="${d}">
 <meta name="twitter:image" content="${ogUrl}">
-<meta name="theme-color" content="#1b2a41">
+<meta name="theme-color" content="#103c44">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">${!lang || lang === 'cs' ? '\n<link rel="alternate" type="application/rss+xml" title="OCD mentor: články" href="/feed.xml">' : ''}
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -834,7 +834,7 @@ const add = (path, opts) => {
   }
 };
 
-const loopSvg = `<svg class="loop-line" viewBox="0 0 600 60" width="600" height="60" aria-hidden="true" focusable="false"><defs><linearGradient id="gLoop" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5b6fd6"/><stop offset=".3" stop-color="#4aa3df"/><stop offset=".55" stop-color="#5bbf8a"/><stop offset=".78" stop-color="#fcc934"/><stop offset="1" stop-color="#f5923e"/></linearGradient></defs><path pathLength="1" d="M0 44 H150 C205 44 225 6 192 5 C155 4 163 44 205 44 H600" fill="none" stroke="url(#gLoop)" stroke-width="3" stroke-linecap="round"/></svg>`;
+const loopSvg = `<svg class="loop-line" viewBox="0 0 600 60" width="600" height="60" aria-hidden="true" focusable="false"><defs><linearGradient id="gLoop" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5b6fd6"/><stop offset=".3" stop-color="#4aa3df"/><stop offset=".55" stop-color="#5bbf8a"/><stop offset=".78" stop-color="#fcc934"/><stop offset="1" stop-color="#f5923e"/></linearGradient></defs><path pathLength="1" d="M-900 44 H150 C205 44 225 6 192 5 C155 4 163 44 205 44 H1500" fill="none" stroke="url(#gLoop)" stroke-width="3" stroke-linecap="round"/></svg>`;
 
 const loopChips = `<ol class="loop" aria-label="Smyčka OCD">
   <li>Napětí</li><li>Akce</li><li>Úleva</li><li>Posílení</li>
@@ -1060,7 +1060,7 @@ ${z.odstavce.map((p) => `          <p>${esc(p)}</p>`).join('\n')}
 
 <section class="wrap block story">
   <div class="story-grid">
-    <img class="story-photo" src="/assets/img/o-mne-vaclav-thumb.webp" width="120" height="160" alt="${AUTHOR}" loading="lazy">
+    <img class="story-photo" src="/assets/img/o-mne-vaclav-uvod.webp" width="600" height="800" alt="${AUTHOR}" loading="lazy">
     <div>
   <p class="eyebrow">Kdo za tím stojí</p>
   <h2>Proč to dělám</h2>
@@ -3507,8 +3507,8 @@ writeFileSync(
       start_url: '/',
       scope: '/',
       display: 'standalone',
-      background_color: '#fbf7ef',
-      theme_color: '#1b2a41',
+      background_color: '#ffffff',
+      theme_color: '#103c44',
       icons: [
         { src: '/assets/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: '/assets/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

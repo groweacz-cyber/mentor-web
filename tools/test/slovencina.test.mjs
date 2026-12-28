@@ -117,7 +117,7 @@ test('service worker má slovenskou offline stránku', () => {
 test('slovenské OG obrázky existují', () => {
   for (const sk of ['/sk', '/sk/ako-to-prebieha', '/sk/seminare']) {
     const h = nacti(soubor(sk));
-    const m = h.match(/<meta property="og:image" content="https:\/\/ocdmentor\.cz(\/assets\/og\/[^"]+)"/);
+    const m = h.match(/<meta property="og:image" content="https:\/\/ocdmentor\.cz(\/assets\/og\/[^"?]+)(?:\?[^"]*)?"/);
     assert.ok(m, `${sk}: og:image`);
     assert.ok(existsSync(join(ROOT, m[1].slice(1))), `${sk}: chybí ${m[1]}`);
   }

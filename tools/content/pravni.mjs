@@ -134,7 +134,7 @@ const zpravy = () => `
 
 const pred = () => `
 <section class="wrap page-head"><h1>${t('Než si rezervujete setkání', 'Before you book a meeting', 'Skôr než si rezervujete stretnutie')}</h1>
-${p('Přečtěte si, co služba je a co není, a potvrďte prohlášení. Potvrzení vám přijde e-mailem a pak přejdete do rezervačního systému.', 'Read what the service is and is not, and confirm the declaration. You will receive the confirmation by e-mail and then continue to the booking system.', 'Prečítajte si, čo služba je a čo nie je, a potvrďte vyhlásenie. Potvrdenie vám príde e-mailom a potom prejdete do rezervačného systému.', 'lead')}</section>
+${p('Přečtěte si, co služba je a co není, a potvrďte prohlášení. Potvrzení vám přijde e-mailem a pak přejdete do rezervačního systému.', 'Read what the service is and is not, and confirm the declaration. You will receive the confirmation by e-mail and then continue to the booking system. I speak Czech, so we use automatic voice translation during the meeting. You will need a computer with Chrome and headphones.', 'Prečítajte si, čo služba je a čo nie je, a potvrďte vyhlásenie. Potvrdenie vám príde e-mailom a potom prejdete do rezervačného systému.', 'lead')}</section>
 <section class="wrap block prose">
   <div class="callout-inline">
     <p>${obal('<strong>', '</strong>', 'Důležité upozornění', 'Important notice', 'Dôležité upozornenie')}</p>

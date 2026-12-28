@@ -52,7 +52,7 @@ ${a.obchody.map(([obchod, zarizeniCs, zarizeniEn, url]) => {
     </article>`).join('\n');
 
 export const SPOJENI_ZKRATKA = 'Po rezervaci a připsání platby se vám ozvu já, nemusíte se mi ozývat sami. Videohovor 1:1 probíhá přes Google Meet nebo WhatsApp.';
-const SPOJENI_ZKRATKA_EN = 'After you book and your payment arrives, I will contact you, you do not need to contact me. The one-to-one video call takes place on Google Meet or WhatsApp.';
+const SPOJENI_ZKRATKA_EN = 'After you book and your payment arrives, I will contact you, you do not need to contact me. The one-to-one video call takes place on Google Meet. I speak Czech, so we use automatic voice translation during the meeting. You will need a computer with Chrome and headphones.';
 const spojeniZkratka = (jaz) => L(jaz, SPOJENI_ZKRATKA, SPOJENI_ZKRATKA_EN);
 
 // ---------- společné texty ----------
@@ -137,12 +137,12 @@ const JAK_SPOLECNE = [
   'Nic z toho, co zazní, nesdílím dál (výjimka: vážné ohrožení života nebo zdraví).',
 ];
 const JAK_SPOLECNE_EN = [
-  'Just you and me, a video call on Google Meet or WhatsApp (whichever suits you).',
+  'Just you and me, a video call on Google Meet.',
   'I will contact you: once your payment arrives I will write to you by e-mail and we will arrange how to connect. You do not need to contact me yourself.',
   'The camera is optional.',
   'I do not record the meetings.',
   'I do not share anything that is said with anyone else (exception: serious danger to life or health).',
-  'We can meet in English or in Czech, whichever you prefer.',
+  'I speak Czech, so we use automatic voice translation during the meeting. You will need a computer with Chrome and headphones.',
 ];
 
 export const OBSAH = {
@@ -245,13 +245,13 @@ export function spolecneFaq(p, data, jaz = 'cs') {
   if (jaz === 'en') {
     return [
       { q: 'Is this therapy?', a: 'No. I share my personal experience and my journey. I do not give professional or medical advice, I do not diagnose and I do not advise on medication.' },
-      { q: 'How does a meeting work?', a: `A video call on Google Meet or WhatsApp, ${p.delkaMinut} minutes, just you and me. Once your payment arrives I will contact you by e-mail and we will agree how to connect.` },
-      { q: 'In which language are the meetings?', a: 'In English or in Czech, whichever you prefer. Just tell me when we arrange the call.' },
+      { q: 'How does a meeting work?', a: `A video call on Google Meet, ${p.delkaMinut} minutes, just you and me. Once your payment arrives I will contact you by e-mail and we will agree how to connect.` },
+      { q: 'In which language are the meetings?', a: 'I speak Czech. We use automatic voice translation, which can make mistakes. You will need a computer with Chrome and headphones.' },
       { q: 'Do I have to contact you myself?', a: 'No. After you book and your payment arrives, I will get in touch by e-mail and send you the link to the first meeting.' },
       {
         q: 'Which app do I need?',
-        a: 'Google Meet or WhatsApp. On a computer Google Meet works in the browser; on a phone or tablet you need the app. You will find store links and QR codes on this page.',
-        html: 'Google Meet or WhatsApp. On a computer Google Meet works in the browser; on a phone or tablet you need the app. You will find store links and QR codes <a href="#spojeni">on this page</a>.',
+        a: 'Google Meet in the Chrome browser on a computer, with headphones. The voice translation does not work on a phone or tablet.',
+        html: 'Google Meet in the Chrome browser on a computer, with headphones. The voice translation does not work on a phone or tablet. More about connecting <a href="#spojeni">on this page</a>.',
       },
       { q: 'Can I reschedule or cancel a meeting?', a: `Cancelling or rescheduling at least 24 hours in advance is free of charge. If you cancel later or fail to attend without an apology, the provider is entitled to reasonable compensation for the reserved time in the amount of 50 % of the meeting price. The rest of the price is refunded within 14 days. In case of illness or for serious reasons (including an acute worsening of health), a meeting can be rescheduled free of charge even after the deadline. This does not affect the consumer's right to withdraw from the contract. Rescheduling is possible by arrangement via e-mail, at most ${t.presunuSlovy} during the programme.` },
       {
@@ -337,7 +337,7 @@ ${stav === 'otevreno' ? `      <p class="cta" data-rezervovat><a class="btn btn-
 const terminyBlok = (p, data, now, jaz) => `<section class="wrap block" id="terminy">
   <h2>${L(jaz, 'Termíny', 'Dates')}</h2>
   <p>${L(jaz, `Program se koná vždy ${denSPredlozkou(p.den)} v ${p.cas}. Běhy jdou po sobě, protože v daném čase vedu jen jednoho klienta. Rezervace se uzavírá ${data.uzavreniDniPredZacatkem} dny před prvním setkáním, aby se stihla platba i odeslání odkazu.`, `The programme always takes place ${denSPredlozkouEn(p.den)} at ${p.cas} (Prague time). The runs follow one another because I work with only one client at a time. Booking closes ${data.uzavreniDniPredZacatkem} days before the first meeting so that there is time for the payment and for sending the link.`)}</p>
-  <p class="callout-inline"><strong>${L(jaz, 'Jak to bude dál:', 'What happens next:')}</strong> ${spojeniZkratka(jaz)} <a href="#spojeni">${L(jaz, 'Podrobnosti a aplikace ke stažení', 'Details and apps to download')}</a>.</p>
+  <p class="callout-inline"><strong>${L(jaz, 'Jak to bude dál:', 'What happens next:')}</strong> ${spojeniZkratka(jaz)} <a href="#spojeni">${L(jaz, 'Podrobnosti a aplikace ke stažení', 'Details about the connection')}</a>.</p>
   <div class="runs">
 ${p.behy.map((b) => behKarta(b, data, now, jaz)).join('\n')}
   </div>
@@ -348,16 +348,17 @@ ${p.behy.map((b) => behKarta(b, data, now, jaz)).join('\n')}
 const spojeniSekce = (jaz) => `<section class="wrap block" id="spojeni">
   <h2>${L(jaz, 'Jak spolu budeme v kontaktu', 'How we will stay in touch')}</h2>
   <ul class="rules">
-    <li>${L(jaz, 'Setkání probíhají jako videohovor 1:1 přes <strong>Google Meet</strong> nebo <strong>WhatsApp</strong>. Aplikaci si vyberete podle toho, co vám vyhovuje.', 'The meetings are one-to-one video calls on <strong>Google Meet</strong> or <strong>WhatsApp</strong>. You choose the app that suits you.')}</li>
-    <li>${L(jaz, '<strong>Nemusíte se mi ozývat.</strong> Po rezervaci a připsání platby se ozvu já: napíšu vám e-mailem, domluvíme způsob spojení a pošlu odkaz na první setkání. U WhatsAppu si e-mailem domluvíme výměnu telefonního čísla.', '<strong>You do not need to contact me.</strong> After you book and your payment arrives, I will get in touch: I will write to you by e-mail, we will agree how to connect and I will send the link to the first meeting. For WhatsApp we will exchange phone numbers by e-mail.')}</li>
-    <li>${L(jaz, 'Kamera je dobrovolná. Stačí telefon, tablet nebo počítač s internetem, sluchátka nebo reproduktor a klidné místo.', 'The camera is optional. A phone, tablet or computer with internet, headphones or a speaker, and a quiet place are enough.')}</li>
+    <li>${L(jaz, 'Setkání probíhají jako videohovor 1:1 přes <strong>Google Meet</strong> nebo <strong>WhatsApp</strong>. Aplikaci si vyberete podle toho, co vám vyhovuje.', 'The meetings are one-to-one video calls on <strong>Google Meet</strong>. I speak Czech, so we use automatic voice translation during the meeting.')}</li>
+    <li>${L(jaz, '<strong>Nemusíte se mi ozývat.</strong> Po rezervaci a připsání platby se ozvu já: napíšu vám e-mailem, domluvíme způsob spojení a pošlu odkaz na první setkání. U WhatsAppu si e-mailem domluvíme výměnu telefonního čísla.', '<strong>You do not need to contact me.</strong> After you book and your payment arrives, I will get in touch: I will write to you by e-mail, we will agree how to connect and I will send the link to the first meeting.')}</li>
+    <li>${L(jaz, 'Kamera je dobrovolná. Stačí telefon, tablet nebo počítač s internetem, sluchátka nebo reproduktor a klidné místo.', 'The camera is optional. You need a computer with Chrome, headphones and a quiet place.')}</li>
   </ul>
-  <h3>${L(jaz, 'Aplikace si můžete stáhnout předem', 'You can download the apps in advance')}</h3>
+${jaz === 'en' ? `  <h3>Nothing to download</h3>
+  <p>Google Meet works in the Chrome browser on a computer without installation. Before the first meeting I will send you a link to the translation page in your language.</p>` : `  <h3>${L(jaz, 'Aplikace si můžete stáhnout předem', 'You can download the apps in advance')}</h3>
   <p>${L(jaz, 'Google Meet funguje na počítači i v prohlížeči bez instalace. Na telefonu a tabletu je potřeba aplikace. Naskenujte QR kód mobilem, nebo klikněte na odkaz do obchodu. Doporučuji aplikaci vyzkoušet před prvním setkáním.', 'Google Meet works on a computer in the browser without installation. On a phone or tablet you need the app. Scan the QR code with your phone or click the store link. I recommend trying the app before the first meeting.')}</p>
   <div class="cards app-dl-grid">
 ${aplikaceHtml(jaz)}
   </div>
-  <p class="small">${L(jaz, `Odkazy vedou do oficiálních obchodů Apple a Google a na externí weby mimo ${esc('ocdmentor.cz')}. Aplikace provozují jejich výrobci.`, `The links lead to the official Apple and Google stores and to external sites outside ${esc('ocdmentor.cz')}. The apps are operated by their makers.`)}</p>
+  <p class="small">${L(jaz, `Odkazy vedou do oficiálních obchodů Apple a Google a na externí weby mimo ${esc('ocdmentor.cz')}. Aplikace provozují jejich výrobci.`, `The links lead to the official Apple and Google stores and to external sites outside ${esc('ocdmentor.cz')}. The apps are operated by their makers.`)}</p>`}
 </section>`;
 
 // ---------- /seminare (přehled) ----------
@@ -497,7 +498,7 @@ const blokProgramu = (p, data, now, jaz) => {
         <p>${esc(t.povaha)}</p>
       </div>
       <p class="sem-format">${esc(formatProgramu(p, jaz))}</p>
-      <p class="callout-inline"><strong>${L(jaz, 'Jak to bude dál:', 'What happens next:')}</strong> ${spojeniZkratka(jaz)} <a href="${adresaProgramu(p, jaz)}#spojeni">${L(jaz, 'Podrobnosti a aplikace ke stažení', 'Details and apps to download')}</a>.</p>
+      <p class="callout-inline"><strong>${L(jaz, 'Jak to bude dál:', 'What happens next:')}</strong> ${spojeniZkratka(jaz)} <a href="${adresaProgramu(p, jaz)}#spojeni">${L(jaz, 'Podrobnosti a aplikace ke stažení', 'Details about the connection')}</a>.</p>
       <fieldset class="run-choice" aria-describedby="err-beh-${esc(p.id)}">
         <legend>${L(jaz, 'Vyberte termín', 'Choose dates')}</legend>
 ${p.behy.map((b) => {

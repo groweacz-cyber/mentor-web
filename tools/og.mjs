@@ -32,6 +32,13 @@ const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const rays = Array.from({ length: 8 }, (_, i) => `<line y1="-10" y2="-14" transform="rotate(${i * 45})"/>`).join('');
 const sun = `<svg viewBox="-16 -16 32 32" width="64" height="64"><g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round">${rays}</g><circle r="6.5" fill="#ffc83d" stroke="#f59e0b" stroke-width="1.5"/></svg>`;
 
+const PATICKA = {
+  cs: 'Peer podpora je doplněk k odborné péči.',
+  en: 'Peer support complements professional care.',
+  sk: 'Peer podpora je doplnok k odbornej starostlivosti.',
+};
+const paticka = (p) => PATICKA[/^(en|sk)(-|$)/.exec(p.slug)?.[1] || 'cs'];
+
 function card(p) {
   const art = p.art ? pathToFileURL(join(ROOT, p.art)).href : '';
   const len = p.text.length;
@@ -55,7 +62,7 @@ h1{font-size:${fs}px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
 <div class="brand">${sun}<span>OCD mentor</span></div>
 <div class="main"><h1>${esc(p.text)}</h1>${p.sub ? `<p class="sub">${esc(p.sub)}</p>` : ''}</div>
 ${art ? `<img class="art${p.portrait ? ' portrait' : ''}" src="${art}" alt="">` : ''}
-<p class="foot">Peer podpora je doplněk k odborné péči.</p>
+<p class="foot">${paticka(p)}</p>
 <p class="dom">ocdmentor.cz</p>
 <div class="bar"></div>
 </body></html>`;
@@ -70,7 +77,8 @@ const tmp = mkdtempSync(join(tmpdir(), 'ocd-og-'));
 let made = 0;
 for (const p of pages) {
   const out = join(ROOT, 'assets/og', `${p.slug}.png`);
-  const hash = createHash('sha1').update(JSON.stringify(p)).digest('hex').slice(0, 12);
+  // Česká patička do otisku nevstupuje, aby se české obrázky zbytečně nepřekreslovaly.
+  const hash = createHash('sha1').update(JSON.stringify(p) + (paticka(p) === PATICKA.cs ? '' : paticka(p))).digest('hex').slice(0, 12);
   if (!FORCE && existsSync(out) && state[p.slug] === hash) continue;
   const html = join(tmp, `${p.slug}.html`);
   writeFileSync(html, card(p), 'utf8');

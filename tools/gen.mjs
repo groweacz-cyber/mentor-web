@@ -325,7 +325,7 @@ const DOMAIN = 'ocdmentor.cz';
 const PERSON_ID = `${SITE}/#autor`;
 const WEB_ID = `${SITE}/#web`;
 const slugOf = (path) => (path === '/' ? 'index' : path.slice(1).replace(/\//g, '-'));
-const ogPath = (path) => `/assets/og/${slugOf(path)}.png`;
+const ogPath = (path) => `/assets/og/${slugOf(path)}.png?v=2`;
 const attr = (t) => esc(String(t)).replace(/"/g, '&quot;');
 const stripTags = (t) => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 

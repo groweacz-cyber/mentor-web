@@ -118,7 +118,8 @@ export async function sestavAnglickeSkripty({ out, dictPairs, ignore = [], htmlP
   const koren = join(out, 'assets/js');
   const cil = join(koren, kod);
   const zdroje = [];
-  for (const f of readdirSync(koren)) if (f.endsWith('.js')) zdroje.push([f, false]);
+  // preklad.js má vlastní texty pro všechny jazyky, jazykové kopie se z něj nedělají.
+  for (const f of readdirSync(koren)) if (f.endsWith('.js') && f !== 'preklad.js') zdroje.push([f, false]);
   for (const f of readdirSync(join(koren, 'app'))) if (f.endsWith('.js')) zdroje.push([`app/${f}`, true]);
   const skripty = new Set();
   const chybi = new Map();

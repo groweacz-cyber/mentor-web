@@ -26,7 +26,7 @@ export default [
  ],
  [
   "Videohovor přes Google Meet nebo WhatsApp. Rozhovor s člověkem, který OCD zná z vlastní zkušenosti. Tempo i témata určujete vy.",
-  "A video call on Google Meet or WhatsApp. A conversation with someone who knows OCD from personal experience. You set the pace and the topics."
+  "A video call on Google Meet. A conversation with someone who knows OCD from personal experience. You set the pace and the topics. I speak Czech, so we use automatic voice translation during the meeting. You will need a computer with Chrome and headphones."
  ],
  [
   "O čem můžeme mluvit",

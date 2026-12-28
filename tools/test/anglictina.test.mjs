@@ -119,7 +119,7 @@ test('service worker má anglickou offline stránku a podle adresy vybírá jazy
 test('anglické OG obrázky existují pro všechny indexovatelné anglické stránky', () => {
   for (const en of ['/en', '/en/how-it-works', '/en/seminars']) {
     const h = nacti(soubor(en));
-    const m = h.match(/<meta property="og:image" content="https:\/\/ocdmentor\.cz(\/assets\/og\/[^"]+)"/);
+    const m = h.match(/<meta property="og:image" content="https:\/\/ocdmentor\.cz(\/assets\/og\/[^"?]+)(?:\?[^"]*)?"/);
     assert.ok(m, `${en}: og:image`);
     assert.ok(existsSync(join(ROOT, m[1].slice(1))), `${en}: chybí ${m[1]}`);
   }

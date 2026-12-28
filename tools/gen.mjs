@@ -54,15 +54,26 @@ const RSV_EN = [
   ['sIds=121757,121758,122206"', 'sIds=123149"'],
   ['sIds=121757"', 'sIds=123149"'],
 ];
-// Ceny na anglické verzi: za českou cenu v Kč se přidá orientační částka v eurech (kurz cca 24,7 Kč/€ podle majitele, 2026-12-04).
+// Ceny na anglické a slovenské verzi: za českou cenu v Kč se přidá orientační částka v eurech (kurz ČNB 28. 12. 2026: 24,52 Kč/€).
 // Mění se jen viditelný text; hlavičky (meta, title) a stránka obchodních podmínek zůstávají jen v Kč.
-const EUR_EN = { '890': '36', '1,600': '65' };
-const eurEn = (html) => html.split('\n').map((ln) => {
-  if (/^\s*<(meta|title|link)\b/.test(ln)) return ln;
-  ln = ln.replace(/<p class="price">(890|1,600) CZK<\/p>/g, (m, c) => `${m}<p class="price-eur">approx. €${EUR_EN[c]}</p>`);
-  ln = ln.replace(/<strong class="price-val">(890|1,600) CZK<\/strong>/g, (m, c) => `${m}<span class="price-eur">approx. €${EUR_EN[c]}</span>`);
-  return ln.replace(/(?<![\d,>])(890|1,600) CZK(?! \(approx)/g, (m, c) => `${m} (approx. €${EUR_EN[c]})`);
-}).join('\n');
+const EUR = { 890: 36, 1600: 65, 1780: 73, 2500: 102, 3900: 159 };
+const sEury = (html, kod) => {
+  const mena = kod === 'en' ? 'CZK' : 'Kč';
+  const cca = (c) => { const e = EUR[c.replace(/\D/g, '')]; return kod === 'en' ? `approx. €${e}` : `cca ${e} €`; };
+  const cena = '(890|1[,\\s]600|1[,\\s]780|2[,\\s]500|3[,\\s]900)';
+  const blok = new RegExp(`<p class="price">${cena}\\s${mena}</p>`, 'g');
+  const karta = new RegExp(`<strong class="price-val">${cena}\\s${mena}</strong>`, 'g');
+  const tucne = new RegExp(`<strong>${cena}\\s${mena}</strong>`, 'g');
+  const vTextu = new RegExp(`(?<![\\d,>])(?<!\\d\\s)${cena}\\s${mena}(?! \\((?:approx|cca))`, 'g');
+  return html.split('\n').map((ln) => {
+    if (/^\s*<(meta|title|link)\b/.test(ln)) return ln;
+    return ln
+      .replace(blok, (m, c) => `${m}<p class="price-eur">${cca(c)}</p>`)
+      .replace(karta, (m, c) => `${m}<span class="price-eur">${cca(c)}</span>`)
+      .replace(tucne, (m, c) => `${m} (${cca(c)})`)
+      .replace(vTextu, (m, c) => `${m} (${cca(c)})`);
+  }).join('\n');
+};
 const poznZdarma = '<p class="small rsv-note">Rezervací bezplatného setkání berete na vědomí <a href="/obchodni-podminky">obchodní podmínky</a> a <a href="/ochrana-osobnich-udaju">zásady ochrany osobních údajů</a>.</p>';
 const bookBtn = () => `${bookDivFree}\n${bookScript}`;
 // Každé rezervační tlačítko vede na potvrzení před rezervací. Přímý odkaz do Reservanta na webu nikde není,
@@ -786,8 +797,8 @@ ${module ? `<script type="module" src="${jsPro(module)}"></script>` : ''}
     html = html.slice(0, i) + L.TR.translateFragment(html.slice(i), miss).replace(/<!--\/?EN:NATIVE-->/g, '');
     if (L.kod === 'en') {
       for (const [z, na] of RSV_EN) html = html.split(z).join(na);
-      if (pathArg !== '/en/terms') html = eurEn(html);
     }
+    if (!['/en/terms', '/sk/obchodne-podmienky'].includes(pathArg)) html = sEury(html, L.kod);
     html = html.replace("o?'Zavřít':'Menu'", `o?'${L.zavrit}':'Menu'`);
     html = html.replace('<track kind="captions" srclang="cs" label="Česky" src="/assets/video/uvod.cs.vtt" default>', `<track kind="captions" srclang="${L.kod}" label="${L.kod === 'sk' ? 'Slovensky' : 'English'}" src="/assets/video/uvod.${L.kod}.vtt" default>`);
     // skripty vložené přímo do těla stránky (<script src="/assets/js/…">) taky přeložené kopie

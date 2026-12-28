@@ -6,23 +6,91 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Hlasový překlad hovoru v Google Meet pro peer setkání. Každý účastník slyší druhého ve svém jazyce.">
+<meta name="theme-color" content="#e4f0f5">
 <title>Překlad hovoru | ocdmentor.cz</title>
-<style>body{font:18px/1.55 system-ui,sans-serif;max-width:40rem;margin:1.5rem auto;padding:0 1rem;color:#14323a;background:#fff}h1{font-size:1.6rem}button{font:inherit;font-weight:600;padding:.8rem 1.4rem;border-radius:12px;border:0;background:#0e6f5c;color:#fff;cursor:pointer}button.alt{background:#e6f2ee;color:#14323a}#stav{background:#fff4d6;border-radius:10px;padding:.5rem .9rem}#log div{border-top:1px solid #d6e3e3;padding:.5rem 0}#log b{display:block;font-size:1.2rem}#log span{color:#5a6f74;font-size:.9rem}select{font:inherit;padding:.35rem;border:1px solid #9fb8bb;border-radius:8px}input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #9fb8bb;border-radius:8px}</style>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Fraunces";font-weight:600 800;font-display:swap;src:url(/assets/fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:"Fraunces";font-weight:600 800;font-display:swap;src:url(/assets/fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Nunito Sans";font-weight:400 800;font-display:swap;src:url(/assets/fonts/nunito-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F}
+@font-face{font-family:"Nunito Sans";font-weight:400 800;font-display:swap;src:url(/assets/fonts/nunito-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+:root{--ink:#14323a;--soft:#49616a;--line:#d6e3e3;--line2:#9fb8bb;--cta:#0e6f5c;--cta2:#0a5647;--sky:#e4f0f5;--tint:#eff6f5;--rainbow:linear-gradient(90deg,#e9695f,#f0985a,#f6c944,#5bb58c,#4b9fc9,#5b7fc7,#8f7cc4)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:linear-gradient(var(--sky),#fff 30rem) no-repeat #fff;font:1.0625rem/1.65 "Nunito Sans","Segoe UI",system-ui,sans-serif}
+.obal{max-width:46rem;margin:0 auto;padding:0 1rem 2rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.9rem 0}
+.znacka{display:inline-flex;align-items:center;gap:.5rem;font:700 1.25rem "Fraunces",Georgia,serif;color:var(--ink);text-decoration:none}
+.duha{height:4px;border-radius:4px;background:var(--rainbow)}
+.hero{display:grid;grid-template-columns:1fr 17rem;gap:1.25rem;align-items:center;padding:1.4rem 0}
+.hero img{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px -26px rgba(16,60,68,.55)}
+h1,h2{font-family:"Fraunces",Georgia,serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:0 0 .5rem}
+h2{font-size:1.3rem;margin:0 0 .8rem}
+#podtitul{margin:0 0 1rem;color:var(--soft);font-size:1.15rem}
+#kvideu{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:#0b6670;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:.4rem .95rem}
+.karta{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.3rem;margin-bottom:1.1rem;box-shadow:0 10px 28px -20px rgba(16,60,68,.35)}
+ol{list-style:none;counter-reset:krok;margin:0 0 1rem;padding:0}
+ol li{counter-increment:krok;position:relative;padding:.1rem 0 .1rem 2.9rem;margin-bottom:.9rem;min-height:2rem}
+ol li::before{content:counter(krok);position:absolute;left:0;top:0;width:2.05rem;height:2.05rem;border-radius:50%;background:#ffc83d;display:flex;align-items:center;justify-content:center;font:700 1.05rem "Fraunces",Georgia,serif}
+button{font:inherit;font-weight:700;padding:.85rem 1.6rem;border-radius:12px;border:0;background:var(--cta);color:#fff;cursor:pointer}
+button:hover{background:var(--cta2)}
+button.alt{background:var(--tint);color:var(--ink);border:1px solid var(--line2)}
+button.alt:hover{background:#e3efee}
+#start{width:100%;font-size:1.15rem}
+#stav{background:#fff4d6;border-radius:10px;padding:.55rem .9rem;margin:.8rem 0}
+small{display:block;color:var(--soft);font-size:.85rem;line-height:1.5}
+select,input[type=text]{font:inherit;padding:.35rem .5rem;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink)}
+input[type=text]{width:100%}
+#log:not(:empty){margin-bottom:1.1rem}
+#log div{background:var(--tint);border-radius:12px;padding:.65rem .95rem;margin-bottom:.5rem}
+#log b{display:block;font-size:1.2rem}
+#log span{color:var(--soft);font-size:.9rem}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:var(--sky)}
+footer{text-align:center;color:var(--soft);font-size:.9rem;padding-top:.5rem}
+footer a{color:inherit}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+@media(max-width:40rem){.hero{grid-template-columns:1fr}.hero img{order:-1;height:11rem;object-fit:cover;object-position:50% 0}}
+</style>
 </head>
 <body>
-<p id="jazyk" hidden><label>🌐 <select id="muj"></select></label></p>
+<div class="obal">
+<header>
+<a class="znacka" id="domu" href="/"><svg viewBox="-16 -16 32 32" width="28" height="28" aria-hidden="true" focusable="false"><g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"><path d="M0-10v-4M7.1-7.1l2.8-2.8M10 0h4M7.1 7.1l2.8 2.8M0 10v4M-7.1 7.1l-2.8 2.8M-10 0h-4M-7.1-7.1l-2.8-2.8"/></g><circle r="6.5" fill="#ffc83d" stroke="#f59e0b" stroke-width="1.5"/></svg>OCD mentor</a>
+<p id="jazyk" hidden style="margin:0"><label>🌐 <select id="muj"></select></label></p>
+</header>
+<div class="duha"></div>
+<main>
+<div class="hero">
+<div>
 <h1 id="h"></h1>
+<p id="podtitul"></p>
+<a id="kvideu" href="#video">▶ <span></span></a>
+</div>
+<img src="/assets/img/kontakt-ilustrace.webp" alt="" width="640" height="585">
+</div>
+<section class="karta">
 <ol id="kroky"></ol>
 <p><label><input type="checkbox" id="orig"> <span id="lorig"></span></label></p>
 <p><button type="button" id="start"></button></p>
-<p id="stav"></p>
-<p><small id="souhlas"></small></p>
-<div id="pozvat" hidden>
+<p id="stav" role="status"></p>
+<small id="souhlas"></small>
+</section>
+<section id="pozvat" class="karta" hidden>
 <p><label>Jazyk klienta: <select id="klient"></select></label></p>
 <p><label>Odkaz pro klienta<input type="text" id="odkaz" readonly></label></p>
 <p><button type="button" class="alt" id="kopirovat">Zkopírovat odkaz</button> <span id="zkopirovano" role="status"></span></p>
-</div>
+</section>
 <div id="log"></div>
-<script src="/assets/js/preklad.js?v=2"></script>
+<section id="video" class="karta">
+<h2 id="vtitul"></h2>
+<video controls playsinline preload="none" width="1280" height="720" poster="/assets/video/preklad-how-to-en.jpg?v=1">
+<source src="/assets/video/preklad-how-to-en.mp4?v=1" type="video/mp4">
+</video>
+</section>
+</main>
+<footer><a id="soukromi" href="/ochrana-osobnich-udaju">ocdmentor.cz</a></footer>
+</div>
+<script src="/assets/js/preklad.js?v=3"></script>
 </body>
 </html>
